@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Tell NutriHealth a little about your daily activity and eating routine."
+    >
+    <title>Your lifestyle — NutriHealth</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="profile.css">
+  </head>
+  <body class="profile-page">
+    <header class="profile-header">
+      <a class="brand" href="index.html" aria-label="NutriHealth home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path
+              d="M20.8 8.8c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10a4.7 4.7 0 0 1 8.8-2.3 4.7 4.7 0 0 1 8.8 2.3Z"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+        <span>NutriHealth</span>
+      </a>
+
+      <nav class="profile-progress" aria-label="Profile setup progress">
+        <ol>
+          <li><span>01</span> About you</li>
+          <li aria-current="step"><span>02</span> Your lifestyle</li>
+          <li><span>03</span> Your balance</li>
+        </ol>
+      </nav>
+
+      <div class="profile-header-actions">
+        <span>STEP 02 OF 03</span>
+        <button type="button">Save and exit</button>
+      </div>
+    </header>
+
+    <main class="profile-layout">
+      <section class="profile-intro" aria-labelledby="profile-title">
+        <div class="profile-intro-content">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR LIFESTYLE</p>
+          <h1 id="profile-title">Your everyday<br>rhythm.</h1>
+          <p class="profile-description">
+            A little about your movement and meals helps us make your starting point more useful.
+          </p>
+        </div>
+      </section>
+
+      <section class="profile-form-section" aria-labelledby="lifestyle-title">
+        <form class="metrics-card">
+          <div class="metrics-heading">
+            <h2 id="lifestyle-title">Daily lifestyle</h2>
+            <span>STEP 02</span>
+          </div>
+
+          <fieldset class="choice-fieldset">
+            <legend>Activity level</legend>
+            <div class="choice-grid">
+              <div class="choice-option">
+                <input id="activity-sedentary" name="activity-level" type="radio" value="sedentary" required>
+                <label for="activity-sedentary">
+                  <strong>Mostly sitting</strong>
+                  <span>Little planned exercise</span>
+                </label>
+              </div>
+              <div class="choice-option">
+                <input id="activity-light" name="activity-level" type="radio" value="light">
+                <label for="activity-light">
+                  <strong>Lightly active</strong>
+                  <span>Light movement most weeks</span>
+                </label>
+              </div>
+              <div class="choice-option">
+                <input id="activity-moderate" name="activity-level" type="radio" value="moderate">
+                <label for="activity-moderate">
+                  <strong>Moderately active</strong>
+                  <span>Regular weekly exercise</span>
+                </label>
+              </div>
+              <div class="choice-option">
+                <input id="activity-high" name="activity-level" type="radio" value="high">
+                <label for="activity-high">
+                  <strong>Very active</strong>
+                  <span>Frequent intense movement</span>
+                </label>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="profile-field compact-field">
+            <label for="eating-style">Eating preference</label>
+            <select id="eating-style" name="eating-style" required>
+              <option value="" selected disabled>Choose an option</option>
+              <option value="no-preference">No preference</option>
+              <option value="omnivore">Omnivore</option>
+              <option value="vegetarian">Vegetarian</option>
+              <option value="vegan">Vegan</option>
+              <option value="pescatarian">Pescatarian</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="profile-field compact-field">
+            <label for="meals-per-day">Meals per day</label>
+            <select id="meals-per-day" name="meals-per-day" required>
+              <option value="" selected disabled>Choose an option</option>
+              <option value="2">Usually 2</option>
+              <option value="3">Usually 3</option>
+              <option value="4">Usually 4</option>
+              <option value="5-plus">5 or more</option>
+            </select>
+          </div>
+
+          <div class="metrics-actions">
+            <a class="button button-outline" href="profile-step-1.html">Back</a>
+            <a class="button button-primary" href="profile-step-3.html">
+              Continue
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M5 12h14m-6-6 6 6-6 6"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </div>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

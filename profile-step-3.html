@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Choose a personal wellness goal and the healthy habits you want to focus on."
+    >
+    <title>Your balance — NutriHealth</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="profile.css">
+  </head>
+  <body class="profile-page">
+    <header class="profile-header">
+      <a class="brand" href="index.html" aria-label="NutriHealth home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path
+              d="M20.8 8.8c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10a4.7 4.7 0 0 1 8.8-2.3 4.7 4.7 0 0 1 8.8 2.3Z"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+        <span>NutriHealth</span>
+      </a>
+
+      <nav class="profile-progress" aria-label="Profile setup progress">
+        <ol>
+          <li><span>01</span> About you</li>
+          <li><span>02</span> Your lifestyle</li>
+          <li aria-current="step"><span>03</span> Your balance</li>
+        </ol>
+      </nav>
+
+      <div class="profile-header-actions">
+        <span>STEP 03 OF 03</span>
+        <button type="button">Save and exit</button>
+      </div>
+    </header>
+
+    <main class="profile-layout">
+      <section class="profile-intro" aria-labelledby="profile-title">
+        <div class="profile-intro-content">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR BALANCE</p>
+          <h1 id="profile-title">Make it<br>your own.</h1>
+          <p class="profile-description">
+            Set a goal and choose the habits you would like to build, at your own pace.
+          </p>
+        </div>
+      </section>
+
+      <section class="profile-form-section" aria-labelledby="goals-title">
+        <form class="metrics-card">
+          <div class="metrics-heading">
+            <h2 id="goals-title">Your goals</h2>
+            <span>STEP 03</span>
+          </div>
+
+          <fieldset class="choice-fieldset">
+            <legend>What is your primary goal?</legend>
+            <div class="choice-grid goal-grid">
+              <div class="choice-option">
+                <input id="goal-lose" name="primary-goal" type="radio" value="lose-weight" required>
+                <label for="goal-lose"><strong>Lose weight</strong></label>
+              </div>
+              <div class="choice-option">
+                <input id="goal-maintain" name="primary-goal" type="radio" value="maintain">
+                <label for="goal-maintain"><strong>Maintain weight</strong></label>
+              </div>
+              <div class="choice-option">
+                <input id="goal-gain" name="primary-goal" type="radio" value="gain-weight">
+                <label for="goal-gain"><strong>Gain weight</strong></label>
+              </div>
+              <div class="choice-option">
+                <input id="goal-habits" name="primary-goal" type="radio" value="healthier-habits">
+                <label for="goal-habits"><strong>Build healthier habits</strong></label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="choice-fieldset habit-fieldset">
+            <legend>Habits to focus on <span>(choose any)</span></legend>
+            <div class="choice-grid habit-grid">
+              <div class="choice-option">
+                <input id="habit-balanced-meals" name="habit-focus" type="checkbox" value="balanced-meals">
+                <label for="habit-balanced-meals"><strong>Balanced meals</strong></label>
+              </div>
+              <div class="choice-option">
+                <input id="habit-water" name="habit-focus" type="checkbox" value="water">
+                <label for="habit-water"><strong>Drink more water</strong></label>
+              </div>
+              <div class="choice-option">
+                <input id="habit-regular-meals" name="habit-focus" type="checkbox" value="regular-meals">
+                <label for="habit-regular-meals"><strong>Eat regularly</strong></label>
+              </div>
+              <div class="choice-option">
+                <input id="habit-track-meals" name="habit-focus" type="checkbox" value="track-meals">
+                <label for="habit-track-meals"><strong>Track my meals</strong></label>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="metrics-actions">
+            <a class="button button-outline" href="profile-step-2.html">Back</a>
+            <a class="button button-primary" href="overview.html">Finish setup</a>
+          </div>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

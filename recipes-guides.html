@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Explore dietitian-reviewed recipes and practical nutrition articles in NutriHealth."
+    >
+    <title>Recipes &amp; Guides — NutriHealth</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="recipes-guides.css">
+  </head>
+  <body class="dashboard-page recipes-guides-page">
+    <div class="dashboard-shell">
+      <aside class="sidebar" aria-label="Dashboard sidebar">
+        <a class="brand sidebar-brand" href="index.html" aria-label="NutriHealth home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M20.8 8.8c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10a4.7 4.7 0 0 1 8.8-2.3 4.7 4.7 0 0 1 8.8 2.3Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span>NutriHealth</span>
+        </a>
+        <p class="sidebar-tagline">Find your balance.</p>
+
+        <nav class="sidebar-nav" aria-label="Dashboard navigation">
+          <a class="sidebar-link" href="overview.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+            </svg>
+            <span>Overview</span>
+          </a>
+          <a class="sidebar-link" href="meals.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M17 3v18m0-18c2 2 3 5 3 8h-3" />
+            </svg>
+            <span>My meals</span>
+          </a>
+          <a class="sidebar-link" href="habits.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 11 12 14 21 4" />
+              <path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10" />
+            </svg>
+            <span>Daily habits</span>
+          </a>
+          <a class="sidebar-link" href="meal-plans.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5h16v14H4zM8 9h8M8 13h5" />
+            </svg>
+            <span>Meal plans</span>
+          </a>
+          <a class="sidebar-link" href="dietitian.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21a8 8 0 0 1 16 0" />
+            </svg>
+            <span>My dietitian</span>
+          </a>
+          <a class="sidebar-link" href="messages.html#sarah">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5h16v11H9l-5 4V5Z" />
+              <path d="M8 9h8m-8 4h5" />
+            </svg>
+            <span>Messages</span>
+          </a>
+          <a class="sidebar-link is-active" href="#recipe-guide" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z" />
+              <path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8m-8 4h6" />
+            </svg>
+            <span>Recipes &amp; Guides</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="workspace-card">
+            <span class="workspace-dot" aria-hidden="true"></span>
+            <span>
+              <strong>User workspace</strong>
+              <small>Personal account</small>
+            </span>
+          </div>
+          <a class="logout-link" href="login.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10 17l5-5-5-5m5 5H3" />
+              <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" />
+            </svg>
+            <span>Log out</span>
+          </a>
+        </div>
+      </aside>
+
+      <div class="dashboard-main">
+        <header class="dashboard-topbar">
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-4-4" />
+            </svg>
+            <input type="search" placeholder="Search recipes and guides" aria-label="Search recipes and guides">
+          </label>
+
+          <div class="topbar-actions">
+            <a class="icon-button has-notifications" href="#notifications" aria-label="Open notifications">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+                <path d="M10 21h4" />
+              </svg>
+            </a>
+            <a class="user-pill" href="user-profile.html" aria-label="Your profile">
+              <span class="user-avatar" aria-hidden="true">U</span>
+              <span class="user-name">User</span>
+              <svg class="chevron-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m7 10 5 5 5-5" />
+              </svg>
+            </a>
+          </div>
+        </header>
+
+        <main class="recipes-guides-content" id="recipe-guide">
+          <section class="recipes-hero" aria-labelledby="recipes-title">
+            <div class="recipes-hero-copy">
+              <p class="dashboard-eyebrow">RECIPES, NOTES &amp; NUTRITION</p>
+              <h1 id="recipes-title">Good food.<br>Better choices.</h1>
+              <p>
+                Explore approachable recipes and practical guidance from the NutriHealth dietitian team.
+                Save ideas for a routine that works for you.
+              </p>
+              <div class="recipes-hero-actions">
+                <a class="button button-primary" href="#recipe-collection">Explore recipes <span aria-hidden="true">→</span></a>
+                <a class="recipes-text-link" href="#dietitian-guides">Read dietitian guides</a>
+              </div>
+            </div>
+            <aside class="featured-recipe-card" aria-label="Featured recipe">
+              <div class="featured-recipe-art" aria-hidden="true">
+                <img src="assets/images/meal-grain-bowl.jpg" alt="">
+                <span class="featured-art-label">A LITTLE BALANCE, EVERY DAY</span>
+              </div>
+              <div class="featured-recipe-copy">
+                <span class="featured-kicker">DIETITIAN PICK · 20 MIN</span>
+                <h2>Roasted grain &amp; greens bowl</h2>
+                <p>A flexible bowl with whole grains, seasonal vegetables, and a bright lemon dressing.</p>
+                <a href="#recipe-grain-bowl">View featured recipe <span aria-hidden="true">→</span></a>
+              </div>
+            </aside>
+          </section>
+
+          <section class="recipe-collection" id="recipe-collection" aria-labelledby="collection-title">
+            <div class="recipe-section-heading">
+              <div>
+                <p class="section-eyebrow">01 / THE RECIPE COLLECTION</p>
+                <h2 id="collection-title">Find something good.</h2>
+                <p>Everyday meal inspiration with clear, practical recipe details.</p>
+              </div>
+              <span class="collection-count">4 SAMPLE RECIPES</span>
+            </div>
+
+            <div class="recipe-card-grid">
+              <article class="guide-recipe-card">
+                <div class="guide-recipe-art art-oats" aria-hidden="true">
+                  <span class="recipe-category">BREAKFAST</span>
+                  <img src="assets/images/meal-oats.jpg" alt="">
+                </div>
+                <div class="guide-recipe-copy">
+                  <div class="recipe-card-meta"><span>15 min</span><span>320 kcal</span></div>
+                  <h3>Berry &amp; seed breakfast oats</h3>
+                  <p>Warm oats, seasonal berries, and a little crunch to start the day.</p>
+                  <div class="recipe-card-footer">
+                    <span>By Dr. Sarah Ahmed</span>
+                    <a href="#recipe-berry-oats">View recipe <span aria-hidden="true">→</span></a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="guide-recipe-card">
+                <div class="guide-recipe-art art-quinoa" aria-hidden="true">
+                  <span class="recipe-category">LUNCH</span>
+                  <img src="assets/images/meal-grain-bowl.jpg" alt="">
+                </div>
+                <div class="guide-recipe-copy">
+                  <div class="recipe-card-meta"><span>25 min</span><span>460 kcal</span></div>
+                  <h3>Quinoa, chickpea &amp; greens bowl</h3>
+                  <p>A colorful lunch with grains, chickpeas, and a simple lemon dressing.</p>
+                  <div class="recipe-card-footer">
+                    <span>By Marcus Vance, RD</span>
+                    <a href="#recipe-grain-bowl">View recipe <span aria-hidden="true">→</span></a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="guide-recipe-card">
+                <div class="guide-recipe-art art-salmon" aria-hidden="true">
+                  <span class="recipe-category">DINNER</span>
+                  <img src="assets/images/meal-herb-salmon.jpg" alt="">
+                </div>
+                <div class="guide-recipe-copy">
+                  <div class="recipe-card-meta"><span>30 min</span><span>510 kcal</span></div>
+                  <h3>Herb salmon &amp; roasted vegetables</h3>
+                  <p>Oven-roasted salmon with potatoes, greens, and fresh herbs.</p>
+                  <div class="recipe-card-footer">
+                    <span>By Dr. Elena Rostova</span>
+                    <a href="#recipe-herb-salmon">View recipe <span aria-hidden="true">→</span></a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="guide-recipe-card">
+                <div class="guide-recipe-art art-salad" aria-hidden="true">
+                  <span class="recipe-category">SNACK / LIGHT MEAL</span>
+                  <img src="assets/images/meal-chickpea-greens.jpg" alt="">
+                </div>
+                <div class="guide-recipe-copy">
+                  <div class="recipe-card-meta"><span>15 min</span><span>360 kcal</span></div>
+                  <h3>Crunchy chickpea garden salad</h3>
+                  <p>Fresh vegetables and crispy chickpeas with a creamy yogurt dressing.</p>
+                  <div class="recipe-card-footer">
+                    <span>By Julian Chen, MS, RD</span>
+                    <a href="#recipe-chickpea-salad">View recipe <span aria-hidden="true">→</span></a>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <p class="recipe-disclaimer">Nutrition values are approximate examples and may vary by ingredients and serving size.</p>
+          </section>
+
+          <section class="dietitian-guides" id="dietitian-guides" aria-labelledby="guides-title">
+            <div class="recipe-section-heading">
+              <div>
+                <p class="section-eyebrow">02 / NOTES FROM OUR DIETITIANS</p>
+                <h2 id="guides-title">Knowledge to nourish you.</h2>
+                <p>Short reads and practical perspectives from the NutriHealth dietitian team.</p>
+              </div>
+              <a class="guides-dietitian-link" href="dietitian.html">Meet the dietitians <span aria-hidden="true">→</span></a>
+            </div>
+
+            <div class="dietitian-post-grid">
+              <article class="dietitian-post-card">
+                <div class="post-card-topline"><span>EVERYDAY NUTRITION</span><span>5 MIN READ</span></div>
+                <h3>Build a balanced plate, one choice at a time</h3>
+                <p>A gentle guide to bringing variety to meals without aiming for perfection.</p>
+                <details class="post-read-more">
+                  <summary>Read article</summary>
+                  <div>
+                    <p>
+                      A balanced meal can look different from day to day. Try combining foods you enjoy,
+                      adding a source of protein, and including fruits or vegetables when they are available.
+                      Small, flexible choices can be easier to keep up than strict rules.
+                    </p>
+                    <a href="dietitian.html#assigned-profile">Dr. Sarah Ahmed · Registered dietitian</a>
+                  </div>
+                </details>
+              </article>
+
+              <article class="dietitian-post-card">
+                <div class="post-card-topline"><span>MEAL PLANNING</span><span>4 MIN READ</span></div>
+                <h3>Make meal prep work for your week</h3>
+                <p>Simple ways to reduce weekday effort while keeping your choices flexible.</p>
+                <details class="post-read-more">
+                  <summary>Read article</summary>
+                  <div>
+                    <p>
+                      Start with one or two ingredients you can use in more than one meal. Wash greens,
+                      cook a grain, or prepare a dressing ahead of time, then combine them in different ways
+                      across the week. A little preparation can leave plenty of room to adapt.
+                    </p>
+                    <a href="dietitian.html#profile-marcus">Marcus Vance, RD · Sports nutrition</a>
+                  </div>
+                </details>
+              </article>
+
+              <article class="dietitian-post-card">
+                <div class="post-card-topline"><span>PLANT-FORWARD EATING</span><span>6 MIN READ</span></div>
+                <h3>Small ways to add more plants</h3>
+                <p>Try plant-forward ideas that fit into meals you already know and enjoy.</p>
+                <details class="post-read-more">
+                  <summary>Read article</summary>
+                  <div>
+                    <p>
+                      Beans, lentils, nuts, seeds, and vegetables can each add something different to a meal.
+                      Start with a familiar dish and add one ingredient at a time, adjusting flavors and
+                      textures to suit your preference.
+                    </p>
+                    <a href="dietitian.html#profile-julian">Julian Chen, MS, RD · Plant-based nutrition</a>
+                  </div>
+                </details>
+              </article>
+            </div>
+            <p class="guides-disclaimer">Articles are general educational content, not individual medical advice.</p>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <section class="recipe-modal" id="recipe-berry-oats" aria-label="Berry and seed breakfast oats recipe">
+      <a class="recipe-modal-backdrop" href="#recipe-collection" aria-label="Close recipe details"></a>
+      <article class="recipe-modal-card" role="dialog" aria-modal="true" aria-labelledby="berry-oats-title" tabindex="-1">
+        <a class="recipe-modal-close" href="#recipe-collection" aria-label="Close recipe details">×</a>
+        <p class="section-eyebrow">BREAKFAST · 15 MINUTES</p>
+        <h2 id="berry-oats-title">Berry &amp; seed breakfast oats</h2>
+        <p class="recipe-modal-intro">A cozy, flexible bowl with berries and a little crunch.</p>
+        <img class="recipe-modal-image" src="assets/images/meal-oats.jpg" alt="">
+        <div class="recipe-nutrition-strip">
+          <span><strong>320</strong> kcal</span><span><strong>11 g</strong> protein</span><span><strong>8 g</strong> fiber</span>
+        </div>
+        <div class="recipe-modal-columns">
+          <section><h3>Ingredients · 1 serving</h3><ul><li>½ cup rolled oats</li><li>1 cup milk or unsweetened alternative</li><li>½ cup fresh or frozen berries</li><li>1 tablespoon mixed seeds</li><li>Cinnamon, to taste</li></ul></section>
+          <section><h3>Method</h3><ol><li>Warm the oats and milk in a small pan, stirring until creamy.</li><li>Pour into a bowl and top with berries, seeds, and cinnamon.</li><li>Add a splash of milk if you prefer a looser texture.</li></ol></section>
+        </div>
+        <p class="recipe-byline">Shared by <a href="dietitian.html#assigned-profile">Dr. Sarah Ahmed</a></p>
+      </article>
+    </section>
+
+    <section class="recipe-modal" id="recipe-grain-bowl" aria-label="Quinoa chickpea and greens bowl recipe">
+      <a class="recipe-modal-backdrop" href="#recipe-collection" aria-label="Close recipe details"></a>
+      <article class="recipe-modal-card" role="dialog" aria-modal="true" aria-labelledby="grain-bowl-title" tabindex="-1">
+        <a class="recipe-modal-close" href="#recipe-collection" aria-label="Close recipe details">×</a>
+        <p class="section-eyebrow">LUNCH · 25 MINUTES</p>
+        <h2 id="grain-bowl-title">Quinoa, chickpea &amp; greens bowl</h2>
+        <p class="recipe-modal-intro">A satisfying mix of grains, beans, and seasonal greens.</p>
+        <img class="recipe-modal-image" src="assets/images/meal-grain-bowl.jpg" alt="">
+        <div class="recipe-nutrition-strip">
+          <span><strong>460</strong> kcal</span><span><strong>18 g</strong> protein</span><span><strong>12 g</strong> fiber</span>
+        </div>
+        <div class="recipe-modal-columns">
+          <section><h3>Ingredients · 1 serving</h3><ul><li>¾ cup cooked quinoa</li><li>½ cup chickpeas, rinsed</li><li>1 cup leafy greens</li><li>1 tablespoon lemon dressing</li><li>Black pepper, to taste</li></ul></section>
+          <section><h3>Method</h3><ol><li>Warm the cooked quinoa and chickpeas together.</li><li>Add greens to a bowl and spoon the warm mixture over them.</li><li>Finish with lemon dressing and black pepper.</li></ol></section>
+        </div>
+        <p class="recipe-byline">Shared by <a href="dietitian.html#profile-marcus">Marcus Vance, RD</a></p>
+      </article>
+    </section>
+
+    <section class="recipe-modal" id="recipe-herb-salmon" aria-label="Herb salmon and roasted vegetables recipe">
+      <a class="recipe-modal-backdrop" href="#recipe-collection" aria-label="Close recipe details"></a>
+      <article class="recipe-modal-card" role="dialog" aria-modal="true" aria-labelledby="herb-salmon-title" tabindex="-1">
+        <a class="recipe-modal-close" href="#recipe-collection" aria-label="Close recipe details">×</a>
+        <p class="section-eyebrow">DINNER · 30 MINUTES</p>
+        <h2 id="herb-salmon-title">Herb salmon &amp; roasted vegetables</h2>
+        <p class="recipe-modal-intro">A simple oven meal with salmon, potatoes, and fresh herbs.</p>
+        <img class="recipe-modal-image" src="assets/images/meal-herb-salmon.jpg" alt="">
+        <div class="recipe-nutrition-strip">
+          <span><strong>510</strong> kcal</span><span><strong>34 g</strong> protein</span><span><strong>7 g</strong> fiber</span>
+        </div>
+        <div class="recipe-modal-columns">
+          <section><h3>Ingredients · 1 serving</h3><ul><li>1 salmon fillet</li><li>1 cup chopped potatoes</li><li>1 cup green vegetables</li><li>1 teaspoon olive oil</li><li>Lemon and herbs</li></ul></section>
+          <section><h3>Method</h3><ol><li>Heat the oven to 200°C / 400°F and roast potatoes with olive oil until tender.</li><li>Add the salmon and vegetables to the tray; season with herbs and lemon.</li><li>Bake until the salmon flakes easily and the vegetables are cooked.</li></ol></section>
+        </div>
+        <p class="recipe-byline">Shared by <a href="dietitian.html#profile-elena">Dr. Elena Rostova</a></p>
+      </article>
+    </section>
+
+    <section class="recipe-modal" id="recipe-chickpea-salad" aria-label="Crunchy chickpea garden salad recipe">
+      <a class="recipe-modal-backdrop" href="#recipe-collection" aria-label="Close recipe details"></a>
+      <article class="recipe-modal-card" role="dialog" aria-modal="true" aria-labelledby="chickpea-salad-title" tabindex="-1">
+        <a class="recipe-modal-close" href="#recipe-collection" aria-label="Close recipe details">×</a>
+        <p class="section-eyebrow">SNACK / LIGHT MEAL · 15 MINUTES</p>
+        <h2 id="chickpea-salad-title">Crunchy chickpea garden salad</h2>
+        <p class="recipe-modal-intro">Crisp vegetables, chickpeas, and a quick yogurt dressing.</p>
+        <img class="recipe-modal-image" src="assets/images/meal-chickpea-greens.jpg" alt="">
+        <div class="recipe-nutrition-strip">
+          <span><strong>360</strong> kcal</span><span><strong>16 g</strong> protein</span><span><strong>10 g</strong> fiber</span>
+        </div>
+        <div class="recipe-modal-columns">
+          <section><h3>Ingredients · 1 serving</h3><ul><li>½ cup chickpeas</li><li>1 cup chopped cucumber and tomato</li><li>1 cup leafy greens</li><li>2 tablespoons plain yogurt</li><li>Lemon juice and herbs</li></ul></section>
+          <section><h3>Method</h3><ol><li>Stir yogurt with lemon juice and herbs to make a quick dressing.</li><li>Combine chickpeas, vegetables, and greens in a bowl.</li><li>Add dressing and toss gently just before serving.</li></ol></section>
+        </div>
+        <p class="recipe-byline">Shared by <a href="dietitian.html#profile-julian">Julian Chen, MS, RD</a></p>
+      </article>
+    </section>
+    <section class="notification-overlay" id="notifications" aria-label="Notifications">
+      <a class="notification-overlay-backdrop" href="#" aria-label="Close notifications"></a>
+      <aside class="notification-popover" role="dialog" aria-modal="true" aria-labelledby="notification-title" tabindex="-1">
+        <header class="notification-heading">
+          <div><p class="section-eyebrow">YOUR DAILY CHECK-IN</p><h2 id="notification-title">Notifications</h2></div>
+          <a class="notification-close" href="#" aria-label="Close notifications">×</a>
+        </header>
+        <p class="notification-count">3 reminders for your routine</p>
+        <ul class="notification-list">
+          <li class="notification-item">
+            <span class="notification-symbol water-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3s6 7 6 12a6 6 0 0 1-12 0c0-5 6-12 6-12Z"/><path d="M9 16a3 3 0 0 0 3 3"/></svg></span>
+            <div><strong>Time for a water break</strong><p>A gentle reminder to pause and hydrate.</p><small>Today · 10:30 AM</small><a href="habits.html#hydration">View daily habits <span aria-hidden="true">→</span></a></div>
+          </li>
+          <li class="notification-item">
+            <span class="notification-symbol meal-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M17 3v18m0-18c2 2 3 5 3 8h-3"/></svg></span>
+            <div><strong>Log your evening meal</strong><p>Your meal diary is ready when you are.</p><small>Today · 6:00 PM</small><a href="meals.html#meal-logger">Log a meal <span aria-hidden="true">→</span></a></div>
+          </li>
+          <li class="notification-item">
+            <span class="notification-symbol meeting-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 4h2m4 0h2m-8 3h2"/></svg></span>
+            <div><strong>Dietitian check-in coming up</strong><p>Meet with Dr. Sarah Ahmed to review your routine.</p><small>Tuesday · 2:00 PM</small><a href="dietitian.html#assigned-profile">View your dietitian <span aria-hidden="true">→</span></a></div>
+          </li>
+        </ul>
+        <p class="notification-footnote">These are sample reminders. Notification scheduling is not connected.</p>
+      </aside>
+    </section>
+  </body>
+</html>

@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Review your personal details, health profile, preferences, and reminders in NutriHealth."
+    >
+    <title>My Profile — NutriHealth</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="user-profile.css">
+  </head>
+  <body class="dashboard-page user-profile-page">
+    <div class="dashboard-shell">
+      <aside class="sidebar" aria-label="Dashboard sidebar">
+        <a class="brand sidebar-brand" href="index.html" aria-label="NutriHealth home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M20.8 8.8c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10a4.7 4.7 0 0 1 8.8-2.3 4.7 4.7 0 0 1 8.8 2.3Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span>NutriHealth</span>
+        </a>
+        <p class="sidebar-tagline">Find your balance.</p>
+
+        <nav class="sidebar-nav" aria-label="Dashboard navigation">
+          <a class="sidebar-link" href="overview.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+            </svg>
+            <span>Overview</span>
+          </a>
+          <a class="sidebar-link" href="meals.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M17 3v18m0-18c2 2 3 5 3 8h-3" />
+            </svg>
+            <span>My meals</span>
+          </a>
+          <a class="sidebar-link" href="habits.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 11 12 14 21 4" />
+              <path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10" />
+            </svg>
+            <span>Daily habits</span>
+          </a>
+          <a class="sidebar-link" href="meal-plans.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5h16v14H4zM8 9h8M8 13h5" />
+            </svg>
+            <span>Meal plans</span>
+          </a>
+          <a class="sidebar-link" href="dietitian.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21a8 8 0 0 1 16 0" />
+            </svg>
+            <span>My dietitian</span>
+          </a>
+          <a class="sidebar-link" href="messages.html#sarah">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5h16v11H9l-5 4V5Z" />
+              <path d="M8 9h8m-8 4h5" />
+            </svg>
+            <span>Messages</span>
+          </a>
+          <a class="sidebar-link" href="recipes-guides.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z" />
+              <path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8m-8 4h6" />
+            </svg>
+            <span>Recipes &amp; Guides</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="workspace-card">
+            <span class="workspace-dot" aria-hidden="true"></span>
+            <span>
+              <strong>User workspace</strong>
+              <small>Personal account</small>
+            </span>
+          </div>
+          <a class="logout-link" href="login.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10 17l5-5-5-5m5 5H3" />
+              <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" />
+            </svg>
+            <span>Log out</span>
+          </a>
+        </div>
+      </aside>
+
+      <div class="dashboard-main">
+        <header class="dashboard-topbar">
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-4-4" />
+            </svg>
+            <input type="search" placeholder="Search profile settings" aria-label="Search profile settings">
+          </label>
+
+          <div class="topbar-actions">
+            <a class="icon-button has-notifications" href="#notifications" aria-label="Open notifications">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+                <path d="M10 21h4" />
+              </svg>
+            </a>
+            <a class="user-pill" href="#personal-details" aria-label="Your profile">
+              <span class="user-avatar" aria-hidden="true">AM</span>
+              <span class="user-name">Alex Morgan</span>
+              <svg class="chevron-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m7 10 5 5 5-5" />
+              </svg>
+            </a>
+          </div>
+        </header>
+
+        <main class="user-profile-content" id="profile-settings">
+          <section class="profile-page-intro" aria-labelledby="profile-title">
+            <p class="dashboard-eyebrow">ACCOUNT &amp; PERSONAL DETAILS</p>
+            <h1 id="profile-title">Your space. Your balance.</h1>
+            <p>Keep your details current and shape your NutriHealth experience around your needs.</p>
+          </section>
+
+          <section class="profile-summary-card" aria-label="Profile summary">
+            <div class="profile-monogram" aria-hidden="true">AM</div>
+            <div class="profile-summary-copy">
+              <div class="profile-name-row">
+                <h2>Alex Morgan</h2>
+                <span class="profile-sample-badge">SAMPLE PROFILE</span>
+              </div>
+              <p>alex.morgan@example.com</p>
+              <div class="profile-account-meta">
+                <span>ACCOUNT: <strong>USER WORKSPACE</strong></span>
+                <span>MEMBER SINCE: <strong>JUNE 2025</strong></span>
+              </div>
+            </div>
+            <div class="profile-photo-control">
+              <label for="profile-photo">Change profile photo <span aria-hidden="true">→</span></label>
+              <input id="profile-photo" type="file" accept="image/png,image/jpeg,image/webp">
+              <small>JPG, PNG or WebP · preview only</small>
+            </div>
+          </section>
+
+          <nav class="profile-section-tabs" aria-label="Profile settings sections">
+            <a href="#personal-details">01 — Personal details</a>
+            <a href="#health-profile">02 — Health profile</a>
+            <a href="#preferences">03 — Preferences</a>
+            <a href="#security">04 — Security</a>
+          </nav>
+
+          <p class="profile-preview-note">
+            Sample details are shown for this frontend preview. Form edits and settings are not saved.
+          </p>
+
+          <section class="profile-settings-section" id="personal-details" aria-labelledby="personal-title">
+            <div class="profile-section-heading">
+              <div>
+                <p class="section-eyebrow">01 / ABOUT YOU</p>
+                <h2 id="personal-title">Personal details</h2>
+              </div>
+              <span>Basic account information</span>
+            </div>
+            <form class="profile-form">
+              <div class="profile-field-grid">
+                <label class="profile-field">
+                  <span>Full name</span>
+                  <input type="text" name="full-name" value="Alex Morgan" autocomplete="name">
+                </label>
+                <label class="profile-field">
+                  <span>Email address</span>
+                  <input type="email" name="email" value="alex.morgan@example.com" autocomplete="email">
+                </label>
+                <label class="profile-field">
+                  <span>Date of birth</span>
+                  <input type="date" name="date-of-birth" value="1994-06-18" autocomplete="bday">
+                </label>
+                <label class="profile-field">
+                  <span>Time zone</span>
+                  <select name="timezone">
+                    <option>America/New_York (ET)</option>
+                    <option>America/Chicago (CT)</option>
+                    <option>America/Denver (MT)</option>
+                    <option>America/Los_Angeles (PT)</option>
+                    <option>Europe/London (GMT)</option>
+                    <option>Asia/Dhaka (BST)</option>
+                  </select>
+                </label>
+              </div>
+              <div class="profile-form-footer">
+                <span>Keep your contact details up to date.</span>
+                <button class="button button-primary profile-save-button" type="button">Save changes</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="profile-settings-section" id="health-profile" aria-labelledby="health-title">
+            <div class="profile-section-heading">
+              <div>
+                <p class="section-eyebrow">02 / YOUR WELLNESS CONTEXT</p>
+                <h2 id="health-title">Health profile</h2>
+              </div>
+              <span>Optional information</span>
+            </div>
+            <form class="profile-form">
+              <div class="profile-field-grid profile-health-grid">
+                <label class="profile-field">
+                  <span>Height</span>
+                  <div class="input-with-unit"><input type="number" name="height" value="170" min="0"><span>cm</span></div>
+                </label>
+                <label class="profile-field">
+                  <span>Weight</span>
+                  <div class="input-with-unit"><input type="number" name="weight" value="68" min="0" step="0.1"><span>kg</span></div>
+                </label>
+                <label class="profile-field">
+                  <span>Activity level</span>
+                  <select name="activity-level">
+                    <option>Lightly active</option>
+                    <option>Mostly sedentary</option>
+                    <option>Moderately active</option>
+                    <option>Very active</option>
+                  </select>
+                </label>
+                <label class="profile-field">
+                  <span>Primary focus</span>
+                  <select name="wellness-focus">
+                    <option>Build consistent habits</option>
+                    <option>Explore balanced meals</option>
+                    <option>Improve meal planning</option>
+                    <option>Discuss with my dietitian</option>
+                  </select>
+                </label>
+                <label class="profile-field profile-field-full">
+                  <span>Dietary needs or notes <small>Optional</small></span>
+                  <textarea name="dietary-notes" rows="3" placeholder="Add any dietary preferences or notes to discuss with your dietitian."></textarea>
+                </label>
+              </div>
+              <div class="profile-form-footer">
+                <span>Share only what you are comfortable sharing.</span>
+                <button class="button button-primary profile-save-button" type="button">Save health profile</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="profile-settings-section" id="preferences" aria-labelledby="preferences-title">
+            <div class="profile-section-heading">
+              <div>
+                <p class="section-eyebrow">03 / MAKE IT YOURS</p>
+                <h2 id="preferences-title">Preferences &amp; reminders</h2>
+              </div>
+              <span>Choose what works for you</span>
+            </div>
+            <form class="profile-form">
+              <div class="profile-preference-grid">
+                <fieldset class="preference-card">
+                  <legend>Measurement units</legend>
+                  <label class="radio-option"><input type="radio" name="units" value="metric" checked><span>Metric</span><small>kg, cm, ml</small></label>
+                  <label class="radio-option"><input type="radio" name="units" value="imperial"><span>Imperial</span><small>lb, ft, oz</small></label>
+                </fieldset>
+                <fieldset class="preference-card">
+                  <legend>Daily reminders</legend>
+                  <label class="toggle-option"><span><strong>Water check-ins</strong><small>Gentle hydration reminders</small></span><input type="checkbox" name="water-reminders" checked></label>
+                  <label class="toggle-option"><span><strong>Meal logging</strong><small>A nudge to log meals</small></span><input type="checkbox" name="meal-reminders" checked></label>
+                  <label class="toggle-option"><span><strong>Appointments</strong><small>Dietitian meeting reminders</small></span><input type="checkbox" name="appointment-reminders" checked></label>
+                </fieldset>
+              </div>
+              <div class="profile-form-footer">
+                <span>Reminder times can be adjusted in a future version.</span>
+                <button class="button button-primary profile-save-button" type="button">Save preferences</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="profile-settings-section" id="security" aria-labelledby="security-title">
+            <div class="profile-section-heading">
+              <div>
+                <p class="section-eyebrow">04 / ACCOUNT ACCESS</p>
+                <h2 id="security-title">Security</h2>
+              </div>
+              <span>Manage your sign-in details</span>
+            </div>
+            <div class="security-card">
+              <div>
+                <strong>Password</strong>
+                <p>Choose a strong password and update it regularly.</p>
+              </div>
+              <a class="button button-outline profile-save-button" href="#change-password">Update password</a>
+            </div>
+            <div class="security-card">
+              <div>
+                <strong>Account access</strong>
+                <p>Sign out of this preview account.</p>
+              </div>
+              <a class="small-link" href="login.html">Log out <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="password-form" id="change-password">
+              <h3>Update password</h3>
+              <p>Password updates are not connected in this frontend preview.</p>
+              <div class="profile-field-grid">
+                <label class="profile-field">
+                  <span>New password</span>
+                  <input type="password" name="new-password" placeholder="Enter a new password" autocomplete="new-password">
+                </label>
+                <label class="profile-field">
+                  <span>Confirm new password</span>
+                  <input type="password" name="confirm-password" placeholder="Re-enter new password" autocomplete="new-password">
+                </label>
+              </div>
+              <button class="button button-primary profile-save-button" type="button">Update password</button>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <section class="notification-overlay" id="notifications" aria-label="Notifications">
+      <a class="notification-overlay-backdrop" href="#profile-settings" aria-label="Close notifications"></a>
+      <aside class="notification-popover" role="dialog" aria-modal="true" aria-labelledby="notification-title" tabindex="-1">
+        <header class="notification-heading">
+          <div>
+            <p class="section-eyebrow">YOUR DAILY CHECK-IN</p>
+            <h2 id="notification-title">Notifications</h2>
+          </div>
+          <a class="notification-close" href="#profile-settings" aria-label="Close notifications">×</a>
+        </header>
+        <p class="notification-count">3 reminders for your routine</p>
+        <ul class="notification-list">
+          <li class="notification-item">
+            <span class="notification-symbol water-symbol" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3s6 7 6 12a6 6 0 0 1-12 0c0-5 6-12 6-12Z" /><path d="M9 16a3 3 0 0 0 3 3" /></svg>
+            </span>
+            <div>
+              <strong>Time for a water break</strong>
+              <p>A gentle reminder to pause and hydrate.</p>
+              <small>Today · 10:30 AM</small>
+              <a href="habits.html#hydration">View daily habits <span aria-hidden="true">→</span></a>
+            </div>
+          </li>
+          <li class="notification-item">
+            <span class="notification-symbol meal-symbol" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M17 3v18m0-18c2 2 3 5 3 8h-3" /></svg>
+            </span>
+            <div>
+              <strong>Log your evening meal</strong>
+              <p>Your meal diary is ready when you are.</p>
+              <small>Today · 6:00 PM</small>
+              <a href="meals.html#meal-logger">Log a meal <span aria-hidden="true">→</span></a>
+            </div>
+          </li>
+          <li class="notification-item">
+            <span class="notification-symbol meeting-symbol" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18m-13 4h2m4 0h2m-8 3h2" /></svg>
+            </span>
+            <div>
+              <strong>Dietitian check-in coming up</strong>
+              <p>Meet with Dr. Sarah Ahmed to review your routine.</p>
+              <small>Tuesday · 2:00 PM</small>
+              <a href="dietitian.html#assigned-profile">View your dietitian <span aria-hidden="true">→</span></a>
+            </div>
+          </li>
+        </ul>
+        <p class="notification-footnote">These are sample reminders. Notification scheduling is not connected.</p>
+      </aside>
+    </section>
+  </body>
+</html>
