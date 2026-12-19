@@ -117,6 +117,63 @@
             </a>
           </form>
 
+          <details class="dietitian-application">
+            <summary>Apply for dietitian access</summary>
+            <form class="application-form" id="dietitian-application-form">
+              <div class="form-field">
+                <label for="dietitian-type">Dietitian specialty</label>
+                <input
+                  id="dietitian-type"
+                  name="specialty"
+                  type="text"
+                  placeholder="e.g. Sports nutrition"
+                  required
+                >
+              </div>
+
+              <div class="form-field">
+                <label for="dietitian-experience">Years of experience</label>
+                <input
+                  id="dietitian-experience"
+                  name="experience"
+                  type="number"
+                  min="0"
+                  step="1"
+                  placeholder="Years"
+                  required
+                >
+              </div>
+
+              <div class="form-field">
+                <label for="dietitian-application-email">Email address</label>
+                <input
+                  id="dietitian-application-email"
+                  name="email"
+                  type="email"
+                  placeholder="you@example.com"
+                  autocomplete="email"
+                  required
+                >
+              </div>
+
+              <div class="form-field">
+                <label for="dietitian-university">Medical college or university</label>
+                <input
+                  id="dietitian-university"
+                  name="institution"
+                  type="text"
+                  placeholder="Institution name"
+                  required
+                >
+              </div>
+
+              <button class="button button-primary signin-button" type="submit">
+                Submit application
+              </button>
+              <p class="application-message" id="application-message" role="status" hidden></p>
+            </form>
+          </details>
+
           <p class="signup-prompt">New to NutriHealth? <a class="form-link" href="register.html">Create an account</a></p>
           <a class="back-link" href="index.html"><span aria-hidden="true">←</span> Back to home</a>
         </div>
@@ -136,6 +193,16 @@
             signInLink.href = "overview.html";
           }
         });
+      });
+
+      const applicationForm = document.querySelector("#dietitian-application-form");
+      const applicationMessage = document.querySelector("#application-message");
+
+      applicationForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        applicationMessage.textContent =
+          "Application details are valid. This preview does not save or send applications.";
+        applicationMessage.hidden = false;
       });
     </script>
   </body>

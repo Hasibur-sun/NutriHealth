@@ -267,6 +267,54 @@
   height: 16px;
 }
 
+.dietitian-application {
+  display: none;
+  margin-bottom: 20px;
+}
+
+.auth-content:has(#role-dietitian:checked) .dietitian-application {
+  display: block;
+}
+
+.auth-content:has(#role-dietitian:checked) .signup-prompt {
+  display: none;
+}
+
+.dietitian-application summary {
+  width: fit-content;
+  color: var(--brand);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dietitian-application summary:focus-visible {
+  border-radius: 2px;
+  outline: 3px solid rgb(13 122 95 / 18%);
+  outline-offset: 3px;
+}
+
+.application-form {
+  margin-top: 16px;
+}
+
+.application-form .form-field {
+  margin-bottom: 14px;
+}
+
+.application-form .signin-button {
+  margin-top: 2px;
+  cursor: pointer;
+}
+
+.application-message {
+  margin: 12px 0 0;
+  color: var(--brand);
+  font-size: 13px;
+}
+
 .signup-prompt {
   margin: 22px 0 0;
   color: var(--muted);
