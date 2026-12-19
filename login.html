@@ -128,7 +128,13 @@
 
       accountRoles.forEach((role) => {
         role.addEventListener("change", () => {
-          signInLink.href = role.value === "admin" ? "admin.html" : "overview.html";
+          if (role.value === "admin") {
+            signInLink.href = "admin.html";
+          } else if (role.value === "dietitian") {
+            signInLink.href = "Dietitian/index.html";
+          } else {
+            signInLink.href = "overview.html";
+          }
         });
       });
     </script>

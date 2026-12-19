@@ -1,0 +1,1260 @@
+
+/* ==========================================
+   1. COLOR SYSTEM AND RESET
+========================================== */
+
+:root {
+    --background: #f4e8d0;
+    --surface: #fff5e3;
+    --primary: #244a3d;
+    --primary-dark: #193b31;
+    --text: #263b31;
+    --muted: #786c58;
+    --border: #e1d2b5;
+    --sage: #dce6cf;
+    --amber: #ebd2a6;
+    --lavender: #e5dbea;
+    --radius: 22px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+h1,
+h2,
+h3,
+p,
+figure {
+    margin: 0;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 4vw, 46px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: 21px;
+    font-weight: 650;
+    margin-bottom: 7px;
+}
+
+h3 {
+    font-size: 16px;
+    font-weight: 650;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a:focus-visible {
+    outline: 3px solid #a16c2d;
+    outline-offset: 4px;
+}
+
+
+/* ==========================================
+   2. WORKSPACE LAYOUT
+========================================== */
+
+.workspace {
+    display: grid;
+    grid-template-columns: 245px minmax(0, 1fr);
+    width: 100%;
+    min-height: 100vh;
+}
+
+.main-content {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 30px;
+}
+
+.profile,
+.surface,
+.panels,
+.tab-panel,
+.tab-group {
+    min-width: 0;
+    max-width: 100%;
+}
+
+
+/* ==========================================
+   3. SIDEBAR
+========================================== */
+
+.sidebar {
+    background: var(--primary);
+    color: #fff5e3;
+    padding: 32px 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.brand {
+    font-size: 29px;
+    font-weight: 750;
+    letter-spacing: -1.6px;
+    padding-left: 8px;
+}
+
+.brand span {
+    color: #e9c58a;
+}
+
+.sidebar-caption {
+    font-size: 13px;
+    color: #c4d6cc;
+    margin: 13px 8px 33px;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.navigation a {
+    padding: 12px 15px;
+    border-radius: 10px;
+    color: #e3e9da;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.navigation a:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.navigation a.active {
+    background: var(--sage);
+    color: var(--primary-dark);
+    font-weight: 700;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 20px 12px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.17);
+}
+
+.sidebar-bottom a {
+    color: #eacb96;
+    font-size: 13px;
+}
+
+.sidebar-bottom a:hover {
+    color: #fff5e3;
+}
+
+
+/* ==========================================
+   4. PAGE HEADER
+========================================== */
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.eyebrow {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 9px;
+}
+
+.page-header h1 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.page-header p:not(.eyebrow) {
+    color: var(--muted);
+}
+
+.total-badge {
+    display: inline-block;
+    background: #f2e3c5;
+    border: 1px solid var(--border);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 650;
+    white-space: nowrap;
+    padding: 7px 14px;
+    border-radius: 30px;
+}
+
+
+/* ==========================================
+   5. SHARED CARDS AND COLOR CLASSES
+========================================== */
+
+.sage {
+    background: var(--sage);
+}
+
+.amber {
+    background: var(--amber);
+}
+
+.lavender {
+    background: var(--lavender);
+}
+
+.surface {
+    background: var(--surface);
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 5px 18px rgba(85, 65, 30, 0.035);
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* ==========================================
+   6. STATISTICS CARDS
+========================================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+    margin: 24px 0;
+}
+
+.stat-card {
+    padding: 22px;
+    min-width: 0;
+    min-height: 125px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+}
+
+.stat-card > span {
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0.8;
+}
+
+.stat-card strong {
+    font-size: 34px;
+    font-weight: 650;
+    color: var(--primary-dark);
+    line-height: 1.3;
+    margin-top: 7px;
+}
+
+.stat-card strong small {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.stat-card p {
+    font-size: 12px;
+    margin-top: 4px;
+    opacity: 0.8;
+}
+
+
+/* ==========================================
+   7. CLIENT DIRECTORY FILTERS
+========================================== */
+
+.directory,
+.tab-group {
+    position: relative;
+}
+
+/* Accessible hidden radio inputs */
+
+.directory > input[type="radio"],
+.tab-group > input[type="radio"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    top: 0;
+    left: 0;
+    margin: 0;
+    opacity: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 23px;
+}
+
+.filter-bar label {
+    display: inline-block;
+    background: #ecdfc4;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 9px 15px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.filter-bar label:hover {
+    background: var(--sage);
+}
+
+
+/* Active filter */
+
+#all:checked ~ .filter-bar label[for="all"],
+#weight:checked ~ .filter-bar label[for="weight"],
+#fitness:checked ~ .filter-bar label[for="fitness"],
+#wellness:checked ~ .filter-bar label[for="wellness"] {
+    background: var(--primary);
+    color: #fff5e3;
+}
+
+
+/* Keyboard focus */
+
+#all:focus-visible ~ .filter-bar label[for="all"],
+#weight:focus-visible ~ .filter-bar label[for="weight"],
+#fitness:focus-visible ~ .filter-bar label[for="fitness"],
+#wellness:focus-visible ~ .filter-bar label[for="wellness"] {
+    outline: 2px solid #a16c2d;
+    outline-offset: 3px;
+}
+
+
+/* Hide unmatched clients */
+
+#weight:checked ~ .client-list .client-row:not(.weight-client) {
+    display: none;
+}
+
+#fitness:checked ~ .client-list .client-row:not(.fitness-client) {
+    display: none;
+}
+
+#wellness:checked ~ .client-list .client-row:not(.wellness-client) {
+    display: none;
+}
+
+
+/* ==========================================
+   8. CLIENT DIRECTORY ROW DESIGN
+========================================== */
+
+.directory-head,
+.client-row {
+    display: grid;
+    grid-template-columns:
+        minmax(160px, 1.5fr)
+        minmax(105px, 1fr)
+        minmax(80px, 0.8fr)
+        minmax(80px, 0.8fr)
+        36px;
+
+    align-items: center;
+    gap: 12px;
+}
+
+.directory-head {
+    background: #ede1c7;
+    padding: 12px 15px;
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.client-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.client-row {
+    background: #fbefda;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 15px;
+    min-height: 85px;
+    font-size: 13px;
+    min-width: 0;
+
+    transition:
+        background 0.2s,
+        border-color 0.2s,
+        transform 0.2s,
+        box-shadow 0.2s;
+}
+
+.client-row:hover {
+    background: #fff8e9;
+    border-color: #a6bba0;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 16px rgba(36, 74, 61, 0.08);
+}
+
+.client-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.client-photo {
+    width: 53px;
+    height: 53px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    flex-shrink: 0;
+    border: 2px solid #e2d5ba;
+}
+
+.client-identity strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.client-identity small {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.goal-chip,
+.status {
+    display: inline-block;
+    width: fit-content;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+    padding: 6px 10px;
+    border-radius: 25px;
+}
+
+.active-status {
+    background: #dce8d2;
+    color: #31533e;
+}
+
+.pending-status {
+    background: #f3dfb4;
+    color: #805a25;
+}
+
+.profile-arrow {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    background: var(--sage);
+    border-radius: 50%;
+    color: var(--primary);
+    font-size: 18px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.client-row:hover .profile-arrow {
+    background: var(--primary);
+    color: #fff5e3;
+}
+
+
+/* ==========================================
+   9. PROFILE NAVIGATION AND CONNECTION
+========================================== */
+
+.profile-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.back-link,
+.journal-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 25px;
+    transition: background 0.2s;
+}
+
+.back-link {
+    border: 1px solid var(--border);
+    color: var(--primary);
+}
+
+.back-link:hover {
+    background: var(--sage);
+}
+
+.journal-link {
+    background: var(--primary);
+    color: #fff5e3;
+}
+
+.journal-link:hover {
+    background: var(--primary-dark);
+}
+
+
+/* ==========================================
+   10. INDIVIDUAL PROFILE VISIBILITY
+========================================== */
+
+/* Hide every client by default */
+
+.profile {
+    display: none;
+    scroll-margin-top: 20px;
+}
+
+/* Default client */
+
+.profile-default {
+    display: block;
+}
+
+/* Display only selected client */
+
+.profile:target {
+    display: block;
+}
+
+/* Hide Nusrat when Arif or Tania is selected */
+
+.profile:target ~ .profile-default {
+    display: none;
+}
+
+
+/* ==========================================
+   11. PROFILE HERO DESIGN
+========================================== */
+
+.profile-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 27px;
+    padding: 30px;
+    min-height: 200px;
+    background: linear-gradient(
+        120deg,
+        #193d32,
+        #315b48
+    );
+    color: #fff5e3;
+    border-radius: 23px;
+}
+
+.profile-hero::after {
+    content: "";
+    position: absolute;
+    width: 310px;
+    height: 310px;
+    border-radius: 50%;
+    border: 45px solid rgba(245, 230, 187, 0.06);
+    top: -140px;
+    right: -100px;
+    pointer-events: none;
+}
+
+.detail-photo {
+    position: relative;
+    z-index: 1;
+    width: 125px;
+    height: 125px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    border: 4px solid #e9d9b8;
+    background: #d9c9aa;
+}
+
+.hero-info {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+}
+
+.client-id {
+    color: #e7ca96;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.hero-info h1 {
+    color: #fff5e3;
+    font-size: clamp(28px, 4vw, 42px);
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+}
+
+.hero-info > p:not(.client-id) {
+    color: #dce6cf;
+    font-size: 14px;
+}
+
+.hero-info .status {
+    margin-top: 12px;
+}
+
+
+/* ==========================================
+   12. INTERACTIVE PROFILE TABS
+========================================== */
+
+.tab-group {
+    margin-top: 26px;
+}
+
+.tab-switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    background: #e9dcc1;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    width: fit-content;
+    max-width: 100%;
+    padding: 6px;
+    margin-bottom: 20px;
+}
+
+.tab-switch label {
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.tab-switch label:hover {
+    background: #f9efd9;
+    color: var(--primary);
+}
+
+
+/* Selected tab */
+
+.overview-radio:checked ~ .tab-switch label:nth-child(1),
+.weight-radio:checked ~ .tab-switch label:nth-child(2),
+.meals-radio:checked ~ .tab-switch label:nth-child(3) {
+    background: var(--primary);
+    color: #fff5e3;
+}
+
+
+/* Keyboard focus */
+
+.overview-radio:focus-visible ~ .tab-switch label:nth-child(1),
+.weight-radio:focus-visible ~ .tab-switch label:nth-child(2),
+.meals-radio:focus-visible ~ .tab-switch label:nth-child(3) {
+    outline: 2px solid #a16c2d;
+    outline-offset: 3px;
+}
+
+
+/* Hide unselected panels */
+
+.tab-panel {
+    display: none;
+}
+
+
+/* Show selected panel */
+
+.overview-radio:checked ~ .panels .overview-panel,
+.weight-radio:checked ~ .panels .weight-panel,
+.meals-radio:checked ~ .panels .meals-panel {
+    display: block;
+    animation: fade-in 0.3s ease;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==========================================
+   13. HEALTH OVERVIEW
+========================================== */
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 20px;
+}
+
+.info-list {
+    margin: 14px 0 0;
+}
+
+.info-list > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.info-list > div:last-child {
+    border-bottom: none;
+}
+
+.info-list dt {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.info-list dd {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 650;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.insight-card {
+    min-width: 0;
+    border-radius: var(--radius);
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.insight-card h2 {
+    font-family: Georgia, serif;
+    font-weight: 500;
+    font-size: 25px;
+}
+
+.insight-card p {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* ==========================================
+   14. WEIGHT HISTORY CHART
+========================================== */
+
+.weight-chart {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    padding: 22px 8px 8px;
+}
+
+.chart-column {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.chart-column strong {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.chart-column > span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.bar-track {
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    max-width: 100px;
+    height: 170px;
+    background: #eee1c9;
+    border-radius: 12px 12px 5px 5px;
+    overflow: hidden;
+}
+
+.chart-bar {
+    width: 100%;
+    height: var(--height);
+    background: #a6bd9d;
+    border-radius: 12px 12px 0 0;
+    transition: background 0.2s;
+}
+
+.chart-bar.latest {
+    background: var(--primary);
+}
+
+.chart-column:hover .chart-bar {
+    background: #c69b5c;
+}
+
+.chart-caption {
+    margin-top: 15px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   15. UPDATED MEAL LOG DESIGN
+========================================== */
+
+.meal-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.meal-row {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 19px;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: #f8ebd3;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.meal-row:hover {
+    background: #fdf2dd;
+    transform: translateY(-2px);
+}
+
+.meal-photo {
+    display: block;
+    width: 100px;
+    height: 95px;
+    border-radius: 12px;
+    object-fit: cover;
+    object-position: center;
+    background: #e4d5b8;
+}
+
+.meal-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    overflow-wrap: anywhere;
+}
+
+.meal-info h3 {
+    color: var(--primary-dark);
+    font-size: 16px;
+    font-weight: 650;
+}
+
+.meal-info small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.meal-tag {
+    display: inline-block;
+    width: fit-content;
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.meal-row time {
+    font-size: 13px;
+    color: var(--muted);
+    white-space: nowrap;
+    padding-right: 10px;
+}
+
+
+/* ==========================================
+   16. FOOTER
+========================================== */
+
+.page-footer {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 28px;
+}
+
+
+/* ==========================================
+   17. TABLET RESPONSIVE LAYOUT
+========================================== */
+
+@media (max-width: 1150px) {
+
+    .workspace {
+        grid-template-columns: 210px minmax(0, 1fr);
+    }
+
+    .main-content {
+        padding: 22px;
+    }
+
+    .directory-head {
+        display: none;
+    }
+
+    .client-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .client-identity {
+        grid-column: 1 / -1;
+    }
+
+    .profile-arrow {
+        justify-self: end;
+    }
+
+    .overview-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* ==========================================
+   18. MOBILE RESPONSIVE LAYOUT
+========================================== */
+
+@media (max-width: 760px) {
+
+    .workspace {
+        display: block;
+    }
+
+    .sidebar {
+        position: static;
+        height: auto;
+        padding: 18px;
+    }
+
+    .sidebar-caption {
+        margin: 8px 8px 17px;
+    }
+
+    .navigation {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .navigation a {
+        padding: 9px 11px;
+        font-size: 12px;
+    }
+
+    .sidebar-bottom {
+        margin-top: 15px;
+        padding-top: 12px;
+    }
+
+    .main-content {
+        padding: 16px;
+    }
+
+    .profile-toolbar {
+        gap: 8px;
+    }
+
+    .back-link,
+    .journal-link {
+        padding: 8px 12px;
+        font-size: 11px;
+    }
+
+    .profile-hero {
+        padding: 22px;
+        gap: 16px;
+        min-height: 165px;
+    }
+
+    .detail-photo {
+        width: 88px;
+        height: 88px;
+    }
+
+    .hero-info h1 {
+        font-size: 27px;
+    }
+
+    .stats-grid {
+        gap: 9px;
+    }
+
+    .stat-card {
+        padding: 13px;
+        min-height: 100px;
+        border-radius: 13px;
+    }
+
+    .stat-card > span {
+        font-size: 10px;
+    }
+
+    .stat-card strong {
+        font-size: 24px;
+    }
+
+    .stat-card strong small {
+        font-size: 11px;
+    }
+
+    .surface {
+        padding: 17px;
+    }
+
+    .tab-switch {
+        width: 100%;
+        flex-wrap: nowrap;
+    }
+
+    .tab-switch label {
+        flex: 1;
+        text-align: center;
+        padding: 10px 6px;
+        font-size: 11px;
+        overflow-wrap: anywhere;
+    }
+
+    .meal-row {
+        grid-template-columns: 75px minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .meal-photo {
+        width: 75px;
+        height: 75px;
+        grid-row: span 2;
+    }
+
+    .meal-info h3 {
+        font-size: 14px;
+    }
+
+    .meal-row time {
+        grid-column: 2;
+        padding-right: 0;
+    }
+
+    .chart-column strong {
+        font-size: 11px;
+    }
+
+    .weight-chart {
+        gap: 8px;
+        padding: 10px 0;
+    }
+
+    .bar-track {
+        height: 130px;
+    }
+
+}
+
+@media (max-width: 360px) {
+
+    .profile-hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* ==========================================
+   19. REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+
+.create-plan-link {
+    display: inline-flex;
+    align-items: center;
+    background: #ebd2a6;
+    color: #193b31;
+    padding: 10px 17px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 650;
+    margin: 12px 0 0 10px;
+    transition: background 0.2s;
+}
+
+.create-plan-link:hover {
+    background: #fff5e3;
+}
+
+/* CLIENT PROFILE ACTIONS */
+
+.profile-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.profile-actions .status {
+    margin-top: 0;
+}
+
+
+/* CREATE MEAL PLAN BUTTON */
+
+.create-plan-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #ebd2a6;
+    color: #193b31;
+
+    padding: 11px 18px;
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 650;
+
+    transition: background 0.2s, transform 0.2s;
+}
+
+.create-plan-link:hover {
+    background: #fff5e3;
+    transform: translateY(-2px);
+}
+
+.create-plan-link:active {
+    transform: translateY(0);
+}
+
+@media (max-width: 760px) {
+
+    .profile-actions {
+        gap: 8px;
+    }
+
+    .create-plan-link {
+        font-size: 11px;
+        padding: 9px 13px;
+    }
+
+}
+
+.overview-grid {
+    grid-template-columns: 1fr;
+}

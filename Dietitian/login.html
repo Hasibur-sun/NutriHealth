@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dietitian Login | NutriHealth</title>
+    <link rel="stylesheet" href="CSS/auth.css">
+    <link rel="stylesheet" href="CSS/team-theme.css">
+
+</head>
+
+<body>
+
+    <main class="auth-layout">
+
+        <!-- LEFT PANEL -->
+
+        <aside class="intro-panel">
+
+            <a href="login.html" class="brand nh-brand">
+                <span class="nh-logo-mark" aria-hidden="true">♡</span>
+                <span class="nh-brand-name">NutriHealth</span>
+            </a>
+
+            <div class="intro-content">
+
+                <p class="eyebrow">
+                    PROFESSIONAL WORKSPACE
+                </p>
+
+                <h1>
+                    Trusted care starts with verified credentials.
+                </h1>
+
+                <p class="intro-description">
+                    Sign in to manage your clients,
+                    review health records and create
+                    personalized meal plans.
+                </p>
+
+                <ul class="verification-steps">
+
+                    <li>
+                        <span>1</span>
+                        Submit professional qualifications
+                    </li>
+
+                    <li>
+                        <span>2</span>
+                        Wait for administrator approval
+                    </li>
+
+                    <li>
+                        <span>3</span>
+                        Sign in to your dietitian account
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <p class="intro-footer">
+                NutriHealth · Professional access
+            </p>
+
+        </aside>
+
+
+        <!-- RIGHT PANEL -->
+
+        <section class="form-panel">
+
+            <div class="auth-card">
+
+                <p class="eyebrow">DIETITIAN LOGIN</p>
+
+                <h2>Welcome back.</h2>
+
+                <p class="muted">
+                    Sign in with your approved
+                    professional account.
+                </p>
+
+
+                <!-- VERIFICATION NOTICE -->
+
+                <div class="notice">
+
+                    <strong>Verified accounts only</strong>
+
+                    <p>
+                        Dietitian access requires
+                        administrator approval.
+                    </p>
+
+                </div>
+
+
+                <!-- LOGIN FORM -->
+
+                <form action="/auth/dietitian/login" method="post">
+
+                    <div class="field">
+
+                        <label for="email">Professional email</label>
+
+                        <input
+                            type="email"
+                            name="email"
+                            id="email"
+                            placeholder="name@example.com"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="password">Password</label>
+
+                        <input
+                            type="password"
+                            name="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                    </div>
+
+                    <button class="primary-button" type="submit">
+                        Sign in
+                        <span aria-hidden="true">→</span>
+                    </button>
+
+                </form>
+
+
+                <!-- FORGOT PASSWORD -->
+
+                <details class="reset-box">
+
+                    <summary>Forgot password?</summary>
+
+                    <form action="/auth/dietitian/reset" method="post">
+
+                        <div class="field">
+
+                            <label for="reset-email">Account email</label>
+
+                            <input
+                                type="email"
+                                name="email"
+                                id="reset-email"
+                                autocomplete="email"
+                                required
+                            >
+
+                        </div>
+
+                        <button class="outline-button" type="submit">
+                            Request reset link
+                        </button>
+
+                    </form>
+
+                </details>
+
+
+                <!-- NEW DIETITIAN -->
+
+                <div class="account-link">
+
+                    <p>New to NutriHealth?</p>
+
+                    <a class="outline-button" href="verification.html">
+                        Apply for dietitian access
+                    </a>
+
+                </div>
+
+              <a href="index.html" class="outline-button">
+    Preview Dashboard (Demo)
+</a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

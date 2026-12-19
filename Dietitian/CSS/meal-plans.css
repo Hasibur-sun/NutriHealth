@@ -1,0 +1,1164 @@
+/* =========================
+   NUTRIHEALTH THEME
+========================= */
+
+:root {
+    --primary: #0c765d;
+    --primary-dark: #085f4b;
+    --background: #f0f4f8;
+    --surface: #ffffff;
+    --text: #101828;
+    --muted: #667085;
+    --border: #e1e7ec;
+    --mint: #dcf1e8;
+    --blue: #e0edf9;
+    --amber: #faedcf;
+    --lavender: #ebe6f8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    background: var(--background);
+    line-height: 1.5;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+h1, h2, h3, h4, p {
+    margin-top: 0;
+}
+
+button, input, textarea {
+    font: inherit;
+}
+
+.mint {
+    background: var(--mint);
+    color: #096c55;
+}
+
+.blue {
+    background: var(--blue);
+    color: #315e83;
+}
+
+.amber {
+    background: var(--amber);
+    color: #88601e;
+}
+
+.lavender {
+    background: var(--lavender);
+    color: #68548b;
+}
+
+
+/* =========================
+   WORKSPACE AND SIDEBAR
+========================= */
+
+.mp-workspace {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+.mp-sidebar {
+    background: white;
+    border-right: 1px solid var(--border);
+    padding: 30px 18px;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
+}
+
+.mp-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.mp-logo {
+    display: grid;
+    place-items: center;
+    background: var(--primary);
+    color: white;
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    font-size: 30px;
+}
+
+.mp-caption {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 18px 0 40px;
+}
+
+.mp-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.mp-nav a {
+    padding: 14px 16px;
+    color: #475467;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.mp-nav a:hover {
+    background: #edf5f1;
+    color: var(--primary);
+}
+
+.mp-nav a.active {
+    background: var(--mint);
+    color: var(--primary);
+}
+
+.mp-main {
+    min-width: 0;
+    padding: 35px;
+}
+
+
+/* =========================
+   HEADINGS AND BUTTONS
+========================= */
+
+.mp-page-header {
+    margin-bottom: 28px;
+}
+
+.mp-page-header h1 {
+    font-size: 36px;
+    letter-spacing: -1.5px;
+    margin-bottom: 5px;
+}
+
+.mp-page-header p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.mp-back {
+    display: inline-block;
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.mp-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 19px;
+    border: 1px solid var(--primary);
+    border-radius: 9px;
+    background: var(--primary);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
+
+.mp-btn:hover {
+    background: var(--primary-dark);
+    color: white;
+}
+
+.mp-outline {
+    background: white;
+    color: var(--primary);
+}
+
+.mp-outline:hover {
+    background: var(--mint);
+    color: var(--primary);
+}
+
+
+/* =========================
+   STATISTICS
+========================= */
+
+.mp-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 26px;
+}
+
+.mp-stat {
+    border-radius: 16px;
+    padding: 23px;
+    min-height: 132px;
+}
+
+.mp-stat span {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.mp-stat strong {
+    font-size: 36px;
+    line-height: 1.2;
+}
+
+
+/* =========================
+   CARDS AND TABLE
+========================= */
+
+.mp-card {
+    background: var(--surface);
+    padding: 27px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 4px 18px rgba(16, 24, 40, 0.035);
+    margin-bottom: 24px;
+}
+
+.mp-section-heading h2 {
+    font-size: 23px;
+    margin-bottom: 6px;
+}
+
+.mp-section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.mp-table-wrap {
+    overflow-x: auto;
+}
+
+.mp-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: separate;
+    border-spacing: 0 12px;
+}
+
+.mp-table th {
+    text-align: left;
+    padding: 16px;
+    color: #475467;
+    background: #f0f4f7;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.mp-table th:first-child {
+    border-radius: 9px 0 0 9px;
+}
+
+.mp-table th:last-child {
+    border-radius: 0 9px 9px 0;
+}
+
+.mp-table td {
+    padding: 16px;
+    font-size: 14px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.mp-table td:first-child {
+    border-left: 1px solid var(--border);
+    border-radius: 12px 0 0 12px;
+}
+
+.mp-table td:last-child {
+    border-right: 1px solid var(--border);
+    border-radius: 0 12px 12px 0;
+}
+
+.mp-table tbody tr:hover td {
+    background: #f6fbf8;
+}
+
+.mp-person {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.mp-person img {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.mp-person small {
+    display: block;
+    color: var(--muted);
+    margin-top: 4px;
+    font-size: 12px;
+}
+
+.mp-badge {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* =========================
+   FILTER OPTIONS
+========================= */
+
+.mp-control {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+.mp-filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 22px 0 15px;
+}
+
+.mp-filters label {
+    background: #edf2f6;
+    color: #475467;
+    padding: 10px 17px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#filter-all:checked ~ .mp-filters label[for="filter-all"],
+#filter-published:checked ~ .mp-filters label[for="filter-published"],
+#filter-draft:checked ~ .mp-filters label[for="filter-draft"] {
+    background: var(--primary);
+    color: white;
+}
+
+#filter-published:checked ~ .mp-table-wrap tr.draft {
+    display: none;
+}
+
+#filter-draft:checked ~ .mp-table-wrap tr.published {
+    display: none;
+}
+
+
+/* =========================
+   CLIENT HEALTH PROFILE
+========================= */
+
+.mp-client {
+    display: none;
+    scroll-margin-top: 20px;
+}
+
+.mp-client:target {
+    display: block;
+}
+
+.mp-client-hero {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+    background: var(--primary);
+    color: white;
+    border-radius: 14px;
+    padding: 27px;
+    margin-bottom: 22px;
+}
+
+.mp-client-hero img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #c6e9db;
+}
+
+.mp-client-hero h2 {
+    margin: 5px 0;
+    font-size: 30px;
+    letter-spacing: -0.8px;
+}
+
+.mp-client-hero small {
+    color: #d3eee4;
+}
+
+.mp-client-hero p {
+    margin-bottom: 0;
+    color: #d3eee4;
+}
+
+.mp-vitals {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.mp-vitals div {
+    border-radius: 12px;
+    padding: 19px 22px;
+}
+
+.mp-vitals span {
+    font-size: 13px;
+    display: block;
+}
+
+.mp-vitals strong {
+    font-size: 31px;
+    display: block;
+    margin-top: 5px;
+}
+
+.mp-vitals small {
+    font-size: 13px;
+}
+
+.mp-health {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 26px;
+    margin-bottom: 20px;
+}
+
+.mp-health div {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.mp-health dt {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.mp-health dd {
+    margin: 0;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.mp-health dd.mp-warning {
+    color: #986921;
+}
+
+.mp-history {
+    border: 1px solid var(--border);
+    background: #f7f9fb;
+    border-radius: 11px;
+    padding: 16px;
+    margin-top: 12px;
+}
+
+.mp-history summary {
+    cursor: pointer;
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.mp-history p {
+    margin: 13px 0 0;
+    font-size: 14px;
+}
+
+.mp-weight-records {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 17px;
+}
+
+.mp-weight-records div {
+    padding: 13px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.mp-weight-records small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.mp-weight-records strong {
+    display: block;
+    color: var(--primary);
+    margin-top: 5px;
+    font-size: 17px;
+}
+
+
+/* =========================
+   CLIENT SELECTION LOGIC
+========================= */
+
+.mp-main:not(:has(.mp-client:target)) .mp-editor {
+    display: none;
+}
+
+.mp-main:has(.mp-client:target) .mp-empty {
+    display: none;
+}
+
+.title-nusrat,
+.title-arif,
+.title-tania {
+    display: none;
+}
+
+.mp-main:has(#nusrat:target) .title-nusrat,
+.mp-main:has(#arif:target) .title-arif,
+.mp-main:has(#tania:target) .title-tania {
+    display: block;
+}
+
+
+/* =========================
+   WEEKLY PLAN INFORMATION
+========================= */
+
+.mp-content h2 {
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.mp-content p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.mp-plan-title {
+    background: #eef7f2;
+    color: var(--primary);
+    padding: 16px;
+    margin: 20px 0;
+    border-radius: 10px;
+}
+
+.mp-date {
+    margin-top: 17px;
+    margin-bottom: 23px;
+}
+
+.mp-date label,
+.mp-notes label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+.mp-date input {
+    width: 220px;
+    max-width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #f8fafb;
+    color: var(--text);
+}
+
+
+/* =========================
+   DAY TABS
+========================= */
+
+.mp-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    background: #edf2f5;
+    border-radius: 12px;
+    padding: 6px;
+    gap: 5px;
+    margin: 25px 0;
+}
+
+.mp-days label {
+    text-align: center;
+    padding: 13px 5px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: #475467;
+}
+
+.mp-days label:hover {
+    background: var(--mint);
+}
+
+#day1:checked ~ .mp-days label[for="day1"],
+#day2:checked ~ .mp-days label[for="day2"],
+#day3:checked ~ .mp-days label[for="day3"],
+#day4:checked ~ .mp-days label[for="day4"],
+#day5:checked ~ .mp-days label[for="day5"],
+#day6:checked ~ .mp-days label[for="day6"],
+#day7:checked ~ .mp-days label[for="day7"] {
+    background: var(--primary);
+    color: white;
+}
+
+.mp-day {
+    display: none;
+    counter-reset: daily-kcal;
+    margin-bottom: 30px;
+}
+
+#day1:checked ~ .d1,
+#day2:checked ~ .d2,
+#day3:checked ~ .d3,
+#day4:checked ~ .d4,
+#day5:checked ~ .d5,
+#day6:checked ~ .d6,
+#day7:checked ~ .d7 {
+    display: block;
+}
+
+
+/* =========================
+   MEAL GROUPS
+========================= */
+
+.mp-meal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.mp-meal {
+    border-radius: 13px;
+    padding: 16px;
+    border: 1px solid var(--border);
+}
+
+.mp-meal h4 {
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.breakfast {
+    background: #fff5df;
+    color: #8d6025;
+}
+
+.lunch {
+    background: #e5f3e8;
+    color: #2b7251;
+}
+
+.snack {
+    background: #f2ebfa;
+    color: #765b99;
+}
+
+.dinner {
+    background: #e7effa;
+    color: #41688e;
+}
+
+
+/* =========================
+   SAMPLE FOOD CATALOGUE
+
+   CSS image paths start
+   from the CSS folder.
+========================= */
+
+.oats-fruit {
+    --photo: url("../image/meals/oats-fruit.png");
+    --kcal: 250;
+    --portion: "1 sample bowl";
+}
+
+.eggs-toast {
+    --photo: url("../image/meals/eggs-toast.png");
+    --kcal: 290;
+    --portion: "1 sample plate";
+}
+
+.oats-milk {
+    --photo: url("../image/meals/oats-milk.png");
+    --kcal: 240;
+    --portion: "1 sample bowl";
+}
+
+.rice-chicken {
+    --photo: url("../image/meals/rice-chicken.png");
+    --kcal: 450;
+    --portion: "1 sample plate";
+}
+
+.rice-vegetables {
+    --photo: url("../image/meals/rice-vegetables.png");
+    --kcal: 310;
+    --portion: "1 sample plate";
+}
+
+.fruit {
+    --photo: url("../image/meals/fruit.png");
+    --kcal: 120;
+    --portion: "1 sample bowl";
+}
+
+
+/* =========================
+   INDIVIDUAL FOOD ROWS
+========================= */
+
+.food {
+    display: grid;
+    grid-template-columns: 53px minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    gap: 2px 11px;
+    align-items: center;
+    padding: 10px;
+    border: 1px solid transparent;
+    background: white;
+    border-radius: 10px;
+    margin-bottom: 9px;
+    color: var(--text);
+    cursor: pointer;
+    transition: 0.2s;
+    counter-reset: item-kcal var(--kcal);
+}
+
+.food::before {
+    content: "";
+    width: 53px;
+    height: 53px;
+    grid-column: 1;
+    grid-row: 1 / 3;
+    border-radius: 8px;
+    background-image: var(--photo);
+    background-size: cover;
+    background-position: center;
+    background-color: #edf2f6;
+}
+
+.food span {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 13px;
+    font-weight: 700;
+    align-self: end;
+}
+
+.food::after {
+    content: var(--portion) " · " counter(item-kcal) " kcal";
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 11px;
+    color: var(--muted);
+    align-self: start;
+}
+
+.food input {
+    grid-column: 3;
+    grid-row: 1 / 3;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.food:hover {
+    border-color: #a4cfbd;
+}
+
+.food:has(input:checked) {
+    border-color: var(--primary);
+    background: #f0faf5;
+    counter-increment: daily-kcal var(--kcal);
+}
+
+.food:focus-within {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+
+/* =========================
+   CALORIE TOTAL
+========================= */
+
+.mp-total {
+    margin-top: 20px;
+    background: var(--primary);
+    color: white;
+    border-radius: 12px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.mp-total span {
+    font-size: 14px;
+    color: #d9eee5;
+}
+
+.mp-total strong::after {
+    content: counter(daily-kcal) " kcal";
+    font-size: 24px;
+    white-space: nowrap;
+}
+
+
+/* =========================
+   DRAFT AND REVIEW MODES
+========================= */
+
+.mp-draft-heading,
+.mp-review-heading {
+    display: none;
+}
+
+#view-draft:checked ~ .mp-content .mp-edit-heading,
+#view-review:checked ~ .mp-content .mp-edit-heading {
+    display: none;
+}
+
+#view-draft:checked ~ .mp-content .mp-draft-heading,
+#view-review:checked ~ .mp-content .mp-review-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+
+/* Show all seven days in preview */
+
+#view-draft:checked ~ .mp-content .mp-day,
+#view-review:checked ~ .mp-content .mp-day {
+    display: block;
+}
+
+
+/* Hide day tabs in preview */
+
+#view-draft:checked ~ .mp-content .mp-days,
+#view-review:checked ~ .mp-content .mp-days {
+    display: none;
+}
+
+
+/* Show only selected foods in preview */
+
+#view-draft:checked ~ .mp-content .food:not(:has(input:checked)),
+#view-review:checked ~ .mp-content .food:not(:has(input:checked)) {
+    display: none;
+}
+
+#view-draft:checked ~ .mp-content .food input,
+#view-review:checked ~ .mp-content .food input {
+    display: none;
+}
+
+#view-draft:checked ~ .mp-content .food,
+#view-review:checked ~ .mp-content .food {
+    cursor: default;
+    pointer-events: none;
+    grid-template-columns: 53px minmax(0, 1fr);
+}
+
+
+/* Display a message for empty meals */
+
+#view-draft:checked ~ .mp-content .mp-meal:not(:has(input:checked))::after,
+#view-review:checked ~ .mp-content .mp-meal:not(:has(input:checked))::after {
+    content: "No foods selected";
+    display: block;
+    color: var(--muted);
+    background: white;
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+
+/* =========================
+   NOTES AND ACTION BUTTONS
+========================= */
+
+.mp-notes {
+    margin-top: 25px;
+}
+
+.mp-notes textarea {
+    width: 100%;
+    resize: vertical;
+    min-height: 110px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #f8fafb;
+    color: var(--text);
+}
+
+.mp-notes textarea:focus,
+.mp-date input:focus {
+    border-color: var(--primary);
+    outline: 2px solid #c5e8da;
+}
+
+.mp-notes small {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+.mp-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+}
+
+.mp-actions .mp-btn {
+    min-width: 155px;
+}
+
+.preview-actions {
+    display: none;
+}
+
+#view-draft:checked ~ .mp-content .edit-actions,
+#view-review:checked ~ .mp-content .edit-actions {
+    display: none;
+}
+
+#view-draft:checked ~ .mp-content .preview-actions,
+#view-review:checked ~ .mp-content .preview-actions {
+    display: flex;
+}
+
+
+/* =========================
+   KEYBOARD FOCUS
+========================= */
+
+.mp-control:focus-visible ~ .mp-days,
+.mp-control:focus-visible ~ .mp-filters {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+}
+
+.mp-sidebar a:focus-visible,
+.mp-btn:focus-visible,
+.mp-history summary:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 1100px) {
+
+    .mp-workspace {
+        grid-template-columns: 215px minmax(0, 1fr);
+    }
+
+    .mp-main {
+        padding: 22px;
+    }
+
+    .mp-card {
+        padding: 20px;
+    }
+
+    .mp-brand {
+        font-size: 20px;
+    }
+
+    .mp-meal-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 760px) {
+
+    .mp-workspace {
+        display: block;
+    }
+
+    .mp-sidebar {
+        position: static;
+        height: auto;
+        padding: 17px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .mp-caption {
+        display: none;
+    }
+
+    .mp-nav {
+        flex-direction: row;
+        overflow-x: auto;
+        margin-top: 17px;
+        gap: 5px;
+    }
+
+    .mp-nav a {
+        white-space: nowrap;
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .mp-main {
+        padding: 16px;
+    }
+
+    .mp-page-header h1 {
+        font-size: 28px;
+    }
+
+    .mp-card {
+        padding: 15px;
+    }
+
+    .mp-stats,
+    .mp-vitals {
+        gap: 8px;
+    }
+
+    .mp-stat,
+    .mp-vitals div {
+        padding: 12px;
+    }
+
+    .mp-stat strong {
+        font-size: 25px;
+    }
+
+    .mp-vitals strong {
+        font-size: 22px;
+    }
+
+    .mp-vitals span,
+    .mp-stat span {
+        font-size: 11px;
+    }
+
+    .mp-health {
+        grid-template-columns: 1fr;
+    }
+
+    .mp-client-hero {
+        padding: 20px;
+        gap: 14px;
+    }
+
+    .mp-client-hero img {
+        width: 70px;
+        height: 70px;
+    }
+
+    .mp-client-hero h2 {
+        font-size: 21px;
+    }
+
+    .mp-weight-records {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .mp-days {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .mp-total {
+        padding: 15px;
+    }
+
+    .mp-total strong::after {
+        font-size: 20px;
+    }
+
+    .mp-actions .mp-btn {
+        flex: 1;
+    }
+
+}
+
+.mp-view-client {
+    margin-left: auto;
+    background: #ffffff;
+    color: #0c765d;
+    padding: 13px 20px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
+
+.mp-view-client:hover {
+    background: #dcf1e8;
+    color: #085f4b;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 760px) {
+
+    .mp-client-hero {
+        flex-wrap: wrap;
+    }
+
+    .mp-view-client {
+        margin-left: 0;
+        width: 100%;
+        text-align: center;
+    }
+
+}

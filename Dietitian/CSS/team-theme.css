@@ -1,0 +1,1258 @@
+:root {
+    --background: #f1f6f8;
+    --surface: #ffffff;
+    --primary: #0c765d;
+    --primary-dark: #075944;
+
+    --text: #101828;
+    --muted: #64748b;
+    --border: #e0e7ec;
+
+    --sage: #ddf1e8;
+    --amber: #f8e5cc;
+    --lavender: #eae6f8;
+    --coral: #f9e4d2;
+    --peach: #f9e4d2;
+    --blue: #dbeaf8;
+
+    --radius: 14px;
+}
+
+/* Global design */
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+main h1,
+main h2,
+main h3 {
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+main h1 {
+    color: var(--text);
+    font-weight: 750;
+    letter-spacing: -1px;
+}
+
+a {
+    transition: 0.2s ease;
+}
+
+/* Shared sidebar */
+
+body .sidebar {
+    background: #ffffff;
+    color: var(--text);
+    border-right: 1px solid var(--border);
+}
+
+body .sidebar-caption,
+body .workspace-label {
+    color: var(--muted);
+}
+
+body .sidebar nav a {
+    color: #475569;
+    font-weight: 500;
+    border-radius: 9px;
+}
+
+body .sidebar nav a:hover {
+    background: #eef6f2;
+    color: var(--primary);
+}
+
+body .sidebar nav a.active,
+body .sidebar nav a[aria-current="page"] {
+    background: var(--sage);
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* NutriHealth logo */
+
+body .nh-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #101828;
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+body .nh-brand .nh-logo-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    border-radius: 11px;
+    background: var(--primary);
+    color: #ffffff;
+
+    font-size: 29px;
+    font-family: Arial, sans-serif;
+    font-weight: 400;
+
+    flex-shrink: 0;
+}
+
+body .nh-brand .nh-brand-name {
+    color: #101828;
+}
+
+/* Main panels */
+
+body .panel,
+body .card,
+body .plan-card,
+body .client-directory,
+body .plan-list {
+    background: var(--surface);
+    border-color: var(--border);
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.035);
+}
+
+/* Pastel cards */
+
+body .sage {
+    background: var(--sage);
+    color: var(--primary);
+}
+
+body .amber {
+    background: var(--blue);
+    color: #28577c;
+}
+
+body .lavender {
+    background: var(--lavender);
+    color: #63518a;
+}
+
+body .coral,
+body .peach {
+    background: var(--peach);
+    color: #925d38;
+}
+
+/* Client profile headings */
+
+body .client-profile,
+body .profile-hero,
+body .client-hero {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+body .client-profile h2,
+body .profile-hero h1,
+body .profile-hero h2,
+body .client-hero h1 {
+    color: #ffffff;
+}
+
+body .client-profile p,
+body .client-profile small {
+    color: #d9f2e8;
+}
+
+body .client-profile img {
+    border-color: #c2e6d8;
+}
+
+/* Primary buttons */
+
+body .btn.primary,
+body .primary-button,
+body .create-plan-link {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+    border-radius: 9px;
+}
+
+body .btn.primary:hover,
+body .primary-button:hover,
+body .create-plan-link:hover {
+    background: var(--primary-dark);
+}
+
+/* Secondary buttons */
+
+body .btn.secondary,
+body .secondary-button {
+    color: var(--primary);
+    background: #ffffff;
+    border: 1px solid var(--primary);
+}
+
+body .btn.secondary:hover,
+body .secondary-button:hover {
+    background: var(--sage);
+}
+
+/* Input fields */
+
+body input:not([type="radio"]):not([type="checkbox"]),
+body select,
+body textarea {
+    background: #f8fafc;
+    color: var(--text);
+    border: 1px solid #d8e1e8;
+    border-radius: 9px;
+}
+
+body input:focus,
+body select:focus,
+body textarea:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(12, 118, 93, 0.12);
+}
+
+body input::placeholder,
+body textarea::placeholder {
+    color: #8795a5;
+}
+
+/* Meal plan day selection */
+
+body .day-tabs,
+body .filter-tabs {
+    background: #e9eef2;
+    border-radius: 10px;
+}
+
+body .day-tabs label:hover {
+    background: #ddf1e8;
+}
+
+body #day1:checked ~ .day-tabs label[for="day1"],
+body #day2:checked ~ .day-tabs label[for="day2"],
+body #day3:checked ~ .day-tabs label[for="day3"],
+body #day4:checked ~ .day-tabs label[for="day4"],
+body #day5:checked ~ .day-tabs label[for="day5"],
+body #day6:checked ~ .day-tabs label[for="day6"],
+body #day7:checked ~ .day-tabs label[for="day7"] {
+    background: var(--primary);
+    color: white;
+}
+
+/* Meal categories */
+
+body .visual-meal.breakfast,
+body .meal-row.breakfast {
+    background: #f9edda;
+}
+
+body .visual-meal.lunch,
+body .meal-row.lunch {
+    background: #ddf1e8;
+}
+
+body .visual-meal.snack,
+body .meal-row.snack {
+    background: #f9e4d2;
+}
+
+body .visual-meal.dinner,
+body .meal-row.dinner {
+    background: #eae6f8;
+}
+
+/* Food lists */
+
+body .food-options {
+    background: #ffffff;
+    border-radius: 10px;
+}
+
+body .food-option {
+    background: transparent;
+    border-color: #e1e8ed;
+}
+
+body .food-option strong {
+    color: #101828;
+}
+
+body .food-option small {
+    background: #eef2f6;
+    color: #475569;
+}
+
+body .food-option img {
+    background: #f1f6f8;
+}
+
+body .food-option:hover {
+    background: #f0f7f4;
+}
+
+body .food-option:has(input:checked) {
+    background: #ddf1e8;
+    border-color: #8bc6b1;
+}
+
+body .food-option:has(input:checked) small {
+    background: #c5e8da;
+    color: #0c765d;
+}
+
+body input[type="checkbox"],
+body input[type="radio"] {
+    accent-color: var(--primary);
+}
+
+/* Nutrition summary */
+
+body .nutrition-summary {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+body .nutrition-summary h3,
+body .nutrition-grid h2 {
+    color: #ffffff;
+}
+
+body .nutrition-summary p,
+body .nutrition-grid span {
+    color: #d9f2e8;
+}
+
+/* Status indicators */
+
+body .published-badge,
+body .status-active,
+body .active-badge {
+    background: #d8f3e6;
+    color: #0c765d;
+}
+
+body .draft-badge,
+body .pending-badge {
+    background: #fff0cc;
+    color: #94651b;
+}
+
+/* Table styling */
+
+body .table-heading {
+    background: #edf2f6;
+    color: #64748b;
+}
+
+body .plan-row {
+    border-color: #e0e7ec;
+}
+
+body .row-link,
+body .back-link {
+    color: var(--primary);
+}
+
+/* Auth page panels with matching class names */
+
+body .auth-left,
+body .auth-banner,
+body .verification-sidebar {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+/* Mobile */
+
+@media (max-width: 850px) {
+    body .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+}
+
+/* Fix sidebar hover and active colors */
+
+body .sidebar .nav-link:not(.future):hover {
+    background: #e8f4ef !important;
+    color: #0c765d !important;
+}
+
+body .sidebar .nav-link.active {
+    background: #ddf1e8 !important;
+    color: #0c765d !important;
+    font-weight: 700;
+}
+
+body .sidebar .nav-link svg {
+    stroke: currentColor;
+}
+
+body .sidebar .nav-link {
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+body a.create-plan-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #ffffff !important;
+    color: #0c765d !important;
+
+    border: 1px solid #ffffff;
+    border-radius: 9px;
+    padding: 12px 20px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: 0.2s ease;
+}
+
+body a.create-plan-link:hover {
+    background: #ddf1e8 !important;
+    color: #075944 !important;
+    transform: translateY(-2px);
+}
+
+/* Client directory theme */
+
+/* Client rows */
+
+body.clients-page .client-row,
+body.clients-page .directory-row,
+body.clients-page .client-list-row {
+    background: #ffffff;
+    border: 1px solid #e0e7ec;
+    border-radius: 12px;
+    transition: 0.2s ease;
+}
+
+body.clients-page .client-row:hover,
+body.clients-page .directory-row:hover,
+body.clients-page .client-list-row:hover {
+    background: #eaf6f0;
+    border-color: #9acbb9;
+}
+
+/* Table heading */
+
+body.clients-page .table-heading,
+body.clients-page .directory-header,
+body.clients-page .client-table-header,
+body.clients-page .list-header {
+    background: #eaf0f5;
+    color: #475569;
+}
+
+/* Filter buttons */
+
+body.clients-page .filter-tabs label,
+body.clients-page .client-filters label,
+body.clients-page .filter-button,
+body.clients-page .filter-pill {
+    background: #edf2f6;
+    color: #475569;
+    border: 1px solid #e0e7ec;
+}
+
+body.clients-page .filter-button.active,
+body.clients-page .filter-pill.active,
+body.clients-page .filter-tabs label.active {
+    background: #0c765d;
+    color: #ffffff;
+}
+
+/* Profile pictures */
+
+body.clients-page .profile-photo,
+body.clients-page .client-photo {
+    border: 2px solid #d5eae1;
+}
+
+/* ========================================
+   CLIENT DETAILS FINAL UPDATE
+======================================== */
+
+/* Show only the selected client */
+
+.client-details-page .profile {
+    display: none;
+}
+
+.client-details-page .profile-default,
+.client-details-page .profile:target {
+    display: block;
+}
+
+.client-details-page .main-content:has(.profile:target)
+.profile:not(:target) {
+    display: none;
+}
+
+/* Profile hero */
+
+.client-details-page .profile-hero {
+    background: #0c765d;
+    color: #ffffff;
+}
+
+.client-details-page .profile-hero h1 {
+    color: #ffffff;
+}
+
+.client-details-page .client-id {
+    color: #bfe5d7;
+}
+
+.client-details-page .detail-photo {
+    border: 4px solid #cce7dd;
+}
+
+/* Profile action buttons */
+
+.client-details-page .profile-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+body.client-details-page a.create-plan-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 20px;
+
+    background: #ffffff !important;
+    color: #0c765d !important;
+
+    border: 1px solid white;
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: all 0.2s ease;
+}
+
+body.client-details-page a.create-plan-link:hover {
+    background: #ddf1e8 !important;
+    color: #075944 !important;
+    transform: translateY(-2px);
+}
+
+/* Status badges */
+
+.client-details-page .active-status {
+    background: #ddf1e8;
+    color: #0c765d;
+}
+
+.client-details-page .pending-status {
+    background: #fff0cc;
+    color: #94651b;
+}
+
+/* Tabs */
+
+.client-details-page .tab-switch {
+    background: #e7eef3;
+    border-radius: 12px;
+    padding: 6px;
+}
+
+.client-details-page .tab-switch label {
+    color: #64748b;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.client-details-page .tab-switch label:hover {
+    background: #ddf1e8;
+    color: #0c765d;
+}
+
+.client-details-page .overview-radio:checked
+~ .tab-switch label:nth-child(1),
+
+.client-details-page .weight-radio:checked
+~ .tab-switch label:nth-child(2),
+
+.client-details-page .meals-radio:checked
+~ .tab-switch label:nth-child(3) {
+    background: #0c765d;
+    color: white;
+    font-weight: 600;
+}
+
+/* Show selected tab */
+
+.client-details-page .tab-panel {
+    display: none;
+}
+
+.client-details-page .overview-radio:checked
+~ .panels .overview-panel,
+
+.client-details-page .weight-radio:checked
+~ .panels .weight-panel,
+
+.client-details-page .meals-radio:checked
+~ .panels .meals-panel {
+    display: block;
+}
+
+/* White content panels */
+
+.client-details-page .surface {
+    background: #ffffff;
+    border: 1px solid #e0e7ec;
+}
+
+/* ========================================
+   WEIGHT HISTORY LINE CHART
+======================================== */
+
+.weight-trend {
+    margin-top: 25px;
+}
+
+/* Statistics */
+
+.weight-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.weight-summary > div {
+    padding: 20px;
+    border-radius: 12px;
+    background: #eaf0f5;
+}
+
+.weight-summary > div:nth-child(2) {
+    background: #ddf1e8;
+}
+
+.weight-summary > div:nth-child(3) {
+    background: #eae6f8;
+}
+
+.weight-summary small {
+    display: block;
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 9px;
+}
+
+.weight-summary strong {
+    display: block;
+    font-size: 26px;
+    color: #101828;
+}
+
+/* Chart container */
+
+.weight-graph {
+    display: grid;
+    grid-template-columns: 65px minmax(0, 1fr);
+    gap: 15px;
+    margin-top: 35px;
+    margin-bottom: 60px;
+}
+
+/* Y-axis */
+
+.weight-axis {
+    position: relative;
+    height: 240px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.weight-axis span {
+    position: absolute;
+    left: 0;
+    transform: translateY(-50%);
+    white-space: nowrap;
+}
+
+.weight-axis span:nth-child(1) {
+    top: 0%;
+}
+
+.weight-axis span:nth-child(2) {
+    top: 25%;
+}
+
+.weight-axis span:nth-child(3) {
+    top: 50%;
+}
+
+.weight-axis span:nth-child(4) {
+    top: 75%;
+}
+
+.weight-axis span:nth-child(5) {
+    top: 100%;
+}
+
+/* Plot area */
+
+.weight-plot {
+    position: relative;
+    height: 240px;
+
+    margin-left: 10px;
+    margin-right: 30px;
+
+    --x1: 0%;
+    --x2: 41.176%;
+    --x3: 82.353%;
+    --x4: 100%;
+
+    background-image: linear-gradient(
+        to bottom,
+        #e0e7ec 1px,
+        transparent 1px
+    );
+
+    background-size: 100% 25%;
+    border-bottom: 1px solid #e0e7ec;
+}
+
+/* Colored area below line */
+
+.graph-area {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(12, 118, 93, 0.28),
+        rgba(12, 118, 93, 0.02)
+    );
+
+    clip-path: polygon(
+        var(--x1) var(--y1),
+        var(--x2) var(--y2),
+        var(--x3) var(--y3),
+        var(--x4) var(--y4),
+        100% 100%,
+        0% 100%
+    );
+}
+
+/* Connected line */
+
+.graph-line {
+    position: absolute;
+    inset: 0;
+    background: #0c765d;
+
+    clip-path: polygon(
+        var(--x1) calc(var(--y1) - 1px),
+        var(--x2) calc(var(--y2) - 1px),
+        var(--x3) calc(var(--y3) - 1px),
+        var(--x4) calc(var(--y4) - 1px),
+
+        var(--x4) calc(var(--y4) + 2px),
+        var(--x3) calc(var(--y3) + 2px),
+        var(--x2) calc(var(--y2) + 2px),
+        var(--x1) calc(var(--y1) + 2px)
+    );
+}
+
+/* Data points */
+
+.graph-point {
+    position: absolute;
+
+    width: 12px;
+    height: 12px;
+
+    background: #0c765d;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px #0c765d;
+
+    transform: translate(-50%, -50%);
+    z-index: 2;
+}
+
+.point-one {
+    left: var(--x1);
+    top: var(--y1);
+}
+
+.point-two {
+    left: var(--x2);
+    top: var(--y2);
+}
+
+.point-three {
+    left: var(--x3);
+    top: var(--y3);
+}
+
+.point-four {
+    left: var(--x4);
+    top: var(--y4);
+}
+
+/* Weight label above each data point */
+
+.graph-point b {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    color: #0c765d;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* X-axis dates */
+
+.graph-date {
+    position: absolute;
+    bottom: -30px;
+
+    transform: translateX(-50%);
+
+    font-size: 12px;
+    color: #64748b;
+    white-space: nowrap;
+}
+
+.date-one {
+    left: var(--x1);
+}
+
+.date-two {
+    left: var(--x2);
+}
+
+.date-three {
+    left: var(--x3);
+}
+
+.date-four {
+    left: var(--x4);
+}
+
+.graph-note {
+    text-align: center;
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* ========================================
+   CLIENT MEAL LOGS
+======================================== */
+
+.client-details-page .log-source {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.client-details-page .meal-row {
+    background: #f8fafc;
+    border: 1px solid #e0e7ec;
+    border-radius: 12px;
+}
+
+.client-details-page .meal-row:hover {
+    background: #eef6f2;
+}
+
+.client-details-page .meal-photo {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.client-details-page .meal-info h3 {
+    color: #101828;
+}
+
+.client-details-page .meal-info small {
+    color: #64748b;
+}
+
+.client-details-page .total-badge {
+    background: #ddf1e8;
+    color: #0c765d;
+}
+
+/* ========================================
+   MOBILE RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 600px) {
+
+    .weight-summary {
+        gap: 8px;
+    }
+
+    .weight-summary > div {
+        padding: 10px;
+    }
+
+    .weight-summary strong {
+        font-size: 17px;
+    }
+
+    .weight-summary small {
+        font-size: 10px;
+    }
+
+    .weight-axis {
+        height: 180px;
+        font-size: 10px;
+    }
+
+    .weight-graph {
+        grid-template-columns: 43px minmax(0, 1fr);
+        gap: 6px;
+    }
+
+    .weight-plot {
+        height: 180px;
+        margin-right: 15px;
+    }
+
+    .graph-date,
+    .graph-point b {
+        font-size: 10px;
+    }
+
+    .client-details-page .meal-photo {
+        width: 65px;
+        height: 65px;
+    }
+
+}
+
+/* Client directory filter options */
+
+body .nh-directory-filters label,
+body .nh-directory-filters button,
+body .nh-directory-filters a {
+    background: #eaf1f5;
+    color: #475569;
+    border: 1px solid #dce5eb;
+    border-radius: 30px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.2s ease;
+    cursor: pointer;
+}
+
+/* Filter hover */
+
+body .nh-directory-filters label:hover,
+body .nh-directory-filters button:hover,
+body .nh-directory-filters a:hover {
+    background: #ddf1e8;
+    color: #0c765d;
+}
+
+/* Active filter */
+
+body .nh-directory-filters .active,
+body .nh-directory-filters input:checked + label,
+body .nh-directory-filters label:has(input:checked) {
+    background: #0c765d;
+    color: #ffffff;
+    border-color: #0c765d;
+}
+
+/* Table header */
+
+body .nh-directory-heading {
+    background: #ddf1e8 !important;
+    border: 1px solid #cce7dc;
+    border-radius: 10px;
+    color: #0c765d;
+    font-weight: 700;
+}
+
+body .nh-directory-heading span,
+body .nh-directory-heading div {
+    color: #0c765d;
+}
+
+#all:checked ~ .filter-bar label[for="all"],
+#weight:checked ~ .filter-bar label[for="weight"],
+#fitness:checked ~ .filter-bar label[for="fitness"],
+#wellness:checked ~ .filter-bar label[for="wellness"] {
+    background: #0c765d;
+    color: #ffffff;
+    border-color: #0c765d;
+}
+
+/* =====================================
+   CLIENT OVERVIEW - FINAL DESIGN
+===================================== */
+
+body.client-details-page .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+/* Shared information panels */
+
+body .health-profile-card,
+body .lifestyle-card {
+    background: #ffffff;
+    border: 1px solid #dfe7ec;
+    border-radius: 16px;
+    padding: 25px;
+    min-width: 0;
+}
+
+/* Health profile heading */
+
+.health-profile-card h2 {
+    margin: 0 0 20px;
+    padding: 20px;
+
+    background: #e3edf6;
+    color: #214762;
+    border-radius: 11px;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+/* Lifestyle heading */
+
+.lifestyle-heading {
+    background: #ddf1e8;
+    padding: 20px;
+    border-radius: 11px;
+    margin-bottom: 20px;
+}
+
+.lifestyle-heading h2 {
+    margin: 0 0 6px;
+
+    color: #0c765d;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.lifestyle-heading p {
+    margin: 0;
+    color: #52776b;
+    font-size: 13px;
+}
+
+/* Information rows */
+
+.health-profile-card .info-list,
+.lifestyle-card .info-list {
+    margin: 0;
+}
+
+.health-profile-card .info-list > div,
+.lifestyle-card .info-list > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+    padding: 20px 0;
+
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.health-profile-card .info-list dt,
+.lifestyle-card .info-list dt {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.health-profile-card .info-list dd,
+.lifestyle-card .info-list dd {
+    margin: 0;
+
+    color: #101828;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: right;
+}
+
+.health-profile-card .info-list > div:last-child,
+.lifestyle-card .info-list > div:last-child {
+    border-bottom: none;
+}
+
+/* Responsive design */
+
+@media (max-width: 900px) {
+
+    body.client-details-page .overview-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    body .health-profile-card,
+    body .lifestyle-card {
+        padding: 15px;
+    }
+
+    .health-profile-card .info-list > div,
+    .lifestyle-card .info-list > div {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    .health-profile-card .info-list dd,
+    .lifestyle-card .info-list dd {
+        text-align: left;
+    }
+
+}
+
+/* Hide Dietary & Lifestyle Information */
+
+.insight-card {
+    display: none !important;
+}
+
+/* Make Health Profile full width */
+
+.overview-grid {
+    grid-template-columns: 1fr !important;
+}
+
+/* Hide Dietary & Lifestyle Information */
+.overview-grid > :nth-child(2) {
+    display: none !important;
+}
+
+/* Expand Health Profile */
+.overview-grid {
+    grid-template-columns: 1fr !important;
+}
+
+.client-search {
+    margin: 22px 0;
+}
+
+.client-search input {
+    width: 100%;
+    max-width: 420px;
+    padding: 14px 18px;
+    background: #f4f7fb;
+    border: 1px solid #dbe3ee;
+    border-radius: 10px;
+    color: #0f172a;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.client-search input:focus {
+    border-color: #0c765d;
+    box-shadow: 0 0 0 3px rgba(12, 118, 93, 0.12);
+}
+
+.client-search input::placeholder {
+    color: #64748b;
+}
+
+/* LOGIN PAGE - LEFT PANEL FIX */
+
+.intro-panel {
+    background: #0c765d;
+    color: #ffffff;
+}
+
+/* Logo Text */
+
+body .intro-panel .nh-brand,
+body .intro-panel .nh-brand-name {
+    color: #ffffff;
+}
+
+/* Logo Icon */
+
+body .intro-panel .nh-logo-mark {
+    background: #ffffff;
+    color: #0c765d;
+}
+
+/* Main Heading */
+
+.intro-panel .intro-content h1 {
+    color: #ffffff;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    font-size: clamp(32px, 3.4vw, 52px);
+    font-weight: 750;
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+}
+
+/* Description */
+
+.intro-panel .intro-description {
+    color: #e0f2eb;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Professional Workspace */
+
+.intro-panel .eyebrow {
+    color: #bce5d6;
+}
+
+/* Verification Steps */
+
+.intro-panel .verification-steps li {
+    color: #ffffff;
+}
+
+.intro-panel .verification-steps li span {
+    background: #ddf1e8;
+    color: #0c765d;
+}
+
+/* Footer */
+
+.intro-panel .intro-footer {
+    color: #bce5d6;
+}

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Meal Plans | NutriHealth</title>
+    <link rel="stylesheet" href="CSS/meal-plans.css">
+    <link rel="stylesheet" href="CSS/sidebar.css">
+</head>
+
+<body>
+
+<div class="mp-workspace">
+
+    <aside class="nh-sidebar" data-page="meal-plans">
+         <!-- LOGO -->
+
+    <a href="index.html" class="nh-side-brand">
+
+        <span class="nh-side-logo">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>
+            </svg>
+
+        </span>
+
+        <span>NutriHealth</span>
+
+    </a>
+
+    <p class="nh-side-caption">
+        Dietitian workspace
+    </p>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="nh-side-nav" aria-label="Dietitian navigation">
+
+        <!-- DASHBOARD -->
+
+        <a href="index.html" data-menu="dashboard">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+            </svg>
+
+            <span>Dashboard</span>
+
+        </a>
+
+
+        <!-- CLIENTS -->
+
+        <a href="clients.html" data-menu="clients">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M22 21v-2a4 4 0 0 0-3-4M16 3a4 4 0 0 1 0 8"/>
+            </svg>
+
+            <span>Clients</span>
+
+        </a>
+
+
+        <!-- MEAL PLANS -->
+
+        <a href="meal-plans.html" data-menu="meal-plans">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="2"/>
+                <path d="M16 3v4M8 3v4M3 10h18M8 15h2M14 15h2"/>
+            </svg>
+
+            <span>Meal Plans</span>
+
+        </a>
+
+
+        <!-- RESOURCES -->
+
+        <a href="resources.html" data-menu="resources">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 5h7a2 2 0 0 1 2 2v14a3 3 0 0 0-3-3H3z"/>
+                <path d="M21 5h-7a2 2 0 0 0-2 2v14a3 3 0 0 1 3-3h6z"/>
+            </svg>
+
+            <span>Resources</span>
+
+        </a>
+
+
+        <!-- MESSAGES -->
+
+        <a href="messages.html" data-menu="messages">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 11.5a8.4 8.4 0 0 1-9 8.5 9 9 0 0 1-4-.9L3 21l1.8-5A8.5 8.5 0 1 1 21 11.5Z"/>
+            </svg>
+
+            <span>Messages</span>
+
+            <span class="nh-unread-count">5</span>
+
+        </a>
+
+    </nav>
+
+
+    <!-- BACK TO LOGIN -->
+
+    <div class="nh-side-footer">
+
+        <a href="login.html" class="nh-login-button">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10 17l5-5-5-5"/>
+                <path d="M15 12H3"/>
+                <path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/>
+            </svg>
+
+            <span>Back to Login</span>
+
+        </a>
+
+    </div>
+
+
+    </aside>
+
+
+    <main class="mp-main">
+
+        <header class="mp-page-header">
+            <h1>Meal Plans</h1>
+            <p>Create and manage personalized client meal plans.</p>
+        </header>
+
+        <section class="mp-stats">
+
+            <article class="mp-stat mint">
+                <span>Assigned Clients</span>
+                <strong>03</strong>
+            </article>
+
+            <article class="mp-stat blue">
+                <span>Published Plans</span>
+                <strong>02</strong>
+            </article>
+
+            <article class="mp-stat amber">
+                <span>Draft Plans</span>
+                <strong>01</strong>
+            </article>
+
+        </section>
+
+        <section class="mp-card">
+
+            <div class="mp-section-heading">
+                <h2>Client Meal Plans</h2>
+                <p>Select a client to prepare their weekly meal plan.</p>
+            </div>
+
+            <input type="radio" name="filter"
+                   id="filter-all" class="mp-control" checked>
+
+            <input type="radio" name="filter"
+                   id="filter-published" class="mp-control">
+
+            <input type="radio" name="filter"
+                   id="filter-draft" class="mp-control">
+
+            <div class="mp-filters">
+
+                <label for="filter-all">All Clients</label>
+                <label for="filter-published">Published</label>
+                <label for="filter-draft">Draft</label>
+
+            </div>
+
+            <div class="mp-table-wrap">
+                <table class="mp-table">
+
+                    <thead>
+                        <tr>
+                            <th>Client</th>
+                            <th>Health Goal</th>
+                            <th>Plan Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr class="published">
+
+                            <td>
+                                <div class="mp-person">
+
+                                    <img src="image/clients/nusrat.png"
+                                         alt="Nusrat Rahman">
+
+                                    <div>
+                                        <strong>Nusrat Rahman</strong>
+                                        <small>Client #001</small>
+                                    </div>
+
+                                </div>
+                            </td>
+
+                            <td>
+                                <span class="mp-badge mint">
+                                    Weight Management
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="mp-badge mint">
+                                    Published
+                                </span>
+                            </td>
+
+                            <td>
+                                <a class="mp-btn"
+                                   href="plan-builder.html#nusrat">
+                                    Create Meal Plan →
+                                </a>
+                            </td>
+
+                        </tr>
+
+                        <tr class="draft">
+
+                            <td>
+                                <div class="mp-person">
+
+                                    <img src="image/clients/arif.png"
+                                         alt="Arif Hasan">
+
+                                    <div>
+                                        <strong>Arif Hasan</strong>
+                                        <small>Client #002</small>
+                                    </div>
+
+                                </div>
+                            </td>
+
+                            <td>
+                                <span class="mp-badge blue">
+                                    Strength & Fitness
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="mp-badge amber">
+                                    Draft
+                                </span>
+                            </td>
+
+                            <td>
+                                <a class="mp-btn"
+                                   href="plan-builder.html#arif">
+                                    Create Meal Plan →
+                                </a>
+                            </td>
+
+                        </tr>
+
+                        <tr class="published">
+
+                            <td>
+                                <div class="mp-person">
+
+                                    <img src="image/clients/tania.png"
+                                         alt="Tania Sultana">
+
+                                    <div>
+                                        <strong>Tania Sultana</strong>
+                                        <small>Client #003</small>
+                                    </div>
+
+                                </div>
+                            </td>
+
+                            <td>
+                                <span class="mp-badge lavender">
+                                    General Wellness
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="mp-badge mint">
+                                    Published
+                                </span>
+                            </td>
+
+                            <td>
+                                <a class="mp-btn"
+                                   href="plan-builder.html#tania">
+                                    Create Meal Plan →
+                                </a>
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,273 @@
+/* ========================================
+   NUTRIHEALTH COMMON SIDEBAR
+======================================== */
+
+.nh-sidebar {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100vh;
+
+    position: sticky;
+    top: 0;
+    align-self: start;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 30px 18px;
+
+    background: #ffffff;
+    border-right: 1px solid #e0e7ec;
+
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+
+    overflow-y: auto;
+}
+
+
+/* CONSISTENT WORKSPACE WIDTH */
+
+.workspace:has(> .nh-sidebar),
+.mp-workspace:has(> .nh-sidebar),
+.sv-workspace:has(> .nh-sidebar) {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    min-height: 100vh;
+    width: 100%;
+}
+
+
+/* LOGO */
+
+.nh-side-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #101828;
+    text-decoration: none;
+
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -1px;
+
+    white-space: nowrap;
+}
+
+.nh-side-logo {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+    background: #0c765d;
+    color: #ffffff;
+}
+
+.nh-sidebar svg {
+    width: 19px;
+    height: 19px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    flex-shrink: 0;
+}
+
+.nh-side-logo svg {
+    width: 23px;
+    height: 23px;
+    stroke-width: 2;
+}
+
+
+/* WORKSPACE CAPTION */
+
+.nh-side-caption {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 400;
+
+    margin: 17px 0 36px;
+}
+
+
+/* NAVIGATION */
+
+.nh-side-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nh-side-nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-height: 44px;
+    padding: 12px;
+
+    color: #475569;
+    background: transparent;
+
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    text-decoration: none;
+    border-radius: 10px;
+
+    transition: background 0.2s ease,
+                color 0.2s ease;
+}
+
+
+/* HOVER EFFECT */
+
+.nh-side-nav a:hover {
+    background: #eef8f4;
+    color: #0c765d;
+}
+
+
+/* ACTIVE PAGE */
+
+.nh-sidebar[data-page="dashboard"]
+[data-menu="dashboard"],
+
+.nh-sidebar[data-page="clients"]
+[data-menu="clients"],
+
+.nh-sidebar[data-page="meal-plans"]
+[data-menu="meal-plans"],
+
+.nh-sidebar[data-page="resources"]
+[data-menu="resources"],
+
+.nh-sidebar[data-page="messages"]
+[data-menu="messages"] {
+
+    background: #ddf1e8;
+    color: #0c765d;
+    font-weight: 700;
+}
+
+
+/* MESSAGE COUNT */
+
+.nh-unread-count {
+    margin-left: auto;
+
+    min-width: 21px;
+    height: 21px;
+
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #faedcf;
+    color: #92651f;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    border-radius: 50%;
+}
+
+
+/* SIDEBAR FOOTER */
+
+.nh-side-footer {
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+
+/* BACK TO LOGIN BUTTON */
+
+.nh-sidebar .nh-login-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    padding: 13px 10px;
+
+    background: #0c765d;
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+
+    border-radius: 11px;
+
+    box-shadow: 0 4px 12px rgba(12, 118, 93, 0.15);
+
+    transition: background 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.nh-sidebar .nh-login-button:hover {
+    background: #075944;
+
+    box-shadow: 0 6px 16px rgba(12, 118, 93, 0.25);
+}
+
+
+/* KEYBOARD FOCUS */
+
+.nh-sidebar a:focus-visible {
+    outline: 2px solid #0c765d;
+    outline-offset: 3px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 760px) {
+
+    .workspace:has(> .nh-sidebar),
+    .mp-workspace:has(> .nh-sidebar),
+    .sv-workspace:has(> .nh-sidebar) {
+        display: block;
+    }
+
+    .nh-sidebar {
+        position: static;
+        height: auto;
+        padding: 18px;
+
+        border-right: 0;
+        border-bottom: 1px solid #e0e7ec;
+    }
+
+    .nh-side-caption {
+        margin: 10px 0 18px;
+    }
+
+    .nh-side-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .nh-side-nav a {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .nh-sidebar .nh-login-button {
+        width: fit-content;
+        padding: 11px 16px;
+    }
+}

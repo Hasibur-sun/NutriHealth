@@ -1,0 +1,764 @@
+
+/* ================= 1. COLOR PALETTE ================= */
+
+:root {
+    --background: #f7ecd8;
+    --surface: #fff6e6;
+    --primary: #244a3d;
+    --primary-dark: #193b31;
+    --text: #263a31;
+    --muted: #75674f;
+    --border: #e7d8bc;
+    --sage: #dce6cf;
+    --amber: #ecd4ad;
+    --lavender: #e5ddea;
+    --coral: #ecd4bf;
+    --radius: 20px;
+}
+
+
+/* ================= 2. GLOBAL STYLES ================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+h1, h2, p {
+    margin: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:focus-visible {
+    outline: 3px solid #b17633;
+    outline-offset: 3px;
+}
+
+small {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* ================= 3. MAIN LAYOUT ================= */
+
+.workspace {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 238px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 30px 18px;
+    display: flex;
+    flex-direction: column;
+    background: var(--primary);
+    color: #f6eddc;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    max-width: 1600px;
+    padding: 30px 32px 18px;
+}
+
+
+/* ================= 4. SIDEBAR ================= */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 25px;
+    font-weight: 750;
+    letter-spacing: -1.3px;
+}
+
+.brand-icon {
+    display: grid;
+    place-items: center;
+    width: 33px;
+    height: 33px;
+    background: #dce6cf;
+    color: var(--primary);
+    border-radius: 11px;
+}
+
+.brand-dot {
+    color: #d9b678;
+}
+
+.workspace-label {
+    font-size: 12px;
+    color: #c8d6c6;
+    margin: 15px 0 37px;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    border-radius: 11px;
+    padding: 12px 10px;
+    font-size: 13px;
+}
+
+.nav-link svg {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+}
+
+.nav-link.active {
+    background: #dce6cf;
+    color: var(--primary-dark);
+    font-weight: 700;
+}
+
+a.nav-link:not(.active):hover {
+    background: #3c6354;
+}
+
+.nav-link.future {
+    color: #b8cbc0;
+    cursor: default;
+}
+
+.nav-count {
+    margin-left: auto;
+    background: #e4c392;
+    color: #283e33;
+    border-radius: 20px;
+    padding: 1px 7px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.sidebar-note {
+    margin-top: auto;
+    padding: 17px 7px 0;
+    color: #c3d3c7;
+    border-top: 1px solid #507365;
+    font-size: 11px;
+}
+
+
+/* ================= 5. TOP BAR ================= */
+
+.topbar,
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.topbar {
+    margin-bottom: 25px;
+}
+
+.eyebrow {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 650;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: 39px;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -1.3px;
+    color: var(--primary);
+    margin-top: 4px;
+}
+
+h1 span {
+    color: #a96f37;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding-left: 12px;
+}
+
+.avatar {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 750;
+    flex-shrink: 0;
+}
+
+.profile-avatar {
+    width: 42px;
+    height: 42px;
+    background: var(--sage);
+    color: var(--primary);
+}
+
+
+/* ================= 6. STATISTICS CARDS ================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.stat-card {
+    border-radius: var(--radius);
+    padding: 17px 20px;
+}
+
+.sage {
+    background: var(--sage);
+    color: #36533a;
+}
+
+.amber {
+    background: var(--amber);
+    color: #73502e;
+}
+
+.lavender {
+    background: var(--lavender);
+    color: #65536d;
+}
+
+.coral {
+    background: var(--coral);
+    color: #82553d;
+}
+
+.stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-weight: 650;
+}
+
+.stat-symbol {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid currentColor;
+    border-radius: 10px;
+}
+
+.stat-symbol svg {
+    width: 18px;
+    height: 18px;
+}
+
+.stat-value {
+    font-size: 37px;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    font-variant-numeric: tabular-nums;
+    margin: 7px 0 4px;
+}
+
+.stat-card small {
+    color: inherit;
+    font-size: 11px;
+}
+
+
+/* ================= 7. FEATURED PANEL ================= */
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.focus-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 215px;
+    padding: 24px 25px;
+    border-radius: var(--radius);
+    background: var(--primary);
+    color: #fff4df;
+}
+
+.focus-card .eyebrow {
+    color: #e5c69a;
+}
+
+.focus-card h2 {
+    position: relative;
+    z-index: 1;
+    font-family: Georgia, serif;
+    font-size: 34px;
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -.5px;
+    margin: 9px 0 11px;
+}
+
+.focus-card p:not(.eyebrow) {
+    position: relative;
+    z-index: 1;
+    max-width: 330px;
+    color: #dce5d8;
+    font-size: 13px;
+}
+
+.primary-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+    z-index: 1;
+    background: var(--amber);
+    color: var(--primary-dark);
+    border-radius: 10px;
+    margin-top: 16px;
+    padding: 9px 15px;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.primary-button:hover {
+    background: #f5ddb5;
+}
+
+
+/* ================= 8. COMMON PANELS ================= */
+
+.panel {
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 19px 20px;
+    scroll-margin-top: 18px;
+}
+
+.section-heading {
+    margin-bottom: 17px;
+}
+
+.section-heading h2 {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -.2px;
+}
+
+.section-heading p,
+.small-label {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+
+/* ================= 9. MEAL PLAN CHART ================= */
+
+.coverage-layout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+}
+
+.donut {
+    display: grid;
+    place-items: center;
+    width: 135px;
+    height: 135px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: conic-gradient(
+    #0c765d 0% 66.67%,
+    #faedcf 66.67% 100%
+);
+}
+
+.donut-center {
+    display: grid;
+    place-content: center;
+    text-align: center;
+    width: 106px;
+    height: 106px;
+    border-radius: 50%;
+    background: var(--surface);
+}
+
+.donut-center strong {
+    font-size: 30px;
+    color: var(--primary);
+    line-height: 1.2;
+}
+
+.chart-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.chart-legend > div {
+    display: grid;
+    grid-template-columns: 10px 1fr;
+    align-items: center;
+    gap: 2px 7px;
+}
+
+.chart-legend small {
+    grid-column: 2;
+    white-space: nowrap;
+}
+
+.legend-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.green-dot {
+    background: #64856b;
+}
+
+.cream-dot {
+    background: #ead9be;
+}
+
+
+/* ================= 10. CLIENT REVIEW TABLE ================= */
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+th {
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 650;
+    padding: 0 8px 9px 0;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+}
+
+td {
+    border-top: 1px solid var(--border);
+    padding: 11px 8px 11px 0;
+    font-size: 11px;
+}
+
+th:last-child,
+td:last-child {
+    padding-right: 0;
+}
+
+.client {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.client small {
+    font-size: 10px;
+}
+
+
+/* ================= 11. STATUS BADGES ================= */
+
+.tag {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.attention {
+    background: #f0dfb8;
+    color: #704d1e;
+}
+
+.neutral {
+    background: var(--sage);
+    color: #36533a;
+}
+
+.message {
+    background: var(--lavender);
+    color: #65536d;
+}
+
+
+/* ================= 12. RECENT MESSAGES ================= */
+
+.message-row {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    padding: 11px 0;
+    border-top: 1px solid var(--border);
+}
+
+.message-row > div {
+    min-width: 0;
+    flex: 1;
+}
+
+.message-row strong {
+    font-size: 12px;
+}
+
+.message-row p {
+    color: var(--muted);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+time {
+    color: var(--muted);
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+
+/* ================= 13. RECENT ACTIVITY ================= */
+
+.activity-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.activity-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+}
+
+.activity-list strong {
+    display: block;
+    font-size: 12px;
+}
+
+.activity-list time {
+    display: block;
+    margin-left: auto;
+    white-space: normal;
+    max-width: 64px;
+}
+
+.activity-dot {
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #64856b;
+    margin-top: 5px;
+}
+
+.page-footer {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 15px;
+    text-align: center;
+}
+
+
+/* ================= 14. RESPONSIVE DESIGN ================= */
+
+@media (max-width: 1150px) {
+
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .activity-list {
+        grid-template-columns: 1fr;
+    }
+
+    .activity-list li {
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 9px;
+    }
+
+    .activity-list time {
+        max-width: none;
+    }
+}
+
+
+@media (max-width: 900px) {
+
+    .sidebar {
+        width: 205px;
+        padding-inline: 12px;
+    }
+
+    .main-content {
+        padding: 22px 18px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .coverage-layout {
+        justify-content: flex-start;
+    }
+
+    h1 {
+        font-size: 33px;
+    }
+}
+
+
+@media (max-width: 660px) {
+
+    .workspace {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+        padding: 15px;
+    }
+
+    .workspace-label {
+        margin: 5px 0 10px;
+    }
+
+    .navigation {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .nav-link {
+        font-size: 11px;
+        padding: 7px;
+        gap: 5px;
+    }
+
+    .nav-link svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    .sidebar-note {
+        display: none;
+    }
+
+    .main-content {
+        padding: 18px 12px;
+        max-width: 100%;
+    }
+
+    .topbar {
+        align-items: flex-start;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .profile > div:not(.avatar) {
+        display: none;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 14px 17px;
+    }
+
+    .focus-card h2 {
+        font-size: 30px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+
+    .section-heading {
+        flex-wrap: wrap;
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+}
