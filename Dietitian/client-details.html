@@ -334,6 +334,29 @@
                                 Sample records of food logged by this client.
                             </p>
 
+                            <section class="daily-limit-panel" data-client-id="arif" aria-labelledby="arif-limit-heading">
+                                <div class="daily-limit-heading">
+                                    <div>
+                                        <p class="daily-limit-eyebrow">DIETITIAN SETTING</p>
+                                        <h3 id="arif-limit-heading">Daily calorie limit</h3>
+                                        <p>Record a calorie limit for this client and date.</p>
+                                    </div>
+                                </div>
+                                <form class="daily-limit-form">
+                                    <label>
+                                        <span>Date</span>
+                                        <input type="date" name="limit-date" required>
+                                    </label>
+                                    <label>
+                                        <span>Limit (kcal)</span>
+                                        <input type="number" name="limit-calories" min="1" max="10000" step="1" placeholder="e.g. 1,800" required>
+                                    </label>
+                                    <button type="submit">Save daily limit</button>
+                                </form>
+                                <p class="daily-limit-status" role="status" aria-live="polite"></p>
+                                <p class="daily-limit-note">Saved in this browser preview only; not sent to the client.</p>
+                            </section>
+
                             <div class="meal-list">
 
                                 <article class="meal-row">
@@ -649,6 +672,29 @@
                             <p class="log-source">
                                 Sample records of food logged by this client.
                             </p>
+
+                            <section class="daily-limit-panel" data-client-id="tania" aria-labelledby="tania-limit-heading">
+                                <div class="daily-limit-heading">
+                                    <div>
+                                        <p class="daily-limit-eyebrow">DIETITIAN SETTING</p>
+                                        <h3 id="tania-limit-heading">Daily calorie limit</h3>
+                                        <p>Record a calorie limit for this client and date.</p>
+                                    </div>
+                                </div>
+                                <form class="daily-limit-form">
+                                    <label>
+                                        <span>Date</span>
+                                        <input type="date" name="limit-date" required>
+                                    </label>
+                                    <label>
+                                        <span>Limit (kcal)</span>
+                                        <input type="number" name="limit-calories" min="1" max="10000" step="1" placeholder="e.g. 1,800" required>
+                                    </label>
+                                    <button type="submit">Save daily limit</button>
+                                </form>
+                                <p class="daily-limit-status" role="status" aria-live="polite"></p>
+                                <p class="daily-limit-note">Saved in this browser preview only; not sent to the client.</p>
+                            </section>
 
                             <div class="meal-list">
 
@@ -1011,6 +1057,29 @@
                                 Sample records of food logged by this client.
                             </p>
 
+                            <section class="daily-limit-panel" data-client-id="nusrat" aria-labelledby="nusrat-limit-heading">
+                                <div class="daily-limit-heading">
+                                    <div>
+                                        <p class="daily-limit-eyebrow">DIETITIAN SETTING</p>
+                                        <h3 id="nusrat-limit-heading">Daily calorie limit</h3>
+                                        <p>Record a calorie limit for this client and date.</p>
+                                    </div>
+                                </div>
+                                <form class="daily-limit-form">
+                                    <label>
+                                        <span>Date</span>
+                                        <input type="date" name="limit-date" required>
+                                    </label>
+                                    <label>
+                                        <span>Limit (kcal)</span>
+                                        <input type="number" name="limit-calories" min="1" max="10000" step="1" placeholder="e.g. 1,800" required>
+                                    </label>
+                                    <button type="submit">Save daily limit</button>
+                                </form>
+                                <p class="daily-limit-status" role="status" aria-live="polite"></p>
+                                <p class="daily-limit-note">Saved in this browser preview only; not sent to the client.</p>
+                            </section>
+
                             <div class="meal-list">
 
                                 <article class="meal-row">
@@ -1099,6 +1168,110 @@
     </main>
 
 </div>
+
+<script>
+    (() => {
+        const numberFormat = new Intl.NumberFormat();
+        const now = new Date();
+        const localToday = new Date(now.getTime() - now.getTimezoneOffset() * 60000)
+            .toISOString()
+            .slice(0, 10);
+
+        const formatDate = (dateValue) =>
+            new Date(`${dateValue}T12:00:00`).toLocaleDateString(undefined, {
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+            });
+
+        const setStatus = (status, message, state = "") => {
+            status.textContent = message;
+            status.dataset.state = state;
+        };
+
+        document.querySelectorAll(".daily-limit-panel").forEach((panel) => {
+            const form = panel.querySelector(".daily-limit-form");
+            const dateInput = form.elements.namedItem("limit-date");
+            const caloriesInput = form.elements.namedItem("limit-calories");
+            const status = panel.querySelector(".daily-limit-status");
+            const storageKey = (date) =>
+                `nutrihealth:dietitian:daily-limit:${panel.dataset.clientId}:${date}`;
+
+            dateInput.value = localToday;
+
+            const loadLimit = () => {
+                const date = dateInput.value;
+                caloriesInput.value = "";
+
+                if (!date) {
+                    setStatus(status, "Choose a date to view or record its calorie limit.", "error");
+                    return;
+                }
+
+                let savedLimit;
+                try {
+                    savedLimit = localStorage.getItem(storageKey(date));
+                } catch (error) {
+                    console.error("Unable to read the saved client calorie limit.", error);
+                    setStatus(status, "Browser storage is unavailable; this limit cannot be loaded.", "error");
+                    return;
+                }
+
+                if (savedLimit === null) {
+                    setStatus(status, `No calorie limit recorded for ${formatDate(date)}.`);
+                    return;
+                }
+
+                const calories = Number(savedLimit);
+                if (!Number.isInteger(calories) || calories < 1 || calories > 10000) {
+                    console.error("The saved client calorie limit is invalid.");
+                    setStatus(status, "The saved limit is invalid. Enter a new value and save it.", "error");
+                    return;
+                }
+
+                caloriesInput.value = String(calories);
+                setStatus(
+                    status,
+                    `Recorded limit: ${numberFormat.format(calories)} kcal for ${formatDate(date)}.`,
+                    "saved"
+                );
+            };
+
+            dateInput.addEventListener("change", loadLimit);
+            loadLimit();
+
+            form.addEventListener("submit", (event) => {
+                event.preventDefault();
+                if (!form.reportValidity()) {
+                    return;
+                }
+
+                const date = dateInput.value;
+                const calories = Number(caloriesInput.value);
+                if (!Number.isInteger(calories) || calories < 1 || calories > 10000) {
+                    caloriesInput.setCustomValidity("Enter a whole number between 1 and 10,000 kcal.");
+                    caloriesInput.reportValidity();
+                    caloriesInput.setCustomValidity("");
+                    return;
+                }
+
+                try {
+                    localStorage.setItem(storageKey(date), String(calories));
+                } catch (error) {
+                    console.error("Unable to save the client calorie limit.", error);
+                    setStatus(status, "Could not save this limit in browser storage. Please try again.", "error");
+                    return;
+                }
+
+                setStatus(
+                    status,
+                    `Recorded limit: ${numberFormat.format(calories)} kcal for ${formatDate(date)}.`,
+                    "saved"
+                );
+            });
+        });
+    })();
+</script>
 
 </body>
 </html>
