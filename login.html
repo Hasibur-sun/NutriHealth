@@ -103,7 +103,7 @@
               <a class="form-link" href="forgot-password.html">Forgot password?</a>
             </div>
 
-            <a class="button button-primary signin-button" href="overview.html">
+            <a id="signin-link" class="button button-primary signin-button" href="overview.html">
               Sign in
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path
@@ -122,5 +122,15 @@
         </div>
       </section>
     </main>
+    <script>
+      const signInLink = document.querySelector("#signin-link");
+      const accountRoles = document.querySelectorAll('input[name="role"]');
+
+      accountRoles.forEach((role) => {
+        role.addEventListener("change", () => {
+          signInLink.href = role.value === "admin" ? "admin.html" : "overview.html";
+        });
+      });
+    </script>
   </body>
 </html>

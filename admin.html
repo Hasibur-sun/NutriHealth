@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NutriHealth — Admin Panel</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-page">
+  <div class="layout">
+    <aside class="sidebar" aria-label="Admin sidebar">
+      <a class="admin-brand" href="index.html" aria-label="NutriHealth home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path
+              d="M20.8 8.8c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10a4.7 4.7 0 0 1 8.8-2.3 4.7 4.7 0 0 1 8.8 2.3Z"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+        <span>NutriHealth</span>
+      </a>
+      <p class="sidebar-tagline">Find your balance.</p>
+      <nav class="nav" aria-label="Admin navigation">
+        <a href="#dashboard" class="admin-nav-link active" aria-current="page">Dashboard</a>
+        <a href="#users" class="admin-nav-link">Manage Users</a>
+        <a href="#dietitians" class="admin-nav-link">Approve Dietitians <span class="badge">3</span></a>
+        <a href="#food" class="admin-nav-link">Food Database</a>
+        <a href="#reports" class="admin-nav-link">Reports</a>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="workspace-dot" aria-hidden="true"></span>
+        <span><strong>Admin workspace</strong><small>NutriHealth team</small></span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <label class="search-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m16 16 4 4"></path>
+          </svg>
+          <input type="search" class="search" placeholder="Search users, dietitians, foods..." aria-label="Search users, dietitians, foods">
+        </label>
+        <div class="admin-info"><span class="admin-avatar" aria-hidden="true">A</span> Admin</div>
+      </header>
+
+      <!-- 1. Dashboard -->
+      <section id="dashboard" class="section">
+        <div class="section-head">
+          <div>
+            <h1>Dashboard Overview</h1>
+            <p class="subtitle">Smart Health &amp; Diet Recommendation System</p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Total Users</span>
+            <strong class="stat-value">1,245</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Pending Dietitians</span>
+            <strong class="stat-value warn">3</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Food Items</span>
+            <strong class="stat-value">850</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Approved Dietitians</span>
+            <strong class="stat-value ok">24</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Manage Users & Assign Dietitian -->
+      <section id="users" class="section">
+        <div class="section-head">
+          <div>
+            <h2>Manage Users</h2>
+            <p class="subtitle">Manage user accounts and assign each user to a dietitian.</p>
+          </div>
+          <details class="toggle-box">
+            <summary class="btn btn-primary">+ Add User</summary>
+            <form class="inline-form">
+              <input type="text" placeholder="Full Name" required>
+              <input type="email" placeholder="Email" required>
+              <select>
+                <option value="">Select Goal</option>
+                <option>Weight Loss</option>
+                <option>Muscle Gain</option>
+                <option>Glycemic Control</option>
+              </select>
+              <select>
+                <option value="">Assign Dietitian</option>
+                <option>Dr. Elena Rostova</option>
+                <option>Marcus Chen</option>
+                <option>Sarah Al-Mansoor</option>
+              </select>
+              <button type="submit" class="btn btn-primary">Save</button>
+            </form>
+          </details>
+        </div>
+
+        <div class="card table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Email</th>
+                <th>Goal</th>
+                <th>Assigned Dietitian</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Marcus Vance</strong></td>
+                <td>marcus.vance@example.com</td>
+                <td><span class="pill pill-soft">Weight Loss</span></td>
+                <td>
+                  <select class="select-sm">
+                    <option selected>Dr. Elena Rostova</option>
+                    <option>Marcus Chen</option>
+                    <option>Sarah Al-Mansoor</option>
+                  </select>
+                </td>
+                <td><span class="pill pill-green">Active</span></td>
+                <td><button type="button" class="btn btn-sm btn-outline">Remove</button></td>
+              </tr>
+              <tr>
+                <td><strong>Claire Dubois</strong></td>
+                <td>claire.dubois@healthmail.fr</td>
+                <td><span class="pill pill-soft">Glycemic Control</span></td>
+                <td>
+                  <select class="select-sm">
+                    <option>Dr. Elena Rostova</option>
+                    <option selected>Marcus Chen</option>
+                    <option>Sarah Al-Mansoor</option>
+                  </select>
+                </td>
+                <td><span class="pill pill-green">Active</span></td>
+                <td><button type="button" class="btn btn-sm btn-outline">Remove</button></td>
+              </tr>
+              <tr>
+                <td><strong>Priya Sharma</strong></td>
+                <td>priya.sharma@carepoint.in</td>
+                <td><span class="pill pill-soft">Muscle Gain</span></td>
+                <td>
+                  <select class="select-sm">
+                    <option>Dr. Elena Rostova</option>
+                    <option>Marcus Chen</option>
+                    <option selected>Sarah Al-Mansoor</option>
+                  </select>
+                </td>
+                <td><span class="pill pill-green">Active</span></td>
+                <td><button type="button" class="btn btn-sm btn-outline">Remove</button></td>
+              </tr>
+              <tr>
+                <td><strong>Liam Gallagher</strong></td>
+                <td>liam.g@oasisnet.co.uk</td>
+                <td><span class="pill pill-soft">Low Sodium</span></td>
+                <td>
+                  <select class="select-sm">
+                    <option value="" selected>Unassigned</option>
+                    <option>Dr. Elena Rostova</option>
+                    <option>Marcus Chen</option>
+                    <option>Sarah Al-Mansoor</option>
+                  </select>
+                </td>
+                <td><span class="pill pill-red">Inactive</span></td>
+                <td><button type="button" class="btn btn-sm btn-outline">Remove</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. Approve Dietitians -->
+      <section id="dietitians" class="section">
+        <div class="section-head">
+          <div>
+            <h2>Approve Dietitians</h2>
+            <p class="subtitle">Review and approve or reject pending dietitian requests.</p>
+          </div>
+        </div>
+
+        <div class="list">
+          <div class="card request-card">
+            <div>
+              <h3>Dr. Elena Rostova, MS, RD <span class="pill pill-soft">Lic #RD-99281</span></h3>
+              <p class="meta">Clinical Nutritionist &bull; 12 yrs experience &bull; elena.rostova@dietetics.org</p>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn btn-primary">Approve</button>
+              <button type="button" class="btn btn-danger">Reject</button>
+            </div>
+          </div>
+
+          <div class="card request-card">
+            <div>
+              <h3>Marcus Chen, CNS, LDN <span class="pill pill-soft">Lic #CNS-44120</span></h3>
+              <p class="meta">Sports Nutrition &bull; 8 yrs experience &bull; marcus.chen@nutrition.io</p>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn btn-primary">Approve</button>
+              <button type="button" class="btn btn-danger">Reject</button>
+            </div>
+          </div>
+
+          <div class="card request-card">
+            <div>
+              <h3>Sarah Al-Mansoor, PhD, RD <span class="pill pill-soft">Lic #RD-88192</span></h3>
+              <p class="meta">Pediatric Nutrition &bull; 15 yrs experience &bull; s.almansoor@health.org</p>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn btn-primary">Approve</button>
+              <button type="button" class="btn btn-danger">Reject</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Food Database -->
+      <section id="food" class="section">
+        <div class="section-head">
+          <div>
+            <h2>Food Database</h2>
+            <p class="subtitle">Manage food items and nutritional values.</p>
+          </div>
+          <details class="toggle-box">
+            <summary class="btn btn-primary">+ Add Food Item</summary>
+            <form class="inline-form">
+              <input type="text" placeholder="Food Name" required>
+              <input type="text" placeholder="Category" required>
+              <input type="text" placeholder="Serving (e.g. 100g)" required>
+              <input type="number" placeholder="Calories (kcal)" required>
+              <input type="number" step="0.1" placeholder="Protein (g)" required>
+              <input type="number" step="0.1" placeholder="Carbs (g)" required>
+              <input type="number" step="0.1" placeholder="Fats (g)" required>
+              <button type="submit" class="btn btn-primary">Add</button>
+            </form>
+          </details>
+        </div>
+
+        <div class="card table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Food Name</th>
+                <th>Category</th>
+                <th>Serving</th>
+                <th>Calories</th>
+                <th>Protein</th>
+                <th>Carbs</th>
+                <th>Fats</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Hass Avocado</strong></td>
+                <td><span class="pill pill-green">Healthy Fats</span></td>
+                <td>100g</td>
+                <td>160 kcal</td>
+                <td>2.0g</td>
+                <td>8.5g</td>
+                <td>14.7g</td>
+                <td><button type="button" class="btn btn-sm btn-outline">Delete</button></td>
+              </tr>
+              <tr>
+                <td><strong>Grilled Chicken Breast</strong></td>
+                <td><span class="pill pill-soft">Lean Protein</span></td>
+                <td>100g</td>
+                <td>165 kcal</td>
+                <td>31.0g</td>
+                <td>0.0g</td>
+                <td>3.6g</td>
+                <td><button type="button" class="btn btn-sm btn-outline">Delete</button></td>
+              </tr>
+              <tr>
+                <td><strong>Steel Cut Oats</strong></td>
+                <td><span class="pill pill-soft">Whole Grains</span></td>
+                <td>100g</td>
+                <td>379 kcal</td>
+                <td>13.2g</td>
+                <td>67.7g</td>
+                <td>6.5g</td>
+                <td><button type="button" class="btn btn-sm btn-outline">Delete</button></td>
+              </tr>
+              <tr>
+                <td><strong>Greek Yogurt (Non-fat)</strong></td>
+                <td><span class="pill pill-soft">Dairy</span></td>
+                <td>100g</td>
+                <td>59 kcal</td>
+                <td>10.0g</td>
+                <td>3.6g</td>
+                <td>0.4g</td>
+                <td><button type="button" class="btn btn-sm btn-outline">Delete</button></td>
+              </tr>
+              <tr>
+                <td><strong>Baby Spinach</strong></td>
+                <td><span class="pill pill-green">Leafy Greens</span></td>
+                <td>100g</td>
+                <td>23 kcal</td>
+                <td>2.9g</td>
+                <td>3.6g</td>
+                <td>0.4g</td>
+                <td><button type="button" class="btn btn-sm btn-outline">Delete</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. Reports (Minimal: Week/Month, Regular/Irregular User) -->
+      <section id="reports" class="section">
+        <div class="section-head">
+          <div>
+            <h2>Reports</h2>
+            <p class="subtitle">Sort reports by period and user regularity.</p>
+          </div>
+          <form class="report-filters">
+            <select aria-label="Sort by Period">
+              <option>Week</option>
+              <option>Month</option>
+            </select>
+            <select aria-label="Sort by User Type">
+              <option>Regular User</option>
+              <option>Irregular User</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Apply</button>
+          </form>
+        </div>
+
+        <div class="card table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Assigned Dietitian</th>
+                <th>Period</th>
+                <th>User Type</th>
+                <th>Avg. Calories</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Marcus Vance</strong></td>
+                <td>Dr. Elena Rostova</td>
+                <td>Week</td>
+                <td><span class="pill pill-green">Regular User</span></td>
+                <td>1,850 kcal/day</td>
+              </tr>
+              <tr>
+                <td><strong>Claire Dubois</strong></td>
+                <td>Marcus Chen</td>
+                <td>Week</td>
+                <td><span class="pill pill-green">Regular User</span></td>
+                <td>1,720 kcal/day</td>
+              </tr>
+              <tr>
+                <td><strong>Priya Sharma</strong></td>
+                <td>Sarah Al-Mansoor</td>
+                <td>Month</td>
+                <td><span class="pill pill-green">Regular User</span></td>
+                <td>2,100 kcal/day</td>
+              </tr>
+              <tr>
+                <td><strong>Liam Gallagher</strong></td>
+                <td>Unassigned</td>
+                <td>Month</td>
+                <td><span class="pill pill-red">Irregular User</span></td>
+                <td>2,480 kcal/day</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
