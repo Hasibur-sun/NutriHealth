@@ -93,7 +93,9 @@ function filterFoods() {
   foodOptions.forEach((food) => {
     const matchesSearch = food.dataset.name.toLowerCase().includes(searchText);
     const matchesCategory = category === "all" || food.dataset.category === category;
-    const matchesTab = tab === "all" || (tab === "recent" && food.dataset.recent === "yes");
+    const matchesTab = tab === "all"
+      || (tab === "recent" && food.dataset.recent === "yes")
+      || (tab === "favorites" && food.dataset.favorite === "yes");
     const isVisible = matchesSearch && matchesCategory && matchesTab && visibleCount < 5;
     if (isVisible) {
       visibleCount += 1;
@@ -119,6 +121,27 @@ foodOptions.forEach((food) => {
     const servings = selectedFoods[food.dataset.id] || 0;
     selectedFoods[food.dataset.id] = Math.min(servings + 1, 99);
     showSelection();
+  });
+});
+
+// "Save" and "Saved" change the favorite in Django, without loading the page again.
+async function changeFavorite(food, link) {
+  // The meal form already contains the CSRF token, so reuse it.
+  const data = new FormData();
+  data.append("csrfmiddlewaretoken", document.querySelector("#meal-form [name=csrfmiddlewaretoken]").value);
+  const response = await fetch(link.dataset.url, { method: "POST", body: data });
+  const answer = await response.json();
+  food.dataset.favorite = answer.saved ? "yes" : "no";
+  link.textContent = answer.saved ? "Saved" : "Save";
+  setText("favorite-count", document.querySelectorAll('.food-option[data-favorite="yes"]').length);
+  filterFoods();
+}
+
+foodOptions.forEach((food) => {
+  const link = food.querySelector(".favorite-link");
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    changeFavorite(food, link);
   });
 });
 

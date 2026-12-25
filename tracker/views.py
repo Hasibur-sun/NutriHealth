@@ -85,6 +85,7 @@ from .meal_plans import (
 from .models import (
     CalorieLimit,
     DietitianProfile,
+    FavoriteFood,
     Food,
     Meal,
     MealItem,
@@ -95,6 +96,7 @@ from .models import (
     Recipe,
     SleepEntry,
     User,
+    WaterEntry,
     WeightEntry,
 )
 from .notifications import add_notification, check_calorie_limit
@@ -106,6 +108,7 @@ from .nutrition import (
     get_percent,
 )
 from .reports import get_report
+from .search import search_everything
 
 
 # ---------- Small helper functions ----------
@@ -349,6 +352,7 @@ def show_meals_page(request, meal=None):
             selected_foods[item.food_id] = item.servings
 
     recent_items = MealItem.objects.filter(meal__user=request.user)
+    favorites = FavoriteFood.objects.filter(user=request.user)
     return render(request, "tracker/meals.html", {
         "active_page": "meals",
         "search_text": "Search meals or foods",
@@ -356,6 +360,7 @@ def show_meals_page(request, meal=None):
         "meal_groups": get_meal_groups(request.user, today),
         "foods": Food.objects.order_by("id"),
         "recent_food_ids": set(recent_items.values_list("food_id", flat=True)),
+        "favorite_food_ids": set(favorites.values_list("food_id", flat=True)),
         "food_categories": Food.CATEGORY_CHOICES,
         "meal_types": Meal.MEAL_TYPE_CHOICES,
         "selected_type": selected_type,
@@ -420,6 +425,20 @@ def delete_meal(request, meal_id):
     meal = get_object_or_404(Meal, id=meal_id, user=request.user)
     meal.delete()
     return redirect(reverse("meals") + "#logged-meals")
+
+
+# Save a food as a favorite, or remove it if it is saved already. meals.js calls
+# this with fetch(), so the foods chosen in the meal logger are not lost.
+@login_required
+@require_POST
+def change_favorite(request, food_id):
+    if not is_ready_user(request.user):
+        return redirect(get_start_page(request.user))
+    food = get_object_or_404(Food, id=food_id)
+    favorite, created = FavoriteFood.objects.get_or_create(user=request.user, food=food)
+    if not created:
+        favorite.delete()
+    return JsonResponse({"saved": created})
 
 
 # ---------- Daily habits (users only) ----------
@@ -488,6 +507,16 @@ def add_water(request):
         entry.save()
     else:
         remember_errors(request, form)
+    return back_to_habits(day, "hydration")
+
+
+# Delete one of the user's own drinks.
+@login_required
+@require_POST
+def delete_water(request, entry_id):
+    entry = get_object_or_404(WaterEntry, id=entry_id, user=request.user)
+    day = timezone.localdate(entry.drunk_at)
+    entry.delete()
     return back_to_habits(day, "hydration")
 
 
@@ -964,6 +993,21 @@ def new_messages(request, person_id):
         "messages_html": render_to_string(f"{folder}{page}_message_items.html", context, request),
         "conversations_html": render_to_string(f"{folder}{page}_conversations.html", context, request),
         "unread_total": context["unread_count"],
+    })
+
+
+# ---------- Search (users only) ----------
+
+# Show everything that matches ?q=word. The queries are in search.py.
+@login_required
+def search(request):
+    if not is_ready_user(request.user):
+        return redirect(get_start_page(request.user))
+    text = request.GET.get("q", "").strip()
+    return render(request, "tracker/search.html", {
+        "search_text": "Search NutriHealth",
+        "text": text,
+        "groups": search_everything(request.user, text) if text else [],
     })
 
 

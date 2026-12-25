@@ -143,6 +143,12 @@ Also:
   check_calorie_limit() after saving a meal or a limit (once per day). No signals.
 - The popover gets its data from a context processor (see settings.py). Opening it calls
   /notifications/read/ from static/js/notifications.js. Dietitians have no popover.
+- Search: the boxes at the top open /search/?q=word (tracker/search.py), one page for all
+  headings. Only on "My dietitian" does the box search the directory of that page.
+- "Pages" in the search is a fixed list (PAGES in search.py). Change it when an article
+  or a profile section changes.
+- Favorites: FavoriteFood (user, food). "Save" / "Saved" in the meal logger uses fetch().
+- Water entries have a "Delete" link that asks first.
 
 ## Commands (Windows PowerShell)
 - Start the site: `venv\Scripts\python manage.py runserver`

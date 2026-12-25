@@ -159,7 +159,7 @@
             <div class="catalog-tabs" aria-label="Food list filters">
               <button class="is-selected" type="button" data-tab="all">All foods <span>{{ foods|length }}</span></button>
               <button type="button" data-tab="recent">Recent <span>{{ recent_food_ids|length }}</span></button>
-              <button type="button" data-tab="favorites">Favorites <span>0</span></button>
+              <button type="button" data-tab="favorites">Favorites <span id="favorite-count">{{ favorite_food_ids|length }}</span></button>
             </div>
 
             <div class="food-categories" aria-label="Food categories">
@@ -177,6 +177,7 @@
                 data-name="{{ food.name }}"
                 data-category="{{ food.category }}"
                 data-recent="{% if food.id in recent_food_ids %}yes{% else %}no{% endif %}"
+                data-favorite="{% if food.id in favorite_food_ids %}yes{% else %}no{% endif %}"
                 data-serving="{{ food.serving }}"
                 data-calories="{{ food.calories }}"
                 data-protein="{{ food.protein }}"
@@ -188,7 +189,7 @@
                 </span>
                 <div class="food-info">
                   <h3>{{ food.name }}</h3>
-                  <p>{{ food.calories }} kcal <span>·</span> per {{ food.serving }} <span>·</span> P {{ food.protein|floatformat }} g</p>
+                  <p>{{ food.calories }} kcal <span>·</span> per {{ food.serving }} <span>·</span> P {{ food.protein|floatformat }} g <span>·</span> <a class="small-link favorite-link" href="#meal-logger" data-url="{% url 'change_favorite' food.id %}">{% if food.id in favorite_food_ids %}Saved{% else %}Save{% endif %}</a></p>
                 </div>
                 <button type="button" class="food-add">+ Add</button>
               </article>

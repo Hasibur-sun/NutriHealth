@@ -39,10 +39,12 @@ urlpatterns = [
     path("meals/", views.meals, name="meals"),
     path("meals/<int:meal_id>/edit/", views.edit_meal, name="edit_meal"),
     path("meals/<int:meal_id>/delete/", views.delete_meal, name="delete_meal"),
+    path("foods/<int:food_id>/favorite/", views.change_favorite, name="change_favorite"),
 
     # Daily habits
     path("habits/", views.habits, name="habits"),
     path("habits/water/", views.add_water, name="add_water"),
+    path("habits/water/<int:entry_id>/delete/", views.delete_water, name="delete_water"),
     path("habits/sleep/", views.save_sleep, name="save_sleep"),
     path("habits/sleep-goal/", views.save_sleep_goal, name="save_sleep_goal"),
     path("habits/weight/", views.save_weight, name="save_weight"),
@@ -55,6 +57,9 @@ urlpatterns = [
     path("messages/", views.client_messages, name="client_messages"),
     path("messages/<int:person_id>/send/", views.send_message, name="send_message"),
     path("messages/<int:person_id>/new/", views.new_messages, name="new_messages"),
+
+    # Search
+    path("search/", views.search, name="search"),
 
     # Notifications
     path("notifications/read/", views.mark_notifications_read, name="mark_notifications_read"),

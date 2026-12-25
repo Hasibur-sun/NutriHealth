@@ -1,0 +1,39 @@
+{% extends "base_user.html" %}
+{% load static %}
+{# The results of the search box at the top. It reuses the list of the meal plans page. #}
+
+{% block title %}Search results — NutriHealth{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/meal-plans.css' %}">{% endblock %}
+{% block search_value %}{{ text }}{% endblock %}
+
+{% block content %}
+        <main class="dashboard-content">
+          <section class="dashboard-welcome" aria-labelledby="search-title">
+            <div>
+              <p class="dashboard-eyebrow">SEARCH</p>
+              <h1 id="search-title">Search results</h1>
+              <p class="welcome-copy">
+                {% if not text %}Type a word in the search box and press Enter.
+                {% elif not groups %}No results found for “{{ text }}”.
+                {% else %}Results for “{{ text }}”.{% endif %}
+              </p>
+            </div>
+          </section>
+
+          {% for heading, rows in groups %}
+          <section class="previous-plans" style="margin-bottom: 24px" aria-label="{{ heading }}">
+            <div class="section-heading-row">
+              <h2>{{ heading }}</h2>
+            </div>
+            <div class="previous-plan-list">
+              {% for row in rows %}
+              <article class="previous-plan-row">
+                <div><strong style="overflow-wrap: anywhere">{{ row.title|truncatechars:120 }}</strong><small>{{ row.detail }}</small></div>
+                <a class="small-link" href="{{ row.link }}">View <span aria-hidden="true">→</span></a>
+              </article>
+              {% endfor %}
+            </div>
+          </section>
+          {% endfor %}
+        </main>
+{% endblock %}

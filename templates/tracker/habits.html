@@ -152,7 +152,8 @@
                   <time datetime="{{ entry.drunk_at|date:'H:i' }}">{{ entry.drunk_at|date:"g:i A" }}</time>
                   <span class="log-dot" aria-hidden="true"></span>
                   <strong>{{ entry.amount_ml }} ml</strong>
-                  <span class="log-description">Water</span>
+                  <span class="log-description">Water <span>·</span> <a class="small-link" href="#hydration" onclick="event.preventDefault(); if (confirm('Delete this entry?')) document.getElementById('delete-water-{{ entry.id }}').submit();">Delete</a></span>
+                  <form id="delete-water-{{ entry.id }}" action="{% url 'delete_water' entry.id %}" method="post" hidden>{% csrf_token %}</form>
                 </div>
                 {% endfor %}
               </div>

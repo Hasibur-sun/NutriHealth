@@ -9,6 +9,8 @@
 {% block title %}My dietitian — NutriHealth{% endblock %}
 {% block page_css %}<link rel="stylesheet" href="{% static 'css/dietitian.css' %}">{% endblock %}
 {% block body_attributes %} class="dashboard-page dietitian-page"{% endblock %}
+{# On this page, the box at the top searches the directory below. #}
+{% block search_action %}{% url 'my_dietitian' %}#dietitian-directory{% endblock %}
 
 {% block content %}
         <main class="dietitian-content" id="assigned-dietitian">

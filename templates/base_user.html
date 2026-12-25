@@ -104,7 +104,7 @@
               <circle cx="11" cy="11" r="7" />
               <path d="m20 20-4-4" />
             </svg>
-            <input type="search" placeholder="{{ search_text }}" aria-label="{{ search_text }}">
+            <input type="search" name="q" form="search-form" value="{% block search_value %}{% endblock %}" placeholder="{{ search_text }}" aria-label="{{ search_text }}">
           </label>
 
           <div class="topbar-actions">
@@ -157,6 +157,8 @@
         {% endif %}
       </aside>
     </section>
+    {# The search box at the top sends this form. It is here so the box keeps its place in the design. #}
+    <form id="search-form" action="{% block search_action %}{% url 'search' %}{% endblock %}" method="get" hidden></form>
     {% include "tracker/includes/logout_form.html" %}
     <script src="{% static 'js/notifications.js' %}"></script>
     {% block scripts %}{% endblock %}

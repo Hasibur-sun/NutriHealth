@@ -412,3 +412,19 @@ class Notification(models.Model):
     # Show the owner and the text.
     def __str__(self):
         return f"{self.user.email}: {self.text}"
+
+
+# One food that a user saved in the "Favorites" tab of the meal logger.
+class FavoriteFood(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    food = models.ForeignKey(Food, on_delete=models.CASCADE)
+
+    # The same user cannot save the same food twice.
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["user", "food"], name="one_favorite_per_food")
+        ]
+
+    # Show the owner and the food.
+    def __str__(self):
+        return f"{self.user.email}: {self.food.name}"
