@@ -811,6 +811,45 @@ def get_plan_errors(client, form, choices, action, opened_plan_id):
     return errors
 
 
+# Return what the plan form shows when the page opens: the saved plan or an empty form.
+def get_saved_answers(plan, start_text):
+    if plan is None:
+        start_date = read_day(start_text, allow_future=True)
+        return {"choices": {}, "start_value": str(start_date), "notes": "", "plan_id": ""}
+    return {
+        "choices": get_saved_choices(plan),
+        "start_value": str(plan.start_date),
+        "notes": plan.notes,
+        "plan_id": plan.id,
+    }
+
+
+# Return what the dietitian sent, so the form can show it again after a mistake.
+def get_sent_answers(post_data):
+    return {
+        "choices": read_choices(post_data),
+        "start_value": post_data.get("start_date", ""),
+        "notes": post_data.get("notes", ""),
+        "plan_id": post_data.get("plan_id", ""),
+    }
+
+
+# Save the plan as a draft or publish it. The client gets a notification of a published plan.
+def save_and_notify(dietitian, client, form, choices, action):
+    status = "published" if action == "publish" else "draft"
+    plan = save_plan(
+        client, dietitian, form.cleaned_data["start_date"], status,
+        form.cleaned_data["notes"], choices,
+    )
+    if status == "published":
+        add_notification(
+            client,
+            f"{get_name(dietitian)} published a meal plan for you.",
+            f"{reverse('meal_plans')}?plan={plan.id}",
+        )
+    return plan
+
+
 # Create or change the 7-day meal plan of one client.
 @login_required
 def plan_builder(request, client_id):
@@ -820,37 +859,18 @@ def plan_builder(request, client_id):
     client = profile.user
     start_text = request.GET.get("start")
     plan = get_builder_plan(client, start_text)
+    answers = get_saved_answers(plan, start_text)
     errors = []
 
     if request.method == "POST":
         form = MealPlanForm(request.POST)
-        choices = read_choices(request.POST)
+        answers = get_sent_answers(request.POST)
         action = request.POST.get("action")
-        errors = get_plan_errors(client, form, choices, action, request.POST.get("plan_id"))
+        errors = get_plan_errors(client, form, answers["choices"], action, answers["plan_id"])
         if not errors:
-            status = "published" if action == "publish" else "draft"
-            start_date = form.cleaned_data["start_date"]
-            plan = save_plan(
-                client, request.user, start_date, status, form.cleaned_data["notes"], choices
-            )
-            if status == "published":
-                add_notification(
-                    client,
-                    f"{get_name(request.user)} published a meal plan for you.",
-                    f"{reverse('meal_plans')}?plan={plan.id}",
-                )
+            plan = save_and_notify(request.user, client, form, answers["choices"], action)
             address = reverse("plan_builder", args=[client_id])
-            return redirect(f"{address}?start={start_date}&saved=yes")
-        # Show the page again with the answers of the dietitian.
-        start_value = request.POST.get("start_date", "")
-        notes = request.POST.get("notes", "")
-        plan_id = request.POST.get("plan_id", "")
-    else:
-        choices = get_saved_choices(plan)
-        start_date = plan.start_date if plan else read_day(start_text, allow_future=True)
-        start_value = str(start_date)
-        notes = plan.notes if plan else ""
-        plan_id = plan.id if plan else ""
+            return redirect(f"{address}?start={plan.start_date}&saved=yes")
 
     return render(request, "tracker/dietitian/plan_builder.html", {
         "client": get_client_info(profile),
@@ -858,10 +878,10 @@ def plan_builder(request, client_id):
         "weight": get_weight_history(client),
         "recent_meals": Meal.objects.filter(user=client).order_by("-eaten_at")[:3],
         "plan": plan,
-        "plan_id": plan_id,
-        "days": get_builder_days(choices),
-        "start_value": start_value,
-        "notes": notes,
+        "plan_id": answers["plan_id"],
+        "days": get_builder_days(answers["choices"]),
+        "start_value": answers["start_value"],
+        "notes": answers["notes"],
         "errors": errors,
         # After saving, show the preview instead of the form.
         "saved": plan is not None and "saved" in request.GET and not errors,

@@ -78,6 +78,7 @@ def get_meal_rows(client, day):
 
 
 # Return how far to the right each weight is, in percent of the chart width.
+# Example: weights on day 1, day 6 and day 11 are at 0%, 50% and 100%.
 def get_chart_positions(entries):
     total_days = (entries[-1].date - entries[0].date).days
     if total_days == 0:
@@ -91,6 +92,10 @@ def get_chart_positions(entries):
 
 
 # Prepare the weight chart: the axis labels, the points and the CSS positions.
+# x is how far to the right a point is, and y is how far down it is, in percent.
+# Example with the weights 60.0 and 59.5:
+#   step = 0.5 and top = 60.5, so the axis labels are 60.5, 60.0, 59.5, 59.0, 58.5.
+#   60.0 is 1 of the 4 steps below the top, so y = 25%. 59.5 is 2 steps below, so y = 50%.
 def get_weight_graph(entries):
     weights = [float(entry.weight_kg) for entry in entries]
     # There are 4 steps of 0.5 kg. The steps are bigger if the weights differ more.
@@ -102,7 +107,9 @@ def get_weight_graph(entries):
     names = ["one", "two", "three", "four"]
     points = []
     for i, x in enumerate(get_chart_positions(entries)):
+        # The distance from the top, divided by the height of the whole chart.
         y = (top - weights[i]) / (4 * step) * 100
+        # The CSS reads the positions from --x1, --y1, --x2, --y2 and so on.
         style += f"--x{i + 1}:{x:.3f}%; --y{i + 1}:{y:.3f}%; "
         points.append({"name": names[i], "entry": entries[i]})
     # The CSS always needs 4 points, so repeat the last one when there are fewer.

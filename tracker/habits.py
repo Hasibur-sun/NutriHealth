@@ -92,6 +92,11 @@ def get_sleep_summary(user, day):
 
 
 # Place the weights of the last 7 days on the SVG chart (700 wide, 245 high).
+# x is how far to the right a point is, and y is how far down it is.
+# Example with the weights 61.0 and 60.0, where 60.0 is from the third day:
+#   top = 61 and step = 1, so the lines show 61, 60 and 59.
+#   61.0 is on the top line, so y = 30. 60.0 is one line lower, so y = 30 + 55 = 85.
+#   The third day is two days after the first, so x = 68 + 98 * 2 = 264.
 def get_weight_chart(entries, day):
     week = get_week(day)
     # The first day is at x = 68 and each next day is 98 further to the right.
@@ -105,6 +110,7 @@ def get_weight_chart(entries, day):
     top = ceil(max(weights))
     step = max(1, ceil((top - min(weights)) / 3))
     points = []
+    # The newest entry is first in the list, but the line is drawn from left to right.
     for entry in reversed(entries):
         points.append({
             "x": 68 + 98 * week.index(entry.date),
