@@ -14,7 +14,7 @@ def get_name(user):
     return user.get_full_name() or user.email
 
 
-# Return the first letters of the name, for example "SA" for "Dr. Sarah Ahmed".
+# Return the first letters of the name, for example "FL" for "Dr. First Last".
 def get_initials(user):
     words = [word for word in get_name(user).split() if not word.endswith(".")]
     if not words:

@@ -398,3 +398,17 @@ class Message(models.Model):
     # Show who wrote to whom.
     def __str__(self):
         return f"Message from {self.sender.email} to {self.receiver.email}"
+
+
+# One notification for a user, shown in the popover at the top of the page.
+class Notification(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    text = models.CharField(max_length=255)
+    # The address of the page that the notification is about.
+    link = models.CharField(max_length=200)
+    is_read = models.BooleanField(default=False)
+    created_at = models.DateTimeField(default=timezone.now)
+
+    # Show the owner and the text.
+    def __str__(self):
+        return f"{self.user.email}: {self.text}"

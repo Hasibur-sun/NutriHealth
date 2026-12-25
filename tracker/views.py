@@ -6,7 +6,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import PasswordChangeForm
 from django.db import transaction
 from django.db.models import Q
-from django.http import Http404, JsonResponse
+from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.template.loader import render_to_string
 from django.urls import reverse
@@ -90,12 +90,14 @@ from .models import (
     MealItem,
     MealPlan,
     Message,
+    Notification,
     Profile,
     Recipe,
     SleepEntry,
     User,
     WeightEntry,
 )
+from .notifications import add_notification, check_calorie_limit
 from .nutrition import (
     get_calorie_limit,
     get_daily_calories,
@@ -386,6 +388,7 @@ def save_meal(request, meal):
         meal.mealitem_set.all().delete()
         for food, servings in chosen_foods:
             MealItem.objects.create(meal=meal, food=food, servings=servings)
+    check_calorie_limit(request.user)
     return redirect(reverse("meals") + "#logged-meals")
 
 
@@ -696,6 +699,9 @@ def save_calorie_limit(request, client_id):
             date=form.cleaned_data["date"],
             defaults={"calories": form.cleaned_data["calories"]},
         )
+        # With a lower limit, today's meals can suddenly be too much.
+        if is_ready_user(profile.user):
+            check_calorie_limit(profile.user)
     else:
         remember_errors(request, form)
     day = read_day(request.POST.get("limit-date"), allow_future=True)
@@ -766,7 +772,15 @@ def plan_builder(request, client_id):
         if not errors:
             status = "published" if action == "publish" else "draft"
             start_date = form.cleaned_data["start_date"]
-            save_plan(client, request.user, start_date, status, form.cleaned_data["notes"], choices)
+            plan = save_plan(
+                client, request.user, start_date, status, form.cleaned_data["notes"], choices
+            )
+            if status == "published":
+                add_notification(
+                    client,
+                    f"{get_name(request.user)} published a meal plan for you.",
+                    f"{reverse('meal_plans')}?plan={plan.id}",
+                )
             address = reverse("plan_builder", args=[client_id])
             return redirect(f"{address}?start={start_date}&saved=yes")
         # Show the page again with the answers of the dietitian.
@@ -914,6 +928,13 @@ def send_message(request, person_id):
         if request.user.role != "dietitian":
             message.category = ""
         message.save()
+        # Dietitians have no notifications. They see the unread number in the sidebar.
+        if partner.role == "user":
+            add_notification(
+                partner,
+                f"{get_name(request.user)} sent you a message.",
+                reverse("client_messages"),
+            )
     else:
         remember_errors(request, form)
     if request.user.role == "dietitian":
@@ -944,6 +965,20 @@ def new_messages(request, person_id):
         "conversations_html": render_to_string(f"{folder}{page}_conversations.html", context, request),
         "unread_total": context["unread_count"],
     })
+
+
+# ---------- Notifications (users only) ----------
+
+# Mark the user's own notifications as read. notifications.js calls this when the
+# popover opens. last_id is the newest one on the page, so newer ones stay unread.
+@login_required
+@require_POST
+def mark_notifications_read(request):
+    last_id = request.POST.get("last_id", "")
+    if last_id.isdecimal():
+        Notification.objects.filter(user=request.user, id__lte=int(last_id)).update(is_read=True)
+    # 204 means: done, there is nothing to show.
+    return HttpResponse(status=204)
 
 
 # ---------- My dietitian (users only) ----------

@@ -19,6 +19,7 @@ from .models import (
     MealPlan,
     MealPlanItem,
     Message,
+    Notification,
     Profile,
     Recipe,
     SleepEntry,
@@ -1527,3 +1528,149 @@ class ForgotPasswordTests(AccountTestCase):
         self.assertContains(self.choose_password(link, "123", "123"), "too short")
         user.refresh_from_db()
         self.assertTrue(user.check_password(PASSWORD))
+
+
+# Tests for the notifications of the users.
+class NotificationTests(AccountTestCase):
+
+    # A user with a dietitian, and another user.
+    def setUp(self):
+        self.dietitian = self.make_dietitian("d@test.com", "approved").user
+        self.dietitian.first_name = "Dana"
+        self.dietitian.save()
+        self.user = self.make_finished_user("u@test.com")
+        self.user.profile.dietitian = self.dietitian
+        self.user.profile.save()
+        self.other_user = self.make_finished_user("other@test.com")
+        self.food = Food.objects.create(
+            name="Test cake", category="grains", serving="1 slice", calories=1000,
+            protein=1, carbs=1, fat=1,
+        )
+
+    # Return the texts of the user's notifications, oldest first.
+    def get_texts(self, user):
+        return list(Notification.objects.filter(user=user).order_by("id").values_list("text", flat=True))
+
+    # Log a meal with some servings of 1,000 kcal.
+    def log_meal(self, servings):
+        self.client.force_login(self.user)
+        self.client.post(reverse("meals"), {"meal_type": "lunch", f"food_{self.food.id}": servings})
+
+    # Set today's calorie limit as the dietitian.
+    def set_limit(self, calories, day=None):
+        self.client.force_login(self.dietitian)
+        self.client.post(
+            reverse("save_calorie_limit", args=[self.user.id]),
+            {"limit-date": day or timezone.localdate(), "limit-calories": calories},
+        )
+
+    # Save a full 7-day plan as the dietitian. The action is "draft" or "publish".
+    def send_plan(self, action):
+        recipe = Recipe.objects.filter(category="lunch").first()
+        data = {"start_date": timezone.localdate(), "action": action}
+        for day in range(1, 8):
+            data[f"d{day}-lunch"] = recipe.id
+        plan = MealPlan.objects.first()
+        data["plan_id"] = plan.id if plan else ""
+        self.client.force_login(self.dietitian)
+        self.client.post(reverse("plan_builder", args=[self.user.id]), data)
+
+    def test_message_makes_a_notification_for_the_user(self):
+        self.client.force_login(self.dietitian)
+        self.client.post(reverse("send_message", args=[self.user.id]), {"text": "Hello"})
+        notification = Notification.objects.get()
+        self.assertEqual(notification.user, self.user)
+        self.assertEqual(notification.text, "Dana sent you a message.")
+        self.assertEqual(notification.link, reverse("client_messages"))
+        # An empty message is not sent, so it makes no notification.
+        self.client.post(reverse("send_message", args=[self.user.id]), {"text": ""})
+        # Dietitians see the unread number instead.
+        self.client.force_login(self.user)
+        self.client.post(reverse("send_message", args=[self.dietitian.id]), {"text": "Hi"})
+        self.assertEqual(Notification.objects.count(), 1)
+
+    def test_only_a_published_plan_makes_a_notification(self):
+        self.send_plan("draft")
+        self.assertEqual(self.get_texts(self.user), [])
+        self.send_plan("publish")
+        self.assertEqual(self.get_texts(self.user), ["Dana published a meal plan for you."])
+        self.client.force_login(self.user)
+        self.assertEqual(self.client.get(Notification.objects.get().link).status_code, 200)
+
+    def test_going_over_the_limit_is_told_once_per_day(self):
+        self.set_limit(1500)
+        self.log_meal(1)
+        self.assertEqual(self.get_texts(self.user), [])
+        self.log_meal(1)
+        text = "You went over your calorie limit of 1,500 kcal."
+        self.assertEqual(self.get_texts(self.user), [text])
+        self.log_meal(1)
+        self.assertEqual(len(self.get_texts(self.user)), 1)
+        # On a new day, the user is told again.
+        Notification.objects.update(created_at=timezone.now() - timedelta(days=1))
+        self.log_meal(1)
+        self.assertEqual(len(self.get_texts(self.user)), 2)
+        self.assertEqual(self.get_texts(self.other_user), [])
+
+    def test_calculated_target_is_used_without_a_dietitian_limit(self):
+        self.log_meal(9)
+        self.assertEqual(len(self.get_texts(self.user)), 1)
+
+    def test_lower_limit_can_put_the_user_over_it(self):
+        self.log_meal(1)
+        # A limit for another day changes nothing today.
+        self.set_limit(500, timezone.localdate() + timedelta(days=1))
+        self.assertEqual(self.get_texts(self.user), [])
+        self.set_limit(500)
+        self.assertEqual(len(self.get_texts(self.user)), 1)
+
+    def test_limit_works_for_a_client_without_a_finished_profile(self):
+        self.user.profile.height_cm = None
+        self.user.profile.save()
+        self.set_limit(500)
+        self.assertEqual(CalorieLimit.objects.count(), 1)
+
+    def test_popover_shows_the_newest_five_of_this_user(self):
+        for number in range(1, 7):
+            Notification.objects.create(user=self.user, text=f"Note {number}.", link="/overview/")
+        Notification.objects.create(user=self.other_user, text="Secret.", link="/overview/")
+        self.client.force_login(self.user)
+        for page in ["overview", "meals", "habits", "meal_plans", "my_dietitian",
+                     "client_messages", "recipes_guides", "user_profile"]:
+            response = self.client.get(reverse(page))
+            shown = [notification.text for notification in response.context["notifications"]]
+            self.assertEqual(shown, ["Note 6.", "Note 5.", "Note 4.", "Note 3.", "Note 2."])
+            self.assertContains(response, "6 new notifications")
+            self.assertContains(response, "has-notifications")
+            self.assertNotContains(response, "Secret.")
+
+    def test_page_without_notifications(self):
+        self.client.force_login(self.user)
+        response = self.client.get(reverse("overview"))
+        self.assertContains(response, "No notifications yet")
+        self.assertNotContains(response, "has-notifications")
+
+    def test_opening_marks_only_the_own_shown_notifications(self):
+        first = Notification.objects.create(user=self.user, text="First", link="/overview/")
+        other = Notification.objects.create(user=self.other_user, text="Other", link="/overview/")
+        # This one arrives after the page was loaded, so the user has not seen it.
+        newer = Notification.objects.create(user=self.user, text="Newer", link="/overview/")
+        self.client.force_login(self.user)
+        address = reverse("mark_notifications_read")
+        self.assertEqual(self.client.post(address, {"last_id": other.id}).status_code, 204)
+        read = Notification.objects.filter(is_read=True)
+        self.assertEqual(list(read), [first])
+        self.assertEqual(self.client.post(address, {"last_id": "abc"}).status_code, 204)
+        # Opening the address without POST, or without login, changes nothing.
+        self.assertEqual(self.client.get(address).status_code, 405)
+        self.client.logout()
+        self.assertIn(reverse("login"), self.client.post(address, {"last_id": newer.id}).url)
+        self.assertEqual(Notification.objects.filter(is_read=True).count(), 1)
+
+    def test_pages_have_no_made_up_names(self):
+        self.client.force_login(self.user)
+        for page in ["overview", "meals", "habits", "meal_plans", "my_dietitian",
+                     "client_messages", "recipes_guides", "user_profile"]:
+            response = self.client.get(reverse(page))
+            for name in ["Sarah", "Marcus", "Elena", "Julian", "Alex Morgan"]:
+                self.assertNotContains(response, name)

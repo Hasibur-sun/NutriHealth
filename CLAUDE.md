@@ -138,6 +138,11 @@ Also:
 - Forgot password uses Django's built-in class-based views (the user allowed this
   exception). They are set up in tracker/urls.py. The reset email is printed in the
   terminal (EMAIL_BACKEND in settings.py). All password pages share base_password.html.
+- Notifications: the Notification table and tracker/notifications.py. The views call
+  add_notification() for a message to a user and for a published meal plan, and
+  check_calorie_limit() after saving a meal or a limit (once per day). No signals.
+- The popover gets its data from a context processor (see settings.py). Opening it calls
+  /notifications/read/ from static/js/notifications.js. Dietitians have no popover.
 
 ## Commands (Windows PowerShell)
 - Start the site: `venv\Scripts\python manage.py runserver`

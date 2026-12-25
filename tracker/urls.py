@@ -56,6 +56,9 @@ urlpatterns = [
     path("messages/<int:person_id>/send/", views.send_message, name="send_message"),
     path("messages/<int:person_id>/new/", views.new_messages, name="new_messages"),
 
+    # Notifications
+    path("notifications/read/", views.mark_notifications_read, name="mark_notifications_read"),
+
     # My dietitian and the user's own profile
     path("my-dietitian/", views.my_dietitian, name="my_dietitian"),
     path("my-profile/", views.user_profile, name="user_profile"),

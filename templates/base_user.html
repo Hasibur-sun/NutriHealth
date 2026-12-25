@@ -108,7 +108,7 @@
           </label>
 
           <div class="topbar-actions">
-            <a class="icon-button has-notifications" href="#notifications" aria-label="Open notifications">
+            <a class="icon-button{% if unread_notifications %} has-notifications{% endif %}" id="notification-button" href="#notifications" aria-label="Open notifications">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
                 <path d="M10 21h4" />
@@ -128,30 +128,36 @@
       </div>
     </div>
     {% block page_overlay %}{% endblock %}
-    <section class="notification-overlay" id="notifications" aria-label="Notifications">
+    <section class="notification-overlay" id="notifications" aria-label="Notifications" data-url="{% url 'mark_notifications_read' %}" data-last-id="{{ notifications.0.id }}">
       <a class="notification-overlay-backdrop" href="#" aria-label="Close notifications"></a>
       <aside class="notification-popover" role="dialog" aria-modal="true" aria-labelledby="notification-title" tabindex="-1">
         <header class="notification-heading">
           <div><p class="section-eyebrow">YOUR DAILY CHECK-IN</p><h2 id="notification-title">Notifications</h2></div>
           <a class="notification-close" href="#" aria-label="Close notifications">×</a>
         </header>
-        <p class="notification-count">3 reminders for your routine</p>
+        {% if notifications %}
+        <p class="notification-count">{{ unread_notifications }} new notification{{ unread_notifications|pluralize }}</p>
         <ul class="notification-list">
+          {% for notification in notifications %}
           <li class="notification-item">
-            <span class="notification-symbol water-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3s6 7 6 12a6 6 0 0 1-12 0c0-5 6-12 6-12Z"/><path d="M9 16a3 3 0 0 0 3 3"/></svg></span>
-            <div><strong>Time for a water break</strong><p>A gentle reminder to pause and hydrate.</p><small>Today · 10:30 AM</small><a href="{% url 'habits' %}#hydration">View daily habits <span aria-hidden="true">→</span></a></div>
-          </li>
-          <li class="notification-item">
-            <span class="notification-symbol meal-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M17 3v18m0-18c2 2 3 5 3 8h-3"/></svg></span>
-            <div><strong>Log your evening meal</strong><p>Your meal diary is ready when you are.</p><small>Today · 6:00 PM</small><a href="{% url 'meals' %}#meal-logger">Log a meal <span aria-hidden="true">→</span></a></div>
-          </li>
-          <li class="notification-item">
+            {# The link shows what the notification is about, so it chooses the icon. #}
+            {% if "/messages/" in notification.link %}
+            <span class="notification-symbol water-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8m-8 4h5"/></svg></span>
+            {% elif "/meal-plans/" in notification.link %}
             <span class="notification-symbol meeting-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 4h2m4 0h2m-8 3h2"/></svg></span>
-            <div><strong>Dietitian check-in coming up</strong><p>Meet with Dr. Sarah Ahmed to review your routine.</p><small>Tuesday · 2:00 PM</small><a href="{% url 'my_dietitian' %}#assigned-profile">View your dietitian <span aria-hidden="true">→</span></a></div>
+            {% else %}
+            <span class="notification-symbol meal-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M17 3v18m0-18c2 2 3 5 3 8h-3"/></svg></span>
+            {% endif %}
+            <div><strong>{{ notification.text }}</strong><small>{% now "Y-m-d" as today_text %}{% if notification.created_at|date:"Y-m-d" == today_text %}Today{% else %}{{ notification.created_at|date:"j F" }}{% endif %} · {{ notification.created_at|date:"g:i A" }}</small><a href="{{ notification.link }}">View <span aria-hidden="true">→</span></a></div>
           </li>
+          {% endfor %}
         </ul>
+        {% else %}
+        <p class="notification-count">No notifications yet</p>
+        {% endif %}
       </aside>
     </section>
     {% include "tracker/includes/logout_form.html" %}
+    <script src="{% static 'js/notifications.js' %}"></script>
     {% block scripts %}{% endblock %}
 {% endblock %}
