@@ -1,0 +1,247 @@
+{% extends "base_dietitian.html" %}
+{% load static %}
+{# Messages between the dietitian and one client. Each client has their own address. #}
+{# The CSS only shows a conversation with the names "chat-nusrat" and "nusrat-chat", #}
+{# so the open conversation always uses these names, whoever the client is. #}
+
+{% block title %}Messages | NutriHealth{% endblock %}
+
+{% block main_css %}<link rel="stylesheet" href="{% static 'dietitian/CSS/services.css' %}">
+    <link rel="stylesheet" href="{% static 'dietitian/CSS/sidebar.css' %}">{% endblock %}
+
+{% block workspace_class %}sv-workspace{% endblock %}
+
+{% block content %}
+    <main class="sv-main">
+
+        <header class="sv-header">
+
+            <h1>Messages</h1>
+
+            <p>Communicate with your clients and share recommendations.</p>
+
+        </header>
+
+
+        <!-- OPEN CONVERSATION -->
+
+        <input type="radio"
+               name="conversation"
+               id="chat-nusrat"
+               class="sv-control"
+               checked>
+
+
+        <div class="chat-layout">
+
+            <!-- CLIENT CONVERSATION LIST -->
+
+            <aside class="conversation-list" id="conversation-list">
+                {% include "tracker/includes/dietitian_conversations.html" %}
+            </aside>
+
+
+            <section class="conversation-area">
+
+                <article class="chat-panel nusrat-chat">
+
+                    {% if partner %}
+                    <header class="chat-header">
+
+                        <img src="{% static 'dietitian/image/clients/client.svg' %}"
+                             alt="{{ partner_name }}">
+
+                        <div>
+                            <h3>{{ partner_name }}</h3>
+                            <p>{{ client.goal }}</p>
+                        </div>
+
+                        <a href="{% url 'client_details' partner.id %}"
+                           class="sv-outline"
+                           target="_blank"
+                           rel="noopener">
+                            View Profile ↗
+                        </a>
+
+                    </header>
+
+
+                    <div class="chat-messages" id="message-list" data-url="{% url 'new_messages' partner.id %}" data-last-id="{{ last_id }}">
+                        {% include "tracker/includes/dietitian_message_items.html" %}
+                        {% if not chat_messages %}
+                        <div class="chat-date">
+                            No messages yet
+                        </div>
+                        {% endif %}
+                        {% for message in messages %}
+                        <div class="chat-date" role="alert">
+                            {{ message }}
+                        </div>
+                        {% endfor %}
+                    </div>
+
+
+                    <!-- RECOMMENDATION FORM -->
+
+                    <details class="recommendation-box">
+
+                        <summary>
+                            + Send Recommendation
+                        </summary>
+
+                        <form class="sv-form recommendation-form" id="recommendation-form" action="{% url 'send_message' partner.id %}" method="post">
+                            {% csrf_token %}
+
+                            <label for="recommendation-category">
+                                Category
+                            </label>
+
+                            <select id="recommendation-category"
+                                    name="category"
+                                    required>
+
+                                <option value="">Choose category</option>
+                                {% for value, label in categories %}
+                                <option value="{{ value }}">{{ label }}</option>
+                                {% endfor %}
+
+                            </select>
+
+                            <label for="recommendation-text">
+                                Recommendation
+                            </label>
+
+                            <textarea id="recommendation-text"
+                                      rows="3"
+                                      name="text"
+                                      maxlength="2000"
+                                      placeholder="Write personalized advice..."
+                                      required></textarea>
+
+                            <button type="button"
+                                    class="sv-btn review-button"
+                                    popovertarget="recommendation-preview">
+                                Review Recommendation
+                            </button>
+
+                            <button type="button"
+                                    class="sv-btn unavailable-button"
+                                    disabled>
+                                Review Recommendation
+                            </button>
+
+                        </form>
+
+                    </details>
+
+
+                    <!-- MESSAGE COMPOSER -->
+
+                    <form class="message-composer" id="message-form" action="{% url 'send_message' partner.id %}" method="post">
+                        {% csrf_token %}
+
+                        <textarea name="text"
+                                  rows="2"
+                                  maxlength="2000"
+                                  aria-label="Message to {{ partner_name }}"
+                                  placeholder="Write a message to {{ partner.first_name|default:partner_name }}..."
+                                  required></textarea>
+
+                        <button type="button"
+                                class="sv-btn review-button"
+                                popovertarget="message-preview">
+                            Review →
+                        </button>
+
+                        <button type="button"
+                                class="sv-btn unavailable-button"
+                                disabled>
+                            Review
+                        </button>
+
+                    </form>
+                    {% else %}
+                    <div class="chat-messages">
+                        <div class="chat-date">
+                            You have no clients yet
+                        </div>
+                    </div>
+                    {% endif %}
+
+                </article>
+
+            </section>
+
+        </div>
+
+    </main>
+{% endblock %}
+
+{% block page_overlay %}
+{% if partner %}
+<!-- MESSAGE REVIEW -->
+
+<div popover="auto"
+     id="message-preview"
+     class="sv-popover">
+
+    <div class="popover-mark">✓</div>
+
+    <h2>Message Ready</h2>
+
+    <p>Your message is prepared for the selected client.</p>
+
+    <span class="sv-badge amber">
+        Pending send
+    </span>
+
+    <button type="submit"
+            class="sv-btn"
+            form="message-form">
+        Send
+    </button>
+
+    <button type="button"
+            class="sv-btn"
+            popovertarget="message-preview"
+            popovertargetaction="hide">
+        Continue Editing
+    </button>
+
+</div>
+
+
+<!-- RECOMMENDATION REVIEW -->
+
+<div popover="auto"
+     id="recommendation-preview"
+     class="sv-popover">
+
+    <div class="popover-mark">✓</div>
+
+    <h2>Recommendation Ready</h2>
+
+    <p>Your recommendation and category have been prepared.</p>
+
+    <span class="sv-badge amber">
+        Pending send
+    </span>
+
+    <button type="submit"
+            class="sv-btn"
+            form="recommendation-form">
+        Send
+    </button>
+
+    <button type="button"
+            class="sv-btn"
+            popovertarget="recommendation-preview"
+            popovertargetaction="hide">
+        Continue Editing
+    </button>
+
+</div>
+
+<script src="{% static 'js/messages.js' %}"></script>
+{% endif %}
+{% endblock %}

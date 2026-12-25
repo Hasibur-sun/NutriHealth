@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Application Approved | NutriHealth{% endblock %}
+
+{% block main_css %}<link rel="stylesheet" href="{% static 'dietitian/CSS/status.css' %}">
+    <link rel="stylesheet" href="{% static 'dietitian/CSS/team-theme.css' %}">{% endblock %}
+
+{% block body %}
+    <main class="status-page">
+
+        <a class="brand nh-brand" href="{% url 'login' %}">
+            <span class="nh-logo-mark" aria-hidden="true">♡</span>
+            <span class="nh-brand-name">NutriHealth</span>
+        </a>
+
+        <div class="status-card">
+
+            <div class="status-icon approved-icon">
+                ✓
+            </div>
+
+            <h1>You're verified!</h1>
+
+            <span class="badge approved-badge">
+                Application Approved
+            </span>
+
+            <p class="description">
+                Your professional qualifications have been
+                verified. You are now
+                eligible to access the dietitian workspace.
+            </p>
+
+            <div class="progress-box">
+
+                <h2>Verification Progress</h2>
+
+                <div class="progress-item">
+                    <span class="step completed">✓</span>
+
+                    <div class="progress-text">
+                        <strong>Application Submitted</strong>
+                        <small>Application received</small>
+                    </div>
+
+                    <span class="badge approved-badge">
+                        Completed
+                    </span>
+                </div>
+
+                <div class="progress-item">
+                    <span class="step completed">✓</span>
+
+                    <div class="progress-text">
+                        <strong>Credential Verification</strong>
+                        <small>Professional qualifications reviewed</small>
+                    </div>
+
+                    <span class="badge approved-badge">
+                        Verified
+                    </span>
+                </div>
+
+                <div class="progress-item">
+                    <span class="step completed">✓</span>
+
+                    <div class="progress-text">
+                        <strong>Admin Approval</strong>
+                        <small>Application approved</small>
+                    </div>
+
+                    <span class="badge approved-badge">
+                        Approved
+                    </span>
+                </div>
+
+                <div class="progress-item">
+                    <span class="step completed">✓</span>
+
+                    <div class="progress-text">
+                        <strong>Account Activation</strong>
+                        <small>Sign in to access your workspace</small>
+                    </div>
+
+                    <span class="badge approved-badge">
+                        Eligible
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="info-box approved-info">
+
+                <strong>Welcome to NutriHealth!</strong>
+
+                <p>
+                    Sign in using your professional email
+                    and password to access your dashboard.
+                </p>
+
+            </div>
+
+            <a href="{% url 'login' %}" class="primary-button">
+                Continue to Login →
+            </a>
+
+        </div>
+
+    </main>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "base_user.html" %}
+{% load static %}
+{# Messages between the client and the assigned dietitian. #}
+
+{% block meta %}<meta
+      name="description"
+      content="Message your assigned dietitian or start a conversation with another nutrition professional."
+    >{% endblock %}
+{% block title %}Messages — NutriHealth{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/messages.css' %}">{% endblock %}
+{% block body_attributes %} class="dashboard-page messages-page"{% endblock %}
+
+{% block content %}
+        <main class="messages-content">
+          <section class="messages-intro" aria-labelledby="messages-title">
+            <div>
+              <p class="dashboard-eyebrow">PERSONAL CORRESPONDENCE</p>
+              <h1 id="messages-title">Let's talk.</h1>
+            </div>
+            <p>Connect with your dietitian, ask questions, and get guidance for your routine.</p>
+          </section>
+
+          <section class="messenger-layout" aria-label="Dietitian conversations">
+            <aside class="conversation-sidebar">
+              <div class="conversation-sidebar-heading">
+                <h2>Your conversations</h2>
+                <span>{{ conversations|length }}</span>
+              </div>
+              <nav class="conversation-list" id="conversation-list" aria-label="Choose a conversation">
+                {% include "tracker/includes/client_conversations.html" %}
+              </nav>
+            </aside>
+
+            <article class="conversation-view is-default"{% if partner %} aria-labelledby="conversation-title"{% endif %}>
+              {% if partner %}
+              <header class="conversation-header">
+                <span class="conversation-avatar large-avatar" aria-hidden="true">{{ conversations.0.initials }}</span>
+                <div class="conversation-contact">
+                  <h2 id="conversation-title">{{ partner_name }}</h2>
+                  <span>{{ partner.dietitianprofile.specialty|default:"Dietitian" }} · Assigned dietitian</span>
+                </div>
+                <div class="conversation-header-links">
+                  <a href="{% url 'meal_plans' %}">View meal plan</a>
+                  <a href="#">View profile</a>
+                </div>
+              </header>
+              <div class="conversation-messages{% if not chat_messages %} new-conversation{% endif %}" id="message-list" data-url="{% url 'new_messages' partner.id %}" data-last-id="{{ last_id }}">
+                {% if has_earlier %}<button class="load-messages" type="submit" form="earlier-form">Load earlier messages</button>{% endif %}
+                {% if chat_messages %}
+                {% include "tracker/includes/client_message_items.html" %}
+                {% else %}
+                <span class="new-conversation-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z" /><path d="M8 9h8m-8 4h5" /></svg>
+                </span>
+                <h3>Start a conversation</h3>
+                <p>Send {{ partner_name }} a message about your routine.</p>
+                {% endif %}
+              </div>
+              <form class="message-composer" id="message-form" action="{% url 'send_message' partner.id %}" method="post">
+                {% csrf_token %}
+                <label class="visually-hidden" for="message-text">Write a message to {{ partner_name }}</label>
+                <textarea id="message-text" name="text" rows="3" maxlength="2000" placeholder="Write your message to {{ partner_name }}..." required></textarea>
+                <div class="composer-controls">
+                  <span id="composer-status" role="status">{% for message in messages %}{{ message }} {% endfor %}</span>
+                  <div>
+                    <label class="attach-button" for="message-file" aria-label="Attach a file">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.5 14.5 6a4 4 0 0 1 5.7 5.7l-8.5 8.5a6 6 0 0 1-8.5-8.5l8.4-8.4" /><path d="m8.5 15.5 8-8" /></svg>
+                    </label>
+                    <input class="file-input" id="message-file" type="file">
+                    <button class="button button-primary send-button" type="submit">Send <span aria-hidden="true">→</span></button>
+                  </div>
+                </div>
+              </form>
+              {% else %}
+              <div class="conversation-messages new-conversation">
+                <span class="new-conversation-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z" /><path d="M8 9h8m-8 4h5" /></svg>
+                </span>
+                <h3>No dietitian yet</h3>
+                <p>You can send messages here after the admin assigns a dietitian to you.</p>
+              </div>
+              {% endif %}
+            </article>
+          </section>
+        </main>
+        {# The "Load earlier messages" button sends this form. #}
+        <form id="earlier-form" method="get" hidden><input type="hidden" name="all" value="yes"></form>
+{% endblock %}
+
+{% block scripts %}
+    {% if partner %}<script src="{% static 'js/messages.js' %}"></script>{% endif %}
+{% endblock %}

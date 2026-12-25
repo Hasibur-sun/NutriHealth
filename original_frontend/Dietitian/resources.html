@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resources | NutriHealth</title>
+
+    <link rel="stylesheet" href="CSS/services.css">
+    <link rel="stylesheet" href="CSS/sidebar.css">
+</head>
+
+<body>
+
+<div class="sv-workspace">
+
+    <!-- SIDEBAR -->
+
+    <aside class="nh-sidebar" data-page="resources">
+
+    <a href="index.html" class="nh-side-brand">
+
+        <span class="nh-side-logo">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>
+            </svg>
+        </span>
+
+        <span>NutriHealth</span>
+
+    </a>
+
+    <p class="nh-side-caption">
+        Dietitian workspace
+    </p>
+
+    <nav class="nh-side-nav" aria-label="Dietitian navigation">
+
+        <!-- Dashboard -->
+
+        <a href="index.html" data-menu="dashboard">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+            </svg>
+
+            <span>Dashboard</span>
+
+        </a>
+
+        <!-- Clients -->
+
+        <a href="clients.html" data-menu="clients">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M22 21v-2a4 4 0 0 0-3-4M16 3a4 4 0 0 1 0 8"/>
+            </svg>
+
+            <span>Clients</span>
+
+        </a>
+
+        <!-- Meal Plans -->
+
+        <a href="meal-plans.html" data-menu="meal-plans">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="2"/>
+                <path d="M16 3v4M8 3v4M3 10h18M8 15h2M14 15h2"/>
+            </svg>
+
+            <span>Meal Plans</span>
+
+        </a>
+
+        <!-- Resources -->
+
+        <a href="resources.html" data-menu="resources">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 5h7a2 2 0 0 1 2 2v14a3 3 0 0 0-3-3H3z"/>
+                <path d="M21 5h-7a2 2 0 0 0-2 2v14a3 3 0 0 1 3-3h6z"/>
+            </svg>
+
+            <span>Resources</span>
+
+        </a>
+
+        <!-- Messages -->
+
+        <a href="messages.html" data-menu="messages">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 11.5a8.4 8.4 0 0 1-9 8.5 9 9 0 0 1-4-.9L3 21l1.8-5A8.5 8.5 0 1 1 21 11.5Z"/>
+            </svg>
+
+            <span>Messages</span>
+
+            <span class="nh-unread-count">5</span>
+
+        </a>
+
+    </nav>
+
+    <!-- Log out -->
+
+    <div class="nh-side-footer">
+
+        <a href="../login.html" class="nh-login-button">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10 17l5-5-5-5"/>
+                <path d="M15 12H3"/>
+                <path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/>
+            </svg>
+
+            <span>Log out</span>
+
+        </a>
+
+    </div>
+
+</aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="sv-main">
+
+        <header class="sv-header">
+            <h1>Resources</h1>
+            <p>Manage nutritional guides and recipes.</p>
+        </header>
+
+
+        <!-- STATISTICS -->
+
+        <section class="sv-stats">
+
+            <article class="sv-stat mint">
+                <small>Total Resources</small>
+                <strong>04</strong>
+            </article>
+
+            <article class="sv-stat blue">
+                <small>Nutrition Guides</small>
+                <strong>02</strong>
+            </article>
+
+            <article class="sv-stat amber">
+                <small>Recipes</small>
+                <strong>02</strong>
+            </article>
+
+        </section>
+
+
+        <div class="resource-layout">
+
+            <!-- RESOURCE LIBRARY -->
+
+            <section class="sv-card resource-library">
+
+                <h2>Resource Library</h2>
+
+                <input type="radio"
+                       name="resource-filter"
+                       id="all-resources"
+                       class="sv-control"
+                       checked>
+
+                <input type="radio"
+                       name="resource-filter"
+                       id="guides-only"
+                       class="sv-control">
+
+                <input type="radio"
+                       name="resource-filter"
+                       id="recipes-only"
+                       class="sv-control">
+
+                <div class="sv-filters">
+
+                    <label for="all-resources">All</label>
+
+                    <label for="guides-only">
+                        Guides
+                    </label>
+
+                    <label for="recipes-only">
+                        Recipes
+                    </label>
+
+                </div>
+
+<div class="resource-list">
+
+    <!-- BALANCED NUTRITION GUIDE -->
+
+    <button type="button"
+            class="resource-item resource-tile guide"
+            popovertarget="nutrition-viewer">
+
+        <div class="guide-cover nutrition-cover">
+            <small>NutriHealth</small>
+            <strong>Balanced<br>Nutrition</strong>
+            <span>PDF GUIDE</span>
+        </div>
+
+        <div class="resource-info">
+
+            <span class="resource-category">
+                Nutrition Guide
+            </span>
+
+            <h3>Balanced Nutrition Guide</h3>
+
+            <p>PDF document · 1 page</p>
+
+            <span class="sv-badge mint">
+                Published
+            </span>
+
+        </div>
+
+        <span class="resource-arrow">↗</span>
+
+    </button>
+
+
+    <!-- FRUIT OATMEAL RECIPE -->
+
+    <button type="button"
+            class="resource-item resource-tile recipe"
+            popovertarget="oatmeal-viewer">
+
+        <img src="image/meals/oats-fruit.png"
+             class="resource-thumbnail"
+             alt="Fruit oatmeal bowl">
+
+        <div class="resource-info">
+
+            <span class="resource-category breakfast-label">
+                Breakfast
+            </span>
+
+            <h3>Fruit Oatmeal Bowl</h3>
+
+            <p>Recipe · 10–15 minutes</p>
+
+            <span class="sv-badge mint">
+                Published
+            </span>
+
+        </div>
+
+        <span class="resource-arrow">↗</span>
+
+    </button>
+
+
+    <!-- FOOD JOURNAL GUIDE -->
+
+    <button type="button"
+            class="resource-item resource-tile guide"
+            popovertarget="journal-viewer">
+
+        <div class="guide-cover journal-cover">
+            <small>NutriHealth</small>
+            <strong>Food<br>Journal</strong>
+            <span>PDF GUIDE</span>
+        </div>
+
+        <div class="resource-info">
+
+            <span class="resource-category">
+                Nutrition Guide
+            </span>
+
+            <h3>Food Journal Guide</h3>
+
+            <p>PDF document · 1 page</p>
+
+            <span class="sv-badge mint">
+                Published
+            </span>
+
+        </div>
+
+        <span class="resource-arrow">↗</span>
+
+    </button>
+
+
+    <!-- VEGETABLE RICE RECIPE -->
+
+    <button type="button"
+            class="resource-item resource-tile recipe"
+            popovertarget="rice-viewer">
+
+        <img src="image/meals/rice-vegetables.png"
+             class="resource-thumbnail"
+             alt="Vegetable rice bowl">
+
+        <div class="resource-info">
+
+            <span class="resource-category lunch-label">
+                Lunch
+            </span>
+
+            <h3>Vegetable Rice Bowl</h3>
+
+            <p>Recipe · 15–20 minutes</p>
+
+            <span class="sv-badge amber">
+                Draft
+            </span>
+
+        </div>
+
+        <span class="resource-arrow">↗</span>
+
+    </button>
+
+</div>
+
+
+<!-- =====================================
+     BALANCED NUTRITION PDF VIEWER
+====================================== -->
+
+<section popover="auto"
+         id="nutrition-viewer"
+         class="resource-viewer pdf-viewer">
+
+    <header class="viewer-header">
+
+        <div>
+
+            <span class="sv-badge mint">Published</span>
+
+            <h2>Balanced Nutrition Guide</h2>
+
+            <p>Nutritional Guide · PDF</p>
+
+        </div>
+
+        <button type="button"
+                class="viewer-close"
+                aria-label="Close nutrition guide"
+                popovertarget="nutrition-viewer"
+                popovertargetaction="hide">
+            ×
+        </button>
+
+    </header>
+
+    <div class="pdf-container">
+
+        <object data="image/documents/balanced-nutrition-guide.pdf"
+                type="application/pdf"
+                class="pdf-document">
+
+            <p>
+                <a href="image/documents/balanced-nutrition-guide.pdf"
+                   target="_blank"
+                   rel="noopener">
+                    Open the nutrition guide
+                </a>
+            </p>
+
+        </object>
+
+    </div>
+
+    <footer class="viewer-footer">
+
+        <span>PDF · 1 page</span>
+
+        <div class="viewer-actions">
+
+            <a href="image/documents/balanced-nutrition-guide.pdf"
+               target="_blank"
+               rel="noopener"
+               class="sv-outline">
+                Open PDF ↗
+            </a>
+
+            <a href="./image/documents/balanced-nutrition-guide.pdf"
+               download
+               class="sv-btn">
+                Download PDF ↓
+            </a>
+
+        </div>
+
+    </footer>
+
+</section>
+
+
+<!-- =====================================
+     FOOD JOURNAL PDF VIEWER
+====================================== -->
+
+<section popover="auto"
+         id="journal-viewer"
+         class="resource-viewer pdf-viewer">
+
+    <header class="viewer-header">
+
+        <div>
+
+            <span class="sv-badge mint">Published</span>
+
+            <h2>Food Journal Guide</h2>
+
+            <p>Nutritional Guide · PDF</p>
+
+        </div>
+
+        <button type="button"
+                class="viewer-close"
+                aria-label="Close food journal guide"
+                popovertarget="journal-viewer"
+                popovertargetaction="hide">
+            ×
+        </button>
+
+    </header>
+
+    <div class="pdf-container">
+
+        <object data="image/documents/food-journal-guide.pdf"
+                type="application/pdf"
+                class="pdf-document">
+
+            <p>
+                <a href="./image/documents/food-journal-guide.pdf"
+                   target="_blank"
+                   rel="noopener">
+                    Open the food journal guide
+                </a>
+            </p>
+
+        </object>
+
+    </div>
+
+    <footer class="viewer-footer">
+
+        <span>PDF · 1 page</span>
+
+        <div class="viewer-actions">
+
+            <a href="image/documents/food-journal-guide.pdf"
+               target="_blank"
+               rel="noopener"
+               class="sv-outline">
+                Open PDF ↗
+            </a>
+
+            <a href="image/documents/food-journal-guide.pdf"
+               download
+               class="sv-btn">
+                Download PDF ↓
+            </a>
+
+        </div>
+
+    </footer>
+
+</section>
+
+
+<!-- =====================================
+     FRUIT OATMEAL RECIPE VIEWER
+====================================== -->
+
+<section popover="auto"
+         id="oatmeal-viewer"
+         class="resource-viewer recipe-viewer">
+
+    <header class="viewer-header">
+
+        <div>
+
+            <span class="sv-badge mint">
+                Published Recipe
+            </span>
+
+            <h2>Fruit Oatmeal Bowl</h2>
+
+            <p>Breakfast</p>
+
+        </div>
+
+        <button type="button"
+                class="viewer-close"
+                aria-label="Close recipe"
+                popovertarget="oatmeal-viewer"
+                popovertargetaction="hide">
+            ×
+        </button>
+
+    </header>
+
+    <div class="recipe-body">
+
+        <div class="recipe-photo">
+            <img src="image/meals/oats-fruit.png"
+                 alt="Fruit oatmeal bowl">
+        </div>
+
+        <div class="recipe-facts">
+
+            <article class="mint">
+                <small>Preparation</small>
+                <strong>5 min</strong>
+            </article>
+
+            <article class="amber">
+                <small>Cooking</small>
+                <strong>10 min</strong>
+            </article>
+
+            <article class="lavender">
+                <small>Recipe Yield</small>
+                <strong>1 bowl</strong>
+            </article>
+
+        </div>
+
+        <h3>Ingredients</h3>
+
+        <div class="ingredient-grid">
+
+            <article>
+                <strong>Rolled Oats</strong>
+                <small>1/2 cup</small>
+            </article>
+
+            <article>
+                <strong>Milk</strong>
+                <small>1 cup</small>
+            </article>
+
+            <article>
+                <strong>Banana</strong>
+                <small>1/2 piece</small>
+            </article>
+
+            <article>
+                <strong>Mixed Berries</strong>
+                <small>1/2 cup</small>
+            </article>
+
+        </div>
+
+        <h3>Preparation Instructions</h3>
+
+        <ol class="recipe-steps">
+
+            <li>
+                Combine the rolled oats and milk in a saucepan.
+            </li>
+
+            <li>
+                Simmer gently, stirring until the oats soften.
+            </li>
+
+            <li>
+                Transfer the cooked oatmeal into a serving bowl.
+            </li>
+
+            <li>
+                Top with sliced banana and mixed berries.
+            </li>
+
+        </ol>
+
+        <div class="allergen-warning">
+
+            <strong>⚠ Allergen Information</strong>
+
+            <p>
+                Contains milk when prepared with dairy milk.
+                Check product labels for other allergens.
+            </p>
+
+        </div>
+
+    </div>
+
+    <footer class="viewer-footer">
+
+        <span>Sample recipe · Dietitian resource</span>
+
+        <button type="button"
+                class="sv-btn"
+                popovertarget="oatmeal-viewer"
+                popovertargetaction="hide">
+            Close Recipe
+        </button>
+
+    </footer>
+
+</section>
+
+
+<!-- =====================================
+     VEGETABLE RICE RECIPE VIEWER
+====================================== -->
+
+<section popover="auto"
+         id="rice-viewer"
+         class="resource-viewer recipe-viewer">
+
+    <header class="viewer-header">
+
+        <div>
+
+            <span class="sv-badge amber">
+                Draft Recipe
+            </span>
+
+            <h2>Vegetable Rice Bowl</h2>
+
+            <p>Lunch</p>
+
+        </div>
+
+        <button type="button"
+                class="viewer-close"
+                aria-label="Close vegetable rice recipe"
+                popovertarget="rice-viewer"
+                popovertargetaction="hide">
+            ×
+        </button>
+
+    </header>
+
+    <div class="recipe-body">
+
+        <div class="recipe-photo">
+
+            <img src="image/meals/rice-vegetables.png"
+                 alt="Vegetable rice bowl">
+
+        </div>
+
+        <div class="recipe-facts">
+
+            <article class="mint">
+                <small>Preparation</small>
+                <strong>5 min</strong>
+            </article>
+
+            <article class="amber">
+                <small>Cooking</small>
+                <strong>15 min</strong>
+            </article>
+
+            <article class="lavender">
+                <small>Recipe Yield</small>
+                <strong>1 bowl</strong>
+            </article>
+
+        </div>
+
+        <h3>Ingredients</h3>
+
+        <div class="ingredient-grid">
+
+            <article>
+                <strong>Cooked Rice</strong>
+                <small>1 cup</small>
+            </article>
+
+            <article>
+                <strong>Mixed Vegetables</strong>
+                <small>1 cup</small>
+            </article>
+
+            <article>
+                <strong>Olive Oil</strong>
+                <small>1 teaspoon</small>
+            </article>
+
+            <article>
+                <strong>Seasoning</strong>
+                <small>As preferred</small>
+            </article>
+
+        </div>
+
+        <h3>Preparation Instructions</h3>
+
+        <ol class="recipe-steps">
+
+            <li>
+                Wash and chop the selected vegetables.
+            </li>
+
+            <li>
+                Heat the oil and cook the vegetables until tender.
+            </li>
+
+            <li>
+                Add the cooked rice and combine thoroughly.
+            </li>
+
+            <li>
+                Season as preferred and transfer to a serving bowl.
+            </li>
+
+        </ol>
+
+        <div class="allergen-warning">
+
+            <strong>⚠ Allergen Information</strong>
+
+            <p>
+                Check seasoning ingredients and preparation
+                conditions before publishing.
+            </p>
+
+        </div>
+
+    </div>
+
+    <footer class="viewer-footer">
+
+        <span>Draft · Not published to clients</span>
+
+        <button type="button"
+                class="sv-btn"
+                popovertarget="rice-viewer"
+                popovertargetaction="hide">
+            Close Recipe
+        </button>
+
+    </footer>
+
+</section>
+
+
+            </section>
+
+
+            <!-- UPLOAD RESOURCE -->
+
+            <section class="sv-card upload-card">
+
+                <h2>Upload Resource</h2>
+
+                <input type="radio"
+                       name="upload-type"
+                       id="upload-guide"
+                       class="sv-control"
+                       checked>
+
+                <input type="radio"
+                       name="upload-type"
+                       id="upload-recipe"
+                       class="sv-control">
+
+                <div class="sv-filters upload-tabs">
+
+                    <label for="upload-guide">Nutrition Guide</label>
+                    <label for="upload-recipe">Recipe</label>
+
+                </div>
+
+
+                <!-- GUIDE FORM -->
+
+                <form class="sv-form guide-form">
+                    <button type="submit" hidden disabled></button>
+
+                    <label for="guide-title">
+                        Guide Title
+                    </label>
+
+                    <input type="text"
+                           id="guide-title"
+                           name="title"
+                           placeholder="Enter guide title"
+                           required>
+
+                    <label for="guide-description">
+                        Description
+                    </label>
+
+                    <textarea id="guide-description"
+                              name="description"
+                              rows="4"
+                              placeholder="Brief description..."
+                              required></textarea>
+
+                    <label class="file-upload"
+                           for="guide-file">
+
+                        <strong>↑ Choose Guide File</strong>
+                        <small>PDF document</small>
+
+                    </label>
+
+                    <input type="file"
+                           id="guide-file"
+                           name="resource_file"
+                           accept=".pdf,application/pdf"
+                           required>
+
+                    <button type="button"
+                            class="sv-btn review-button"
+                            popovertarget="upload-preview">
+                        Review Upload →
+                    </button>
+
+                    <button type="button"
+                            class="sv-btn unavailable-button"
+                            disabled>
+                        Review Upload
+                    </button>
+
+                </form>
+
+
+                <!-- RECIPE FORM -->
+
+                <form class="sv-form recipe-form">
+
+                <button type="submit" hidden disabled></button>
+
+
+                    <label for="recipe-name">Recipe Name</label>
+
+                    <input type="text"
+                           id="recipe-name"
+                           name="title"
+                           placeholder="Enter recipe name"
+                           required>
+
+                    <label for="recipe-category">Meal Category</label>
+
+                    <select id="recipe-category"
+                            name="category"
+                            required>
+
+                        <option value="">Select category</option>
+                        <option>Breakfast</option>
+                        <option>Lunch</option>
+                        <option>Dinner</option>
+                        <option>Snack</option>
+
+                    </select>
+
+                    <label for="ingredients">Ingredients</label>
+
+                    <textarea id="ingredients"
+                              name="ingredients"
+                              rows="3"
+                              placeholder="List ingredients and quantities"
+                              required></textarea>
+
+                    <label for="instructions">
+                        Preparation Instructions
+                    </label>
+
+                    <textarea id="instructions"
+                              name="instructions"
+                              rows="3"
+                              placeholder="Describe preparation steps..."
+                              required></textarea>
+
+                    <label for="recipe-serving">
+                        Serving Size
+                    </label>
+
+                    <input type="text"
+                           id="recipe-serving"
+                           name="serving"
+                           placeholder="Specify serving quantity"
+                           required>
+
+                    <label for="recipe-calories">
+                        Calories per Serving (kcal)
+                    </label>
+
+                    <input type="number"
+                           id="recipe-calories"
+                           name="calories"
+                           min="0"
+                           step="any"
+                           placeholder="Verified calorie value"
+                           required>
+
+                    <label for="recipe-allergens">
+                        Allergen Information
+                    </label>
+
+                    <textarea id="recipe-allergens"
+                              name="allergens"
+                              rows="2"
+                              placeholder="Enter verified allergen information"
+                              required></textarea>
+
+                    <label for="recipe-image">
+                        Recipe Photo
+                    </label>
+
+                    <input type="file"
+                           id="recipe-image"
+                           name="photo"
+                           accept="image/png,image/jpeg,image/webp"
+                           required>
+
+                    <button type="button"
+                            class="sv-btn review-button"
+                            popovertarget="upload-preview">
+                        Review Upload →
+                    </button>
+
+                    <button type="button"
+                            class="sv-btn unavailable-button"
+                            disabled>
+                        Review Upload
+                    </button>
+
+                </form>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- UPLOAD REVIEW -->
+
+<div popover="auto"
+     id="upload-preview"
+     class="sv-popover">
+
+    <div class="popover-mark">✓</div>
+
+    <h2>Resource Ready for Upload</h2>
+
+    <p>Required fields have been completed.</p>
+
+    <span class="sv-badge amber">
+        Pending upload
+    </span>
+
+    <button type="button"
+            class="sv-btn"
+            popovertarget="upload-preview"
+            popovertargetaction="hide">
+        Return to Resource
+    </button>
+
+</div>
+
+</body>
+</html>

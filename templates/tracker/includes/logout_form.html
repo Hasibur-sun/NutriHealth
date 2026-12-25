@@ -1,0 +1,2 @@
+{# Hidden form for the "Log out" link, because logging out must use POST. #}
+<form id="logout-form" action="{% url 'logout' %}" method="post" hidden>{% csrf_token %}</form>

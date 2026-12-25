@@ -1,0 +1,533 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dietitian Dashboard | NutriHealth</title>
+    <link rel="stylesheet" href="CSS/dietitan.css">
+    <link rel="stylesheet" href="CSS/team-theme.css">
+
+    <link rel="stylesheet" href="CSS/sidebar.css">
+</head>
+<body class="dietitian-page">
+
+    <div class="workspace">
+
+        <!-- ================= SIDEBAR ================= -->
+
+       <aside class="nh-sidebar" data-page="dashboard">
+
+    <!-- LOGO -->
+
+    <a href="index.html" class="nh-side-brand">
+
+        <span class="nh-side-logo">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>
+            </svg>
+        </span>
+
+        <span>NutriHealth</span>
+
+    </a>
+
+    <p class="nh-side-caption">
+        Dietitian workspace
+    </p>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="nh-side-nav" aria-label="Dietitian navigation">
+
+        <!-- Dashboard -->
+
+        <a href="index.html"
+           data-menu="dashboard">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+            </svg>
+
+            <span>Dashboard</span>
+
+        </a>
+
+
+        <!-- Clients -->
+
+        <a href="clients.html"
+           data-menu="clients">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M22 21v-2a4 4 0 0 0-3-4M16 3a4 4 0 0 1 0 8"/>
+            </svg>
+
+            <span>Clients</span>
+
+        </a>
+
+
+        <!-- Meal Plans -->
+
+        <a href="meal-plans.html"
+           data-menu="meal-plans">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="2"/>
+                <path d="M16 3v4M8 3v4M3 10h18M8 15h2M14 15h2"/>
+            </svg>
+
+            <span>Meal Plans</span>
+
+        </a>
+
+
+        <!-- Resources -->
+
+        <a href="resources.html"
+           data-menu="resources">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 5h7a2 2 0 0 1 2 2v14a3 3 0 0 0-3-3H3z"/>
+                <path d="M21 5h-7a2 2 0 0 0-2 2v14a3 3 0 0 1 3-3h6z"/>
+            </svg>
+
+            <span>Resources</span>
+
+        </a>
+
+
+        <!-- Messages -->
+
+        <a href="messages.html"
+           data-menu="messages">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 11.5a8.4 8.4 0 0 1-9 8.5 9 9 0 0 1-4-.9L3 21l1.8-5A8.5 8.5 0 1 1 21 11.5Z"/>
+            </svg>
+
+            <span>Messages</span>
+
+            <span class="nh-unread-count">5</span>
+
+        </a>
+
+    </nav>
+
+
+    <!-- LOG OUT -->
+
+    <div class="nh-side-footer">
+
+        <a href="../login.html" class="nh-login-button">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10 17l5-5-5-5"/>
+                <path d="M15 12H3"/>
+                <path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/>
+            </svg>
+
+            <span>Log out</span>
+
+        </a>
+
+    </div>
+
+</aside>
+
+
+        <!-- ================= MAIN DASHBOARD ================= -->
+
+        <main class="main-content" id="dashboard">
+
+            <!-- HEADER -->
+
+            <header class="topbar">
+
+                <div>
+
+                    <h1>Dashboard<span>.</span></h1>
+                </div>
+
+                <div class="profile">
+
+                    <div class="avatar profile-avatar">
+                        DT
+                    </div>
+
+                    <div>
+                        <strong>Dietitian</strong>
+                        <small>NutriHealth team</small>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- STATISTICS CARDS -->
+
+            <section class="stats-grid">
+
+                <article class="stat-card sage">
+
+                    <div class="stat-top">
+                        <span>Total clients</span>
+                        <span class="stat-symbol">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="7" r="4"/>
+                                <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+                            </svg>
+                        </span>
+                    </div>
+
+                    <p class="stat-value">24</p>
+                    <small>6 clients without a plan</small>
+
+                </article>
+
+                <article class="stat-card amber">
+
+                    <div class="stat-top">
+                        <span>Active meal plans</span>
+                        <span class="stat-symbol">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M5 3h14v18H5zM8 12l3 3 5-6"/>
+                            </svg>
+                        </span>
+                    </div>
+
+                    <p class="stat-value">18</p>
+                    <small>75% of assigned clients</small>
+
+                </article>
+
+                <article class="stat-card lavender">
+
+                    <div class="stat-top">
+                        <span>Unread messages</span>
+                        <span class="stat-symbol">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M21 11a8 8 0 0 1-8 8 9 9 0 0 1-4-.8L3 21l2-5a8 8 0 1 1 16-5Z"/>
+                            </svg>
+                        </span>
+                    </div>
+
+                    <p class="stat-value">5</p>
+                    <small>Across client conversations</small>
+
+                </article>
+
+            </section>
+
+
+            <!-- TODAY'S FOCUS AND MEAL PLAN CHART -->
+
+            <div class="feature-grid">
+
+                <section class="focus-card">
+
+                    <p class="eyebrow">Today's focus</p>
+
+                    <h2>3 clients need<br>your attention.</h2>
+
+                    <p>
+                        Review the latest updates, respond to messages
+                        and keep meal plans on track.
+                    </p>
+
+                    <a class="primary-button" href="clients.html">
+                        Review clients <span>→</span>
+                    </a>
+
+                </section>
+
+
+                <section class="panel plan-panel" id="plans">
+
+                    <div class="section-heading">
+                        <h2>Meal plan coverage</h2>
+                        <span class="small-label">24 clients</span>
+                    </div>
+
+                    <div class="coverage-layout">
+
+                        <div class="donut">
+
+                            <div class="donut-center">
+                                <strong>75%</strong>
+                                <small>Covered</small>
+                            </div>
+
+                        </div>
+
+                        <div class="chart-legend">
+
+                            <div>
+                                <span class="legend-dot green-dot"></span>
+                                <strong>18</strong>
+                                <small>Active plans</small>
+                            </div>
+
+                            <div>
+                                <span class="legend-dot cream-dot"></span>
+                                <strong>6</strong>
+                                <small>Without plans</small>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- CLIENT QUEUE AND MESSAGES -->
+
+            <div class="detail-grid">
+
+                <section class="panel" id="clients">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <h2>Client review queue</h2>
+                            <p>Updates that need a response</p>
+                        </div>
+
+                        <span class="tag attention">3 pending</span>
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Client</th>
+                                    <th>Activity</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+
+                                    <td>
+
+                                        <div class="client">
+
+                                            <span class="avatar coral">NR</span>
+
+                                            <div>
+                                                <strong>Nusrat Rahman</strong>
+                                                <small>Client #001</small>
+                                            </div>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>New meal log</td>
+
+                                    <td>
+                                        <span class="tag attention">Review</span>
+                                    </td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <td>
+
+                                        <div class="client">
+
+                                            <span class="avatar sage">AH</span>
+
+                                            <div>
+                                                <strong>Arif Hasan</strong>
+                                                <small>Client #002</small>
+                                            </div>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>Health profile updated</td>
+
+                                    <td>
+                                        <span class="tag neutral">Check</span>
+                                    </td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <td>
+
+                                        <div class="client">
+
+                                            <span class="avatar lavender">TS</span>
+
+                                            <div>
+                                                <strong>Tania Sultana</strong>
+                                                <small>Client #003</small>
+                                            </div>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>Question about plan</td>
+
+                                    <td>
+                                        <span class="tag message">Reply</span>
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+
+                <!-- RECENT MESSAGES -->
+
+                <section class="panel" id="messages">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <h2>Recent messages</h2>
+                            <p>Latest conversations</p>
+                        </div>
+
+                        <a href="messages.html" class="tag message">
+                            5 unread →
+                        </a>
+
+                    </div>
+
+                    <article class="message-row">
+
+                        <span class="avatar lavender">TS</span>
+
+                        <div>
+                            <strong>Tania Sultana</strong>
+                            <p>Could we review my plan?</p>
+                        </div>
+
+                        <time>10:30</time>
+
+                    </article>
+
+                    <article class="message-row">
+
+                        <span class="avatar sage">AH</span>
+
+                        <div>
+                            <strong>Arif Hasan</strong>
+                            <p>I've updated my health profile.</p>
+                        </div>
+
+                        <time>09:45</time>
+
+                    </article>
+
+                    <article class="message-row">
+
+                        <span class="avatar coral">NR</span>
+
+                        <div>
+                            <strong>Nusrat Rahman</strong>
+                            <p>My meal log is ready.</p>
+                        </div>
+
+                        <time>Yesterday</time>
+
+                    </article>
+
+                </section>
+
+            </div>
+
+
+            <!-- RECENT ACTIVITY -->
+
+            <section class="panel activity-panel" id="activity">
+
+                <div class="section-heading">
+                    <h2>Recent activity</h2>
+                    <span class="small-label">Today and yesterday</span>
+                </div>
+
+                <ul class="activity-list">
+
+                    <li>
+
+                        <span class="activity-dot"></span>
+
+                        <div>
+                            <strong>Health profile updated</strong>
+                            <small>Arif Hasan</small>
+                        </div>
+
+                        <time>Today, 10:20 AM</time>
+
+                    </li>
+
+                    <li>
+
+                        <span class="activity-dot"></span>
+
+                        <div>
+                            <strong>Meal log submitted</strong>
+                            <small>Nusrat Rahman</small>
+                        </div>
+
+                        <time>Today, 9:55 AM</time>
+
+                    </li>
+
+                    <li>
+
+                        <span class="activity-dot"></span>
+
+                        <div>
+                            <strong>Meal plan viewed</strong>
+                            <small>Tania Sultana</small>
+                        </div>
+
+                        <time>Yesterday</time>
+
+                    </li>
+
+                </ul>
+
+            </section>
+
+            <footer class="page-footer">
+                NutriHealth · Static demonstration with fictional client data
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

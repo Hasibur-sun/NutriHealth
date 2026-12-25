@@ -25,6 +25,8 @@ body {
   padding: 20px 14px;
   display: flex;
   flex-direction: column;
+  display: sticky;
+  top: 0;
 }
 
 .brand {

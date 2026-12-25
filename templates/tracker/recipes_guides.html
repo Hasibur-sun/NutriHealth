@@ -1,0 +1,164 @@
+{% extends "base_user.html" %}
+{% load static humanize %}
+
+{% block meta %}<meta
+      name="description"
+      content="Explore dietitian-reviewed recipes and practical nutrition articles in NutriHealth."
+    >{% endblock %}
+
+{% block title %}Recipes &amp; Guides — NutriHealth{% endblock %}
+
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/recipes-guides.css' %}">{% endblock %}
+
+{% block body_attributes %} class="dashboard-page recipes-guides-page"{% endblock %}
+
+{% block content %}
+        <main class="recipes-guides-content" id="recipe-guide">
+          <section class="recipes-hero" aria-labelledby="recipes-title">
+            <div class="recipes-hero-copy">
+              <p class="dashboard-eyebrow">RECIPES, NOTES &amp; NUTRITION</p>
+              <h1 id="recipes-title">Good food.<br>Better choices.</h1>
+              <p>
+                Explore approachable recipes and practical guidance from the NutriHealth dietitian team.
+                Save ideas for a routine that works for you.
+              </p>
+              <div class="recipes-hero-actions">
+                <a class="button button-primary" href="#recipe-collection">Explore recipes <span aria-hidden="true">→</span></a>
+                <a class="recipes-text-link" href="#dietitian-guides">Read dietitian guides</a>
+              </div>
+            </div>
+            <aside class="featured-recipe-card" aria-label="Featured recipe">
+              <div class="featured-recipe-art" aria-hidden="true">
+                <img src="{{ featured.get_image_url }}" alt="">
+                <span class="featured-art-label">A LITTLE BALANCE, EVERY DAY</span>
+              </div>
+              <div class="featured-recipe-copy">
+                <span class="featured-kicker">DIETITIAN PICK{% if featured.get_total_minutes %} · {{ featured.get_total_minutes }} MIN{% endif %}</span>
+                <h2>{{ featured.title }}</h2>
+                <p>{{ featured.get_summary }}</p>
+                <a href="#recipe-{{ featured.id }}">View featured recipe <span aria-hidden="true">→</span></a>
+              </div>
+            </aside>
+          </section>
+
+          <section class="recipe-collection" id="recipe-collection" aria-labelledby="collection-title">
+            <div class="recipe-section-heading">
+              <div>
+                <p class="section-eyebrow">01 / THE RECIPE COLLECTION</p>
+                <h2 id="collection-title">Find something good.</h2>
+                <p>Everyday meal inspiration with clear, practical recipe details.</p>
+              </div>
+              <span class="collection-count">{{ recipes|length }} RECIPE{{ recipes|length|pluralize:"S" }}</span>
+            </div>
+
+            <div class="recipe-card-grid">
+              {% for recipe in recipes %}
+              <article class="guide-recipe-card">
+                <div class="guide-recipe-art" aria-hidden="true">
+                  <span class="recipe-category">{{ recipe.get_category_display|upper }}</span>
+                  <img src="{{ recipe.get_image_url }}" alt="">
+                </div>
+                <div class="guide-recipe-copy">
+                  <div class="recipe-card-meta"><span>{% if recipe.get_total_minutes %}{{ recipe.get_total_minutes }} min{% else %}{{ recipe.serving }}{% endif %}</span><span>{{ recipe.calories|intcomma }} kcal</span></div>
+                  <h3>{{ recipe.title }}</h3>
+                  <p>{{ recipe.get_summary }}</p>
+                  <div class="recipe-card-footer">
+                    <span>By {{ recipe.get_author }}</span>
+                    <a href="#recipe-{{ recipe.id }}">View recipe <span aria-hidden="true">→</span></a>
+                  </div>
+                </div>
+              </article>
+              {% endfor %}
+            </div>
+            <p class="recipe-disclaimer">Nutrition values are approximate and may vary by ingredients and serving size.</p>
+          </section>
+
+          <section class="dietitian-guides" id="dietitian-guides" aria-labelledby="guides-title">
+            <div class="recipe-section-heading">
+              <div>
+                <p class="section-eyebrow">02 / NOTES FROM OUR DIETITIANS</p>
+                <h2 id="guides-title">Knowledge to nourish you.</h2>
+                <p>Short reads and practical perspectives from the NutriHealth dietitian team.</p>
+              </div>
+              <a class="guides-dietitian-link" href="#">Meet the dietitians <span aria-hidden="true">→</span></a>
+            </div>
+
+            <div class="dietitian-post-grid">
+              <article class="dietitian-post-card">
+                <div class="post-card-topline"><span>EVERYDAY NUTRITION</span><span>5 MIN READ</span></div>
+                <h3>Build a balanced plate, one choice at a time</h3>
+                <p>A gentle guide to bringing variety to meals without aiming for perfection.</p>
+                <details class="post-read-more">
+                  <summary>Read article</summary>
+                  <div>
+                    <p>
+                      A balanced meal can look different from day to day. Try combining foods you enjoy,
+                      adding a source of protein, and including fruits or vegetables when they are available.
+                      Small, flexible choices can be easier to keep up than strict rules.
+                    </p>
+                    <a href="#">NutriHealth dietitian team</a>
+                  </div>
+                </details>
+              </article>
+
+              <article class="dietitian-post-card">
+                <div class="post-card-topline"><span>MEAL PLANNING</span><span>4 MIN READ</span></div>
+                <h3>Make meal prep work for your week</h3>
+                <p>Simple ways to reduce weekday effort while keeping your choices flexible.</p>
+                <details class="post-read-more">
+                  <summary>Read article</summary>
+                  <div>
+                    <p>
+                      Start with one or two ingredients you can use in more than one meal. Wash greens,
+                      cook a grain, or prepare a dressing ahead of time, then combine them in different ways
+                      across the week. A little preparation can leave plenty of room to adapt.
+                    </p>
+                    <a href="#">NutriHealth dietitian team</a>
+                  </div>
+                </details>
+              </article>
+
+              <article class="dietitian-post-card">
+                <div class="post-card-topline"><span>PLANT-FORWARD EATING</span><span>6 MIN READ</span></div>
+                <h3>Small ways to add more plants</h3>
+                <p>Try plant-forward ideas that fit into meals you already know and enjoy.</p>
+                <details class="post-read-more">
+                  <summary>Read article</summary>
+                  <div>
+                    <p>
+                      Beans, lentils, nuts, seeds, and vegetables can each add something different to a meal.
+                      Start with a familiar dish and add one ingredient at a time, adjusting flavors and
+                      textures to suit your preference.
+                    </p>
+                    <a href="#">NutriHealth dietitian team</a>
+                  </div>
+                </details>
+              </article>
+            </div>
+            <p class="guides-disclaimer">Articles are general educational content, not individual medical advice.</p>
+          </section>
+        </main>
+{% endblock %}
+
+{% block page_overlay %}
+    {% for recipe in recipes %}
+    <section class="recipe-modal" id="recipe-{{ recipe.id }}" aria-label="{{ recipe.title }} recipe">
+      <a class="recipe-modal-backdrop" href="#recipe-collection" aria-label="Close recipe details"></a>
+      <article class="recipe-modal-card" role="dialog" aria-modal="true" aria-labelledby="recipe-{{ recipe.id }}-title" tabindex="-1">
+        <a class="recipe-modal-close" href="#recipe-collection" aria-label="Close recipe details">×</a>
+        <p class="section-eyebrow">{{ recipe.get_category_display|upper }}{% if recipe.get_total_minutes %} · {{ recipe.get_total_minutes }} MINUTES{% endif %}</p>
+        <h2 id="recipe-{{ recipe.id }}-title">{{ recipe.title }}</h2>
+        <p class="recipe-modal-intro">Allergens: {{ recipe.allergens }}</p>
+        <img class="recipe-modal-image" src="{{ recipe.get_image_url }}" alt="">
+        <div class="recipe-nutrition-strip">
+          <span><strong>{{ recipe.calories|intcomma }}</strong> kcal</span><span><strong>{{ recipe.protein|floatformat|default:"—" }} g</strong> protein</span><span><strong>{{ recipe.carbs|floatformat|default:"—" }} g</strong> carbs</span>
+        </div>
+        <div class="recipe-modal-columns">
+          <section><h3>Ingredients · {{ recipe.serving }}</h3><ul>{% for ingredient in recipe.get_ingredients %}<li>{{ ingredient.name }}{% if ingredient.amount %}: {{ ingredient.amount }}{% endif %}</li>{% endfor %}</ul></section>
+          <section><h3>Method</h3><ol>{% for step in recipe.get_steps %}<li>{{ step }}</li>{% endfor %}</ol></section>
+        </div>
+        <p class="recipe-byline">Shared by {{ recipe.get_author }}</p>
+      </article>
+    </section>
+    {% endfor %}
+{% endblock %}

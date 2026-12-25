@@ -1,0 +1,249 @@
+{% extends "base_user.html" %}
+{% load static humanize %}
+
+{% block meta %}<meta
+      name="description"
+      content="Review your meals and nutrition, and open the meal logger."
+    >{% endblock %}
+
+{% block title %}My meals — NutriHealth{% endblock %}
+
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/meals.css' %}">{% endblock %}
+
+{% block content %}
+        <main class="meals-content" id="meals">
+          <section class="meals-page-heading" aria-labelledby="meals-page-title">
+            <div>
+              <p class="dashboard-eyebrow">TODAY'S NUTRITION</p>
+              <h1 id="meals-page-title">My meals</h1>
+              <p class="welcome-copy">Your daily intake, in one place.</p>
+            </div>
+            <div class="meals-heading-actions">
+              <a class="button button-primary" href="{% url 'meals' %}#meal-logger">
+                <span aria-hidden="true">+</span> Log a meal
+              </a>
+            </div>
+          </section>
+
+          <section class="calorie-summary dashboard-card" aria-labelledby="calorie-summary-title">
+            <div class="card-heading calorie-heading">
+              <div>
+                <p class="section-eyebrow">TODAY</p>
+                <h2 id="calorie-summary-title">Daily calorie target</h2>
+              </div>
+              <span class="remaining-badge"><span aria-hidden="true"></span> {% if summary.over %}{{ summary.over|intcomma }} kcal over target{% else %}{{ summary.remaining|intcomma }} kcal remaining{% endif %}</span>
+            </div>
+
+            <div class="calorie-stats">
+              <div>
+                <span class="summary-label">{% if summary.has_limit %}Dietitian limit{% else %}Daily target{% endif %}</span>
+                <strong>{{ summary.targets.calories|intcomma }} <small>kcal</small></strong>
+              </div>
+              <div>
+                <span class="summary-label">Consumed</span>
+                <strong>{{ summary.totals.calories|intcomma }} <small>kcal</small></strong>
+              </div>
+              <div>
+                <span class="summary-label">Remaining</span>
+                <strong>{{ summary.remaining|intcomma }} <small>kcal</small></strong>
+              </div>
+            </div>
+
+            <div class="calorie-progress">
+              <div class="calorie-progress-labels">
+                <span>0 kcal</span>
+                <span>{{ summary.totals.calories|intcomma }} / {{ summary.targets.calories|intcomma }} kcal ({{ summary.percents.calories }}%)</span>
+                <span>{{ summary.targets.calories|intcomma }} kcal</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-label="Daily calories consumed" aria-valuenow="{{ summary.bar_widths.calories }}" aria-valuemin="0" aria-valuemax="100">
+                <span style="width: {{ summary.bar_widths.calories }}%"></span>
+              </div>
+            </div>
+
+            <div class="macro-summary">
+              <p class="section-eyebrow">MACRONUTRIENTS</p>
+              <div class="macro-grid">
+                <div class="macro-item">
+                  <div><span>Protein</span><strong>{{ summary.totals.protein|floatformat:0 }} <small>/ {{ summary.targets.protein }} g</small></strong></div>
+                  <div class="macro-track"><span style="width: {{ summary.bar_widths.protein }}%"></span></div>
+                </div>
+                <div class="macro-item">
+                  <div><span>Carbohydrates</span><strong>{{ summary.totals.carbs|floatformat:0 }} <small>/ {{ summary.targets.carbs }} g</small></strong></div>
+                  <div class="macro-track"><span style="width: {{ summary.bar_widths.carbs }}%"></span></div>
+                </div>
+                <div class="macro-item">
+                  <div><span>Fat</span><strong>{{ summary.totals.fat|floatformat:0 }} <small>/ {{ summary.targets.fat }} g</small></strong></div>
+                  <div class="macro-track"><span style="width: {{ summary.bar_widths.fat }}%"></span></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="logged-meals-section" id="logged-meals" aria-labelledby="logged-meals-title">
+            <div class="card-heading logged-meals-heading">
+              <div>
+                <p class="section-eyebrow">TODAY</p>
+                <h2 id="logged-meals-title">Meals logged</h2>
+              </div>
+              <a class="button button-outline" href="{% url 'meals' %}#meal-logger">Log a meal</a>
+            </div>
+
+            <div class="logged-meal-list">
+              {% for group in meal_groups %}
+              {% for row in group.rows %}
+              <article class="logged-meal">
+                <img class="logged-meal-image" src="{% static group.image %}" alt="">
+                <div class="logged-meal-type">
+                  <strong>{{ group.label }}</strong>
+                  <span>{{ row.meal.eaten_at|date:"g:i A" }}</span>
+                </div>
+                <div class="logged-meal-detail">
+                  <h3>{{ row.names }}</h3>
+                  <p>{{ row.servings }} serving{{ row.servings|pluralize }} <span>·</span> P {{ row.totals.protein|floatformat }} g <span>·</span> C {{ row.totals.carbs|floatformat }} g <span>·</span> F {{ row.totals.fat|floatformat }} g <span>·</span> <a class="small-link" href="{% url 'edit_meal' row.meal.id %}#meal-logger">Edit</a> <span>·</span> <a class="small-link delete-meal-link" href="#logged-meals" data-form="delete-meal-{{ row.meal.id }}">Delete</a></p>
+                </div>
+                <strong class="logged-meal-energy">{{ row.totals.calories|intcomma }} <small>kcal</small></strong>
+                <form id="delete-meal-{{ row.meal.id }}" action="{% url 'delete_meal' row.meal.id %}" method="post" hidden>{% csrf_token %}</form>
+              </article>
+              {% empty %}
+              <article class="logged-meal dinner-meal">
+                <img class="logged-meal-image" src="{% static group.image %}" alt="">
+                <div class="logged-meal-type">
+                  <strong>{{ group.label }}</strong>
+                  <span>Not logged</span>
+                </div>
+                <div class="logged-meal-detail">
+                  <h3>Nothing logged yet</h3>
+                  <p>Log a meal when you're ready.</p>
+                </div>
+                <a class="small-link" href="{% url 'meals' %}?meal_type={{ group.type }}#meal-logger">Add food <span aria-hidden="true">→</span></a>
+              </article>
+              {% endfor %}
+              {% endfor %}
+            </div>
+          </section>
+        </main>
+{% endblock %}
+
+{% block page_overlay %}
+    <div class="meal-modal" id="meal-logger">
+      <a class="meal-modal-backdrop" href="{% url 'meals' %}#logged-meals" aria-label="Close meal logger"></a>
+      <section class="meal-dialog" role="dialog" aria-labelledby="meal-dialog-title">
+        <header class="meal-dialog-header">
+          <div>
+            <p class="section-eyebrow">MEAL LOGGER</p>
+            <h2 id="meal-dialog-title">{% if edited_meal %}Edit meal{% else %}Log a meal{% endif %}</h2>
+          </div>
+          <a class="modal-close" href="{% url 'meals' %}#logged-meals" aria-label="Close meal logger">×</a>
+        </header>
+
+        <div class="meal-dialog-layout">
+          <section class="food-catalog" aria-label="Food catalog">
+            <div class="catalog-controls">
+              <label class="food-search">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m20 20-4-4" />
+                </svg>
+                <input id="food-search" type="search" placeholder="Search foods" aria-label="Search foods">
+              </label>
+              <label class="meal-type-select">
+                <span class="visually-hidden">Meal type</span>
+                <select id="meal-type" name="meal_type" form="meal-form">
+                  {% for value, label in meal_types %}
+                  <option value="{{ value }}" {% if value == selected_type %}selected{% endif %}>{{ label }}</option>
+                  {% endfor %}
+                </select>
+              </label>
+            </div>
+
+            <div class="catalog-tabs" aria-label="Food list filters">
+              <button class="is-selected" type="button" data-tab="all">All foods <span>{{ foods|length }}</span></button>
+              <button type="button" data-tab="recent">Recent <span>{{ recent_food_ids|length }}</span></button>
+              <button type="button" data-tab="favorites">Favorites <span>0</span></button>
+            </div>
+
+            <div class="food-categories" aria-label="Food categories">
+              <span class="is-selected" data-category="all">All</span>
+              {% for value, label in food_categories %}
+              <span data-category="{{ value }}">{{ label }}</span>
+              {% endfor %}
+            </div>
+
+            <div class="food-list">
+              {% for food in foods %}
+              <article
+                class="food-option"
+                data-id="{{ food.id }}"
+                data-name="{{ food.name }}"
+                data-category="{{ food.category }}"
+                data-recent="{% if food.id in recent_food_ids %}yes{% else %}no{% endif %}"
+                data-serving="{{ food.serving }}"
+                data-calories="{{ food.calories }}"
+                data-protein="{{ food.protein }}"
+                data-carbs="{{ food.carbs }}"
+                data-fat="{{ food.fat }}"
+              >
+                <span class="food-icon" aria-hidden="true">
+                  <img src="{% static food.image %}" alt="">
+                </span>
+                <div class="food-info">
+                  <h3>{{ food.name }}</h3>
+                  <p>{{ food.calories }} kcal <span>·</span> per {{ food.serving }} <span>·</span> P {{ food.protein|floatformat }} g</p>
+                </div>
+                <button type="button" class="food-add">+ Add</button>
+              </article>
+              {% endfor %}
+            </div>
+          </section>
+
+          <form
+            class="meal-selection"
+            id="meal-form"
+            aria-label="Selected meal"
+            action="{% if edited_meal %}{% url 'edit_meal' edited_meal.id %}{% else %}{% url 'meals' %}{% endif %}"
+            method="post"
+          >
+            {% csrf_token %}
+            <div class="selection-heading">
+              <div>
+                <p class="section-eyebrow">YOUR SELECTION</p>
+                <h3 id="selection-type"></h3>
+              </div>
+              <span class="item-count" id="selection-count"></span>
+            </div>
+
+            <div class="selected-foods" id="selected-foods"></div>
+
+            <div class="selection-total">
+              <span>Total energy</span>
+              <strong><span id="selection-calories"></span> <small>kcal</small></strong>
+            </div>
+            <div class="selection-macros">
+              <p><span>Protein</span><strong id="selection-protein"></strong></p>
+              <p><span>Carbohydrates</span><strong id="selection-carbs"></strong></p>
+              <p><span>Fat</span><strong id="selection-fat"></strong></p>
+            </div>
+            <button class="button button-primary log-selected-meal" id="save-meal-button" type="submit" data-label="{% if edited_meal %}Save meal{% else %}Log meal{% endif %}"></button>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <template id="selected-food-template">
+      <article class="selected-food">
+        <img src="" alt="">
+        <div>
+          <h4></h4>
+          <p><span class="selected-servings"></span> <span>·</span> <a class="small-link" href="#meal-logger">Remove</a></p>
+          <small>P <span class="selected-protein"></span> g <span>·</span> C <span class="selected-carbs"></span> g <span>·</span> F <span class="selected-fat"></span> g</small>
+        </div>
+        <strong><span class="selected-calories"></span> <small>kcal</small></strong>
+        <input type="hidden">
+      </article>
+    </template>
+{% endblock %}
+
+{% block scripts %}
+    {{ selected_foods|json_script:"selected-foods-data" }}
+    <script src="{% static 'js/meals.js' %}"></script>
+{% endblock %}

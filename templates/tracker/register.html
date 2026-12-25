@@ -1,0 +1,220 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block meta %}<meta
+      name="description"
+      content="Create a NutriHealth account and start building healthier habits."
+    >{% endblock %}
+
+{% block title %}Create an account — NutriHealth{% endblock %}
+
+{% block css %}<link rel="stylesheet" href="{% static 'css/login.css' %}">
+    <link rel="stylesheet" href="{% static 'css/register.css' %}">{% endblock %}
+
+{% block body_attributes %} class="registration-page"{% endblock %}
+
+{% block body %}
+    <header class="registration-header">
+      <a class="brand" href="{% url 'home' %}" aria-label="NutriHealth home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path
+              d="M20.8 8.8c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10a4.7 4.7 0 0 1 8.8-2.3 4.7 4.7 0 0 1 8.8 2.3Z"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+        <span>NutriHealth</span>
+      </a>
+      <span class="registration-label">CREATE ACCOUNT</span>
+      <p class="registration-signin">Already have an account? <a href="{% url 'login' %}">Sign in</a></p>
+    </header>
+
+    <main class="registration-layout">
+      <section class="registration-story" aria-labelledby="registration-story-title">
+        <div class="registration-story-content">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> A HEALTHIER EVERYDAY</p>
+          <h1 id="registration-story-title">Make room for<br>better habits.</h1>
+          <p class="registration-copy">
+            Create your space and start building a healthier routine at your own pace.
+          </p>
+          <figure class="registration-image">
+            <img
+              src="{% static 'images/hero-salad.jpg' %}"
+              alt="A colorful bowl of fresh greens, vegetables, and fruit"
+            >
+            <figcaption>SMALL STEPS. LASTING CHANGE.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="registration-panel" aria-labelledby="registration-title">
+        <div class="registration-content">
+          <p class="auth-kicker">NUTRIHEALTH</p>
+          <h2 id="registration-title">Begin your journey.</h2>
+          <p class="registration-subtitle">Create your account in a few steps.</p>
+
+          <fieldset class="role-picker">
+            <legend class="visually-hidden">Choose account type</legend>
+            <div class="role-options role-options-two">
+              <input id="account-personal" type="radio" name="account-type" value="user" {% if not is_dietitian %}checked{% endif %}>
+              <label for="account-personal">User</label>
+
+              <input id="account-dietitian" type="radio" name="account-type" value="dietitian" {% if is_dietitian %}checked{% endif %}>
+              <label for="account-dietitian">Dietitian</label>
+            </div>
+          </fieldset>
+
+          <form class="registration-form personal-registration" action="{% url 'register' %}" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="account-type" value="user">
+            <div class="form-field">
+              <label for="full-name-user">Full name</label>
+              <input
+                id="full-name-user"
+                name="full_name"
+                type="text"
+                maxlength="150"
+                value="{{ user_form.full_name.value|default_if_none:'' }}"
+                placeholder="Your name"
+                autocomplete="name"
+                required
+              >
+            </div>
+
+            <div class="form-field">
+              <label for="registration-email-user">Email address</label>
+              <input
+                id="registration-email-user"
+                name="email"
+                type="email"
+                value="{{ user_form.email.value|default_if_none:'' }}"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              >
+            </div>
+
+            <div class="form-field">
+              <label for="new-password-user">Password</label>
+              <input
+                id="new-password-user"
+                name="password"
+                type="password"
+                placeholder="At least 8 characters"
+                autocomplete="new-password"
+                minlength="8"
+                required
+              >
+            </div>
+
+            <div class="form-field">
+              <label for="confirm-password-user">Confirm password</label>
+              <input
+                id="confirm-password-user"
+                name="confirm_password"
+                type="password"
+                placeholder="Re-enter your password"
+                autocomplete="new-password"
+                minlength="8"
+                required
+              >
+            </div>
+
+            <label class="terms-option" for="terms-user">
+              <input id="terms-user" name="terms" type="checkbox" required>
+              <span>I agree to the <a href="#terms">Terms</a> and <a href="#privacy">Privacy Policy</a>.</span>
+            </label>
+
+            <button class="button button-primary registration-submit" type="submit" style="font-family: inherit; line-height: inherit; cursor: pointer">Create account</button>
+            {% include "tracker/includes/form_errors.html" with form=user_form %}
+          </form>
+
+          <form class="registration-form dietitian-registration" action="{% url 'register' %}" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="account-type" value="dietitian">
+            <div class="form-field">
+              <label for="full-name-dietitian">Full name</label>
+              <input
+                id="full-name-dietitian"
+                name="full_name"
+                type="text"
+                maxlength="150"
+                value="{{ dietitian_form.full_name.value|default_if_none:'' }}"
+                placeholder="Your name"
+                autocomplete="name"
+                required
+              >
+            </div>
+
+            <div class="form-field">
+              <label for="registration-email-dietitian">Email address</label>
+              <input
+                id="registration-email-dietitian"
+                name="email"
+                type="email"
+                value="{{ dietitian_form.email.value|default_if_none:'' }}"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              >
+            </div>
+
+            <div class="form-field">
+              <label for="professional-id">Professional registration number</label>
+              <input
+                id="professional-id"
+                name="professional_id"
+                type="text"
+                maxlength="50"
+                value="{{ dietitian_form.professional_id.value|default_if_none:'' }}"
+                placeholder="Your registration number"
+                autocomplete="off"
+                required
+              >
+            </div>
+
+            <div class="form-field">
+              <label for="new-password-dietitian">Password</label>
+              <input
+                id="new-password-dietitian"
+                name="password"
+                type="password"
+                placeholder="At least 8 characters"
+                autocomplete="new-password"
+                minlength="8"
+                required
+              >
+            </div>
+
+            <div class="form-field">
+              <label for="confirm-password-dietitian">Confirm password</label>
+              <input
+                id="confirm-password-dietitian"
+                name="confirm_password"
+                type="password"
+                placeholder="Re-enter your password"
+                autocomplete="new-password"
+                minlength="8"
+                required
+              >
+            </div>
+
+            <label class="terms-option" for="terms-dietitian">
+              <input id="terms-dietitian" name="terms" type="checkbox" required>
+              <span>I agree to the <a href="#terms">Terms</a> and <a href="#privacy">Privacy Policy</a>.</span>
+            </label>
+
+            <button class="button button-primary registration-submit" type="submit">Create account</button>
+            {% include "tracker/includes/form_errors.html" with form=dietitian_form %}
+          </form>
+
+          <a class="back-link registration-back" href="{% url 'home' %}"><span aria-hidden="true">←</span> Back to home</a>
+        </div>
+      </section>
+    </main>
+  
+{% endblock %}

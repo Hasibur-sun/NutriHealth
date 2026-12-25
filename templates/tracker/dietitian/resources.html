@@ -1,0 +1,678 @@
+{% extends "base_dietitian.html" %}
+{% load static %}
+{# The two PDF guides are fixed files. Uploading guides is not connected yet. #}
+
+{% block title %}Resources | NutriHealth{% endblock %}
+
+{% block main_css %}<link rel="stylesheet" href="{% static 'dietitian/CSS/services.css' %}">
+    <link rel="stylesheet" href="{% static 'dietitian/CSS/sidebar.css' %}">{% endblock %}
+
+{% block workspace_class %}sv-workspace{% endblock %}
+
+{% block content %}
+    <main class="sv-main">
+
+        <header class="sv-header">
+            <h1>Resources</h1>
+            <p>Manage nutritional guides and recipes.</p>
+        </header>
+
+
+        <!-- STATISTICS -->
+
+        <section class="sv-stats">
+
+            <article class="sv-stat mint">
+                <small>Total Resources</small>
+                <strong>{{ resource_count|stringformat:"02d" }}</strong>
+            </article>
+
+            <article class="sv-stat blue">
+                <small>Nutrition Guides</small>
+                <strong>02</strong>
+            </article>
+
+            <article class="sv-stat amber">
+                <small>Recipes</small>
+                <strong>{{ recipes|length|stringformat:"02d" }}</strong>
+            </article>
+
+        </section>
+
+
+        <div class="resource-layout">
+
+            <!-- RESOURCE LIBRARY -->
+
+            <section class="sv-card resource-library">
+
+                <h2>Resource Library</h2>
+
+                <input type="radio"
+                       name="resource-filter"
+                       id="all-resources"
+                       class="sv-control"
+                       checked>
+
+                <input type="radio"
+                       name="resource-filter"
+                       id="guides-only"
+                       class="sv-control">
+
+                <input type="radio"
+                       name="resource-filter"
+                       id="recipes-only"
+                       class="sv-control">
+
+                <div class="sv-filters">
+
+                    <label for="all-resources">All</label>
+
+                    <label for="guides-only">
+                        Guides
+                    </label>
+
+                    <label for="recipes-only">
+                        Recipes
+                    </label>
+
+                </div>
+
+<div class="resource-list">
+
+    <!-- BALANCED NUTRITION GUIDE -->
+
+    <button type="button"
+            class="resource-item resource-tile guide"
+            popovertarget="nutrition-viewer">
+
+        <div class="guide-cover nutrition-cover">
+            <small>NutriHealth</small>
+            <strong>Balanced<br>Nutrition</strong>
+            <span>PDF GUIDE</span>
+        </div>
+
+        <div class="resource-info">
+
+            <span class="resource-category">
+                Nutrition Guide
+            </span>
+
+            <h3>Balanced Nutrition Guide</h3>
+
+            <p>PDF document · 1 page</p>
+
+            <span class="sv-badge mint">
+                Published
+            </span>
+
+        </div>
+
+        <span class="resource-arrow">↗</span>
+
+    </button>
+
+    <!-- FOOD JOURNAL GUIDE -->
+
+    <button type="button"
+            class="resource-item resource-tile guide"
+            popovertarget="journal-viewer">
+
+        <div class="guide-cover journal-cover">
+            <small>NutriHealth</small>
+            <strong>Food<br>Journal</strong>
+            <span>PDF GUIDE</span>
+        </div>
+
+        <div class="resource-info">
+
+            <span class="resource-category">
+                Nutrition Guide
+            </span>
+
+            <h3>Food Journal Guide</h3>
+
+            <p>PDF document · 1 page</p>
+
+            <span class="sv-badge mint">
+                Published
+            </span>
+
+        </div>
+
+        <span class="resource-arrow">↗</span>
+
+    </button>
+
+    <!-- RECIPES -->
+
+    {% for recipe in recipes %}
+    <button type="button"
+            class="resource-item resource-tile recipe"
+            popovertarget="recipe-{{ recipe.id }}-viewer">
+
+        <img src="{{ recipe.get_image_url }}"
+             class="resource-thumbnail"
+             alt="">
+
+        <div class="resource-info">
+
+            <span class="resource-category {% if recipe.category == 'breakfast' %}breakfast-label{% else %}lunch-label{% endif %}">
+                {{ recipe.get_category_display }}
+            </span>
+
+            <h3>{{ recipe.title }}</h3>
+            <p>Recipe · {% if recipe.get_total_minutes %}{{ recipe.get_total_minutes }} minutes{% else %}{{ recipe.serving }}{% endif %}</p>
+
+            <span class="sv-badge mint">
+                Published
+            </span>
+
+        </div>
+
+        <span class="resource-arrow">↗</span>
+
+    </button>
+    {% endfor %}
+
+
+</div>
+
+
+<!-- =====================================
+     BALANCED NUTRITION PDF VIEWER
+====================================== -->
+
+<section popover="auto"
+         id="nutrition-viewer"
+         class="resource-viewer pdf-viewer">
+
+    <header class="viewer-header">
+
+        <div>
+
+            <span class="sv-badge mint">Published</span>
+
+            <h2>Balanced Nutrition Guide</h2>
+
+            <p>Nutritional Guide · PDF</p>
+
+        </div>
+
+        <button type="button"
+                class="viewer-close"
+                aria-label="Close nutrition guide"
+                popovertarget="nutrition-viewer"
+                popovertargetaction="hide">
+            ×
+        </button>
+
+    </header>
+
+    <div class="pdf-container">
+
+        <object data="{% static 'dietitian/image/documents/balanced-nutrition-guide.pdf' %}"
+                type="application/pdf"
+                class="pdf-document">
+
+            <p>
+                <a href="{% static 'dietitian/image/documents/balanced-nutrition-guide.pdf' %}"
+                   target="_blank"
+                   rel="noopener">
+                    Open the nutrition guide
+                </a>
+            </p>
+
+        </object>
+
+    </div>
+
+    <footer class="viewer-footer">
+
+        <span>PDF · 1 page</span>
+
+        <div class="viewer-actions">
+
+            <a href="{% static 'dietitian/image/documents/balanced-nutrition-guide.pdf' %}"
+               target="_blank"
+               rel="noopener"
+               class="sv-outline">
+                Open PDF ↗
+            </a>
+
+            <a href="{% static 'dietitian/image/documents/balanced-nutrition-guide.pdf' %}"
+               download
+               class="sv-btn">
+                Download PDF ↓
+            </a>
+
+        </div>
+
+    </footer>
+
+</section>
+
+
+<!-- =====================================
+     FOOD JOURNAL PDF VIEWER
+====================================== -->
+
+<section popover="auto"
+         id="journal-viewer"
+         class="resource-viewer pdf-viewer">
+
+    <header class="viewer-header">
+
+        <div>
+
+            <span class="sv-badge mint">Published</span>
+
+            <h2>Food Journal Guide</h2>
+
+            <p>Nutritional Guide · PDF</p>
+
+        </div>
+
+        <button type="button"
+                class="viewer-close"
+                aria-label="Close food journal guide"
+                popovertarget="journal-viewer"
+                popovertargetaction="hide">
+            ×
+        </button>
+
+    </header>
+
+    <div class="pdf-container">
+
+        <object data="{% static 'dietitian/image/documents/food-journal-guide.pdf' %}"
+                type="application/pdf"
+                class="pdf-document">
+
+            <p>
+                <a href="{% static 'dietitian/image/documents/food-journal-guide.pdf' %}"
+                   target="_blank"
+                   rel="noopener">
+                    Open the food journal guide
+                </a>
+            </p>
+
+        </object>
+
+    </div>
+
+    <footer class="viewer-footer">
+
+        <span>PDF · 1 page</span>
+
+        <div class="viewer-actions">
+
+            <a href="{% static 'dietitian/image/documents/food-journal-guide.pdf' %}"
+               target="_blank"
+               rel="noopener"
+               class="sv-outline">
+                Open PDF ↗
+            </a>
+
+            <a href="{% static 'dietitian/image/documents/food-journal-guide.pdf' %}"
+               download
+               class="sv-btn">
+                Download PDF ↓
+            </a>
+
+        </div>
+
+    </footer>
+
+</section>
+
+
+<!-- =====================================
+     RECIPE VIEWERS
+====================================== -->
+
+{% for recipe in recipes %}
+<section popover="auto"
+         id="recipe-{{ recipe.id }}-viewer"
+         class="resource-viewer recipe-viewer">
+
+    <header class="viewer-header">
+
+        <div>
+
+            <span class="sv-badge mint">
+                Published Recipe
+            </span>
+
+            <h2>{{ recipe.title }}</h2>
+
+            <p>{{ recipe.get_category_display }}</p>
+
+        </div>
+
+        <button type="button"
+                class="viewer-close"
+                aria-label="Close recipe"
+                popovertarget="recipe-{{ recipe.id }}-viewer"
+                popovertargetaction="hide">
+            ×
+        </button>
+
+    </header>
+
+    <div class="recipe-body">
+
+        <div class="recipe-photo">
+            <img src="{{ recipe.get_image_url }}"
+                 alt="">
+        </div>
+
+        <div class="recipe-facts">
+
+            <article class="mint">
+                <small>Preparation</small>
+                <strong>{% if recipe.prep_minutes is None %}—{% else %}{{ recipe.prep_minutes }} min{% endif %}</strong>
+            </article>
+
+            <article class="amber">
+                <small>Cooking</small>
+                <strong>{% if recipe.cook_minutes is None %}—{% else %}{{ recipe.cook_minutes }} min{% endif %}</strong>
+            </article>
+
+            <article class="lavender">
+                <small>Recipe Yield</small>
+                <strong>{{ recipe.serving }}</strong>
+            </article>
+
+        </div>
+
+        <h3>Ingredients</h3>
+
+        <div class="ingredient-grid">
+
+            {% for ingredient in recipe.get_ingredients %}
+            <article>
+                <strong>{{ ingredient.name }}</strong>
+                <small>{{ ingredient.amount }}</small>
+            </article>
+            {% endfor %}
+
+        </div>
+
+        <h3>Preparation Instructions</h3>
+
+        <ol class="recipe-steps">
+
+            {% for step in recipe.get_steps %}
+            <li>
+                {{ step }}
+            </li>
+            {% endfor %}
+
+        </ol>
+
+        <div class="allergen-warning">
+
+            <strong>⚠ Allergen Information</strong>
+
+            <p>
+                {{ recipe.allergens }}
+            </p>
+
+        </div>
+
+    </div>
+
+    <footer class="viewer-footer">
+
+        <span>{{ recipe.calories }} kcal per serving · By {{ recipe.get_author }}</span>
+
+        <button type="button"
+                class="sv-btn"
+                popovertarget="recipe-{{ recipe.id }}-viewer"
+                popovertargetaction="hide">
+            Close Recipe
+        </button>
+
+    </footer>
+
+</section>
+{% endfor %}
+
+
+            </section>
+
+
+            <!-- UPLOAD RESOURCE -->
+
+            <section class="sv-card upload-card">
+
+                <h2>Upload Resource</h2>
+
+                <input type="radio"
+                       name="upload-type"
+                       id="upload-guide"
+                       class="sv-control"{% if not form.is_bound %} checked{% endif %}>
+
+                <input type="radio"
+                       name="upload-type"
+                       id="upload-recipe"
+                       class="sv-control"{% if form.is_bound %} checked{% endif %}>
+
+                <div class="sv-filters upload-tabs">
+
+                    <label for="upload-guide">Nutrition Guide</label>
+                    <label for="upload-recipe">Recipe</label>
+
+                </div>
+
+
+                <!-- GUIDE FORM -->
+
+                <form class="sv-form guide-form">
+                    <button type="submit" hidden disabled></button>
+
+                    <label for="guide-title">
+                        Guide Title
+                    </label>
+
+                    <input type="text"
+                           id="guide-title"
+                           name="title"
+                           placeholder="Enter guide title"
+                           required>
+
+                    <label for="guide-description">
+                        Description
+                    </label>
+
+                    <textarea id="guide-description"
+                              name="description"
+                              rows="4"
+                              placeholder="Brief description..."
+                              required></textarea>
+
+                    <label class="file-upload"
+                           for="guide-file">
+
+                        <strong>↑ Choose Guide File</strong>
+                        <small>PDF document</small>
+
+                    </label>
+
+                    <input type="file"
+                           id="guide-file"
+                           name="resource_file"
+                           accept=".pdf,application/pdf"
+                           required>
+
+                    <button type="button"
+                            class="sv-btn review-button"
+                            popovertarget="upload-preview">
+                        Review Upload →
+                    </button>
+
+                    <button type="button"
+                            class="sv-btn unavailable-button"
+                            disabled>
+                        Review Upload
+                    </button>
+
+                </form>
+
+
+                <!-- RECIPE FORM -->
+
+                <form class="sv-form recipe-form" action="{% url 'resources' %}" method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                <button type="submit" hidden disabled></button>
+
+
+                    <label for="recipe-name">Recipe Name</label>
+
+                    <input type="text"
+                           id="recipe-name"
+                           name="title"
+                           placeholder="Enter recipe name"
+                           value="{{ form.title.value|default_if_none:'' }}"
+                           required>
+
+                    <label for="recipe-category">Meal Category</label>
+
+                    <select id="recipe-category"
+                            name="category"
+                            required>
+
+                        <option value="">Select category</option>
+                        {% for value, label in categories %}
+                        <option value="{{ value }}"{% if form.category.value == value %} selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+
+                    </select>
+
+                    <label for="ingredients">Ingredients</label>
+
+                    <textarea id="ingredients"
+                              name="ingredients"
+                              rows="3"
+                              placeholder="List ingredients and quantities"
+                              required>{{ form.ingredients.value|default_if_none:'' }}</textarea>
+
+                    <label for="instructions">
+                        Preparation Instructions
+                    </label>
+
+                    <textarea id="instructions"
+                              name="instructions"
+                              rows="3"
+                              placeholder="Describe preparation steps..."
+                              required>{{ form.instructions.value|default_if_none:'' }}</textarea>
+
+                    <label for="recipe-serving">
+                        Serving Size
+                    </label>
+
+                    <input type="text"
+                           id="recipe-serving"
+                           name="serving"
+                           placeholder="Specify serving quantity"
+                           value="{{ form.serving.value|default_if_none:'' }}"
+                           required>
+
+                    <label for="recipe-calories">
+                        Calories per Serving (kcal)
+                    </label>
+
+                    <input type="number"
+                           id="recipe-calories"
+                           name="calories"
+                           min="0"
+                           max="5000"
+                           step="1"
+                           placeholder="Verified calorie value"
+                           value="{{ form.calories.value|default_if_none:'' }}"
+                           required>
+
+                    <label for="recipe-allergens">
+                        Allergen Information
+                    </label>
+
+                    <textarea id="recipe-allergens"
+                              name="allergens"
+                              rows="2"
+                              placeholder="Enter verified allergen information"
+                              required>{{ form.allergens.value|default_if_none:'' }}</textarea>
+
+                    <label for="recipe-image">
+                        Recipe Photo
+                    </label>
+
+                    <input type="file"
+                           id="recipe-image"
+                           name="photo"
+                           accept="image/png,image/jpeg,image/webp"
+                           required>
+
+                    <button type="submit"
+                            class="sv-btn review-button">
+                        Review Upload →
+                    </button>
+
+                    <button type="button"
+                            class="sv-btn unavailable-button"
+                            disabled>
+                        Review Upload
+                    </button>
+
+                </form>
+
+            </section>
+
+        </div>
+
+    </main>
+{% endblock %}
+
+{% block page_overlay %}
+<!-- UPLOAD REVIEW -->
+
+<div popover="auto"
+     id="upload-preview"
+     class="sv-popover">
+
+    <div class="popover-mark">{% if form.errors %}!{% else %}✓{% endif %}</div>
+
+    <h2>{% if saved %}Recipe Uploaded{% elif form.errors %}Recipe Not Saved{% else %}Resource Ready for Upload{% endif %}</h2>
+
+    {% if saved %}
+    <p>Clients can see it, and you can use it in meal plans.</p>
+    {% elif form.errors %}
+    {% for field in form %}{% for error in field.errors %}
+    <p>{{ field.label }}: {{ error }}</p>
+    {% endfor %}{% endfor %}
+    <p>Please choose the photo again.</p>
+    {% else %}
+    <p>Required fields have been completed.</p>
+    {% endif %}
+
+    <span class="sv-badge amber">
+        {% if saved %}Published{% elif form.errors %}Not saved{% else %}Pending upload{% endif %}
+    </span>
+
+    <button type="button"
+            class="sv-btn"
+            popovertarget="upload-preview"
+            popovertargetaction="hide">
+        Return to Resource
+    </button>
+
+</div>
+
+{% if saved or form.errors %}
+<script>
+    // Show the result of saving a recipe in the pop-up.
+    document.getElementById("upload-preview").showPopover();
+</script>
+{% endif %}
+{% endblock %}

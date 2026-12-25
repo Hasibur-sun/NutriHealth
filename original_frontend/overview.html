@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="A simple overview of your daily nutrition, habits, and weekly progress."
+    >
+    <title>Overview — NutriHealth</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+  </head>
+  <body class="dashboard-page">
+    <div class="dashboard-shell">
+      <aside class="sidebar" aria-label="Dashboard sidebar">
+        <a class="brand sidebar-brand" href="index.html" aria-label="NutriHealth home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M20.8 8.8c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10a4.7 4.7 0 0 1 8.8-2.3 4.7 4.7 0 0 1 8.8 2.3Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span>NutriHealth</span>
+        </a>
+        <p class="sidebar-tagline">Find your balance.</p>
+
+        <nav class="sidebar-nav" aria-label="Dashboard navigation">
+          <a class="sidebar-link is-active" href="#overview" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+            </svg>
+            <span>Overview</span>
+          </a>
+          <a class="sidebar-link" href="meals.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M17 3v18m0-18c2 2 3 5 3 8h-3" />
+            </svg>
+            <span>My meals</span>
+          </a>
+          <a class="sidebar-link" href="habits.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 11 12 14 21 4" />
+              <path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10" />
+            </svg>
+            <span>Daily habits</span>
+          </a>
+          <a class="sidebar-link" href="meal-plans.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5h16v14H4zM8 9h8M8 13h5" />
+            </svg>
+            <span>Meal plans</span>
+          </a>
+          <a class="sidebar-link" href="dietitian.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21a8 8 0 0 1 16 0" />
+            </svg>
+            <span>My dietitian</span>
+          </a>
+          <a class="sidebar-link" href="messages.html#sarah">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5h16v11H9l-5 4V5Z" />
+              <path d="M8 9h8m-8 4h5" />
+            </svg>
+            <span>Messages</span>
+          </a>
+          <a class="sidebar-link" href="recipes-guides.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z" />
+              <path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8m-8 4h6" />
+            </svg>
+            <span>Recipes &amp; Guides</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="workspace-card">
+            <span class="workspace-dot" aria-hidden="true"></span>
+            <span>
+              <strong>User workspace</strong>
+              <small>Personal account</small>
+            </span>
+          </div>
+          <a class="logout-link" href="login.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10 17l5-5-5-5m5 5H3" />
+              <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" />
+            </svg>
+            <span>Log out</span>
+          </a>
+        </div>
+      </aside>
+
+      <div class="dashboard-main">
+        <header class="dashboard-topbar">
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-4-4" />
+            </svg>
+            <input type="search" placeholder="Search your overview" aria-label="Search your overview">
+          </label>
+
+          <div class="topbar-actions">
+            <a class="icon-button has-notifications" href="#notifications" aria-label="Open notifications">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+                <path d="M10 21h4" />
+              </svg>
+            </a>
+            <a class="user-pill" href="user-profile.html" aria-label="Your profile">
+              <span class="user-avatar" aria-hidden="true">U</span>
+              <span class="user-name">User</span>
+              <svg class="chevron-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m7 10 5 5 5-5" />
+              </svg>
+            </a>
+          </div>
+        </header>
+
+        <main class="dashboard-content" id="overview">
+          <section class="dashboard-welcome" aria-labelledby="welcome-title">
+            <div>
+              <p class="dashboard-eyebrow">YOUR DAILY OVERVIEW</p>
+              <h1 id="welcome-title">Welcome back.</h1>
+              <p class="welcome-copy">A clear view of your nutrition and habits today.</p>
+            </div>
+            <div class="welcome-actions">
+              <span class="sample-badge">Sample data</span>
+              <a class="button button-primary" href="meals.html#meal-logger">Log a meal</a>
+            </div>
+          </section>
+
+          <section class="stats-grid" aria-label="Today's nutrition summary">
+            <article class="stat-card" id="calorie-stat" data-calorie-target="1840" data-calorie-consumed="1220">
+              <div class="stat-heading">
+                <span>Calories</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3c2 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-4 3-6 0 3 1 4 2 4 2-2 2-5 0-8Z" />
+                </svg>
+              </div>
+              <p class="stat-number"><span id="calorie-consumed-value">1,220</span> <small>kcal</small></p>
+              <p class="stat-meta" id="calorie-meta">of 1,840 kcal target</p>
+              <div class="progress-track" id="calorie-progress" role="progressbar" aria-label="Calories consumed" aria-valuenow="66" aria-valuemin="0" aria-valuemax="100">
+                <span id="calorie-progress-fill" style="width: 66%"></span>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-heading">
+                <span>Protein</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3v18M5 7h14M5 17h14" />
+                  <circle cx="12" cy="7" r="2" />
+                  <circle cx="12" cy="17" r="2" />
+                </svg>
+              </div>
+              <p class="stat-number">68 <small>g</small></p>
+              <p class="stat-meta">of 100 g target</p>
+              <div class="progress-track" role="progressbar" aria-label="Protein consumed" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100">
+                <span style="width: 68%"></span>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-heading">
+                <span>Hydration</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3s7 8 7 12a7 7 0 0 1-14 0c0-4 7-12 7-12Z" />
+                </svg>
+              </div>
+              <p class="stat-number">1.5 <small>L</small></p>
+              <p class="stat-meta">of 2.5 L goal</p>
+              <div class="progress-track" role="progressbar" aria-label="Water consumed" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+                <span style="width: 60%"></span>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-heading">
+                <span>Habits</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m5 12 4 4L19 6" />
+                  <circle cx="12" cy="12" r="10" />
+                </svg>
+              </div>
+              <p class="stat-number">3 <small>/ 5</small></p>
+              <p class="stat-meta">daily habits completed</p>
+              <div class="progress-track" role="progressbar" aria-label="Daily habits completed" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+                <span style="width: 60%"></span>
+              </div>
+            </article>
+          </section>
+
+          <div class="calorie-warning" id="calorie-warning" role="alert" aria-live="assertive" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3 2.8 19h18.4L12 3Z" />
+              <path d="M12 9v4m0 3h.01" />
+            </svg>
+            <div>
+              <strong>Daily calorie target exceeded</strong>
+              <span id="calorie-warning-message"></span>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="dashboard-card meals-card" id="meals" aria-labelledby="meals-title">
+              <div class="card-heading">
+                <div>
+                  <p class="section-eyebrow">TODAY</p>
+                  <h2 id="meals-title">My meals</h2>
+                </div>
+                <a class="small-link" href="meals.html">View all <span aria-hidden="true">→</span></a>
+              </div>
+
+              <div class="meal-list">
+                <div class="meal-row">
+                  <img class="meal-thumbnail" src="assets/images/meal-toast-egg.jpg" alt="">
+                  <div class="meal-detail"><strong>Breakfast</strong><small>8:30 AM</small></div>
+                  <span class="meal-calories">380 <small>kcal</small></span>
+                </div>
+                <div class="meal-row">
+                  <img class="meal-thumbnail" src="assets/images/meal-grain-bowl.jpg" alt="">
+                  <div class="meal-detail"><strong>Lunch</strong><small>1:15 PM</small></div>
+                  <span class="meal-calories">560 <small>kcal</small></span>
+                </div>
+                <div class="meal-row">
+                  <img class="meal-thumbnail" src="assets/images/meal-apple-nuts.jpg" alt="">
+                  <div class="meal-detail"><strong>Snack</strong><small>4:45 PM</small></div>
+                  <span class="meal-calories">280 <small>kcal</small></span>
+                </div>
+                <div class="meal-row meal-row-pending">
+                  <img class="meal-thumbnail" src="assets/images/meal-herb-salmon.jpg" alt="">
+                  <div class="meal-detail"><strong>Dinner</strong><small>Not logged</small></div>
+                  <span class="meal-calories">—</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="dashboard-card habits-card" id="habits" aria-labelledby="habits-title">
+              <div class="card-heading">
+                <div>
+                  <p class="section-eyebrow">YOUR DAILY RHYTHM</p>
+                  <h2 id="habits-title">Daily habits</h2>
+                </div>
+                <a class="small-link" href="habits.html">See habits <span aria-hidden="true">→</span></a>
+              </div>
+
+              <div class="habit-list">
+                <div class="habit-row">
+                  <span class="habit-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 3s7 8 7 12a7 7 0 0 1-14 0c0-4 7-12 7-12Z" /></svg>
+                  </span>
+                  <span class="habit-name">Water</span>
+                  <strong>1.5 <small>/ 2.5 L</small></strong>
+                </div>
+                <div class="habit-row">
+                  <span class="habit-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z" /></svg>
+                  </span>
+                  <span class="habit-name">Sleep</span>
+                  <strong>7h 20m</strong>
+                </div>
+                <div class="habit-row">
+                  <span class="habit-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M4 16c2-1 3-4 3-8l4 2 2 5 4-2 3 4" /><path d="M5 20h15" /></svg>
+                  </span>
+                  <span class="habit-name">Movement</span>
+                  <strong>4,820 <small>steps</small></strong>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <section class="dashboard-card progress-card" id="progress" aria-labelledby="progress-title">
+            <div class="card-heading progress-heading">
+              <div>
+                <p class="section-eyebrow" id="trend-eyebrow">LAST 7 DAYS</p>
+                <h2 id="progress-title">Calorie trends</h2>
+              </div>
+              <div class="trend-tools">
+                <div class="trend-period" role="group" aria-label="Choose calorie trend period">
+                  <button class="trend-period-button is-active" type="button" data-period="week" aria-pressed="true">Weekly</button>
+                  <button class="trend-period-button" type="button" data-period="month" aria-pressed="false">Monthly</button>
+                </div>
+                <button class="button button-outline report-button" id="download-calorie-report" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3v12m-5-5 5 5 5-5" />
+                    <path d="M5 17v4h14v-4" />
+                  </svg>
+                  Download report
+                </button>
+              </div>
+            </div>
+
+            <div class="trend-summary">
+              <div class="weekly-average">
+                <strong id="calorie-average">— <small>kcal/day</small></strong>
+                <span id="calorie-average-label">weekly average</span>
+              </div>
+              <p id="calorie-trend-insight"></p>
+            </div>
+
+            <div class="week-chart" id="calorie-chart" role="img" aria-label="Calorie intake trend chart"></div>
+            <div class="chart-caption">
+              <span><span class="legend-dot" aria-hidden="true"></span><span id="chart-caption-label">Daily calorie intake</span></span>
+              <span id="chart-period-summary">Bars show sample data</span>
+            </div>
+            <p class="report-status" id="report-status" role="status" aria-live="polite"></p>
+          </section>
+        </main>
+      </div>
+    </div>
+    <section class="notification-overlay" id="notifications" aria-label="Notifications">
+      <a class="notification-overlay-backdrop" href="#" aria-label="Close notifications"></a>
+      <aside class="notification-popover" role="dialog" aria-modal="true" aria-labelledby="notification-title" tabindex="-1">
+        <header class="notification-heading">
+          <div><p class="section-eyebrow">YOUR DAILY CHECK-IN</p><h2 id="notification-title">Notifications</h2></div>
+          <a class="notification-close" href="#" aria-label="Close notifications">×</a>
+        </header>
+        <p class="notification-count">3 reminders for your routine</p>
+        <ul class="notification-list">
+          <li class="notification-item">
+            <span class="notification-symbol water-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3s6 7 6 12a6 6 0 0 1-12 0c0-5 6-12 6-12Z"/><path d="M9 16a3 3 0 0 0 3 3"/></svg></span>
+            <div><strong>Time for a water break</strong><p>A gentle reminder to pause and hydrate.</p><small>Today · 10:30 AM</small><a href="habits.html#hydration">View daily habits <span aria-hidden="true">→</span></a></div>
+          </li>
+          <li class="notification-item">
+            <span class="notification-symbol meal-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M17 3v18m0-18c2 2 3 5 3 8h-3"/></svg></span>
+            <div><strong>Log your evening meal</strong><p>Your meal diary is ready when you are.</p><small>Today · 6:00 PM</small><a href="meals.html#meal-logger">Log a meal <span aria-hidden="true">→</span></a></div>
+          </li>
+          <li class="notification-item">
+            <span class="notification-symbol meeting-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 4h2m4 0h2m-8 3h2"/></svg></span>
+            <div><strong>Dietitian check-in coming up</strong><p>Meet with Dr. Sarah Ahmed to review your routine.</p><small>Tuesday · 2:00 PM</small><a href="dietitian.html#assigned-profile">View your dietitian <span aria-hidden="true">→</span></a></div>
+          </li>
+        </ul>
+        <p class="notification-footnote">These are sample reminders. Notification scheduling is not connected.</p>
+      </aside>
+    </section>
+    <script>
+      (() => {
+        const calorieCard = document.getElementById("calorie-stat");
+        const target = Number(calorieCard.dataset.calorieTarget);
+        const consumed = Number(calorieCard.dataset.calorieConsumed);
+        const calorieValue = document.getElementById("calorie-consumed-value");
+        const calorieMeta = document.getElementById("calorie-meta");
+        const calorieProgress = document.getElementById("calorie-progress");
+        const calorieProgressFill = document.getElementById("calorie-progress-fill");
+        const warning = document.getElementById("calorie-warning");
+        const warningMessage = document.getElementById("calorie-warning-message");
+        const chart = document.getElementById("calorie-chart");
+        const numberFormat = new Intl.NumberFormat();
+        const compactFormat = new Intl.NumberFormat(undefined, {
+          notation: "compact",
+          maximumFractionDigits: 1
+        });
+        const today = new Date();
+        today.setHours(12, 0, 0, 0);
+
+        const dateDaysAgo = (daysAgo) => {
+          const date = new Date(today);
+          date.setDate(date.getDate() - daysAgo);
+          return date;
+        };
+        const toIsoDate = (date) => {
+          const year = date.getFullYear();
+          const month = String(date.getMonth() + 1).padStart(2, "0");
+          const day = String(date.getDate()).padStart(2, "0");
+          return `${year}-${month}-${day}`;
+        };
+        const shortDate = (date) =>
+          date.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+
+        const recentWeek = [1700, 1800, 1650, 1840, 1980, 1750, consumed].map(
+          (calories, index) => ({
+            date: dateDaysAgo(6 - index),
+            calories
+          })
+        );
+        const monthlySamples = [
+          1620, 1740, 1880, 1690, 2010, 1810, 1760,
+          1550, 1870, 1710, 1920, 1640, 1790, 1830,
+          1980, 1690, 1750, 1580, 1860, 1910, 1680,
+          1770, 1620
+        ];
+        const last30Days = Array.from({ length: 30 }, (_, index) => ({
+          date: dateDaysAgo(29 - index),
+          calories: monthlySamples[index]
+        }));
+        last30Days.splice(-recentWeek.length, recentWeek.length, ...recentWeek);
+
+        const updateCalorieLimit = () => {
+          calorieValue.textContent = numberFormat.format(consumed);
+          const percentage = target > 0 ? (consumed / target) * 100 : 0;
+          const progressValue = Math.min(Math.round(percentage), 100);
+          calorieProgress.setAttribute("aria-valuenow", String(progressValue));
+          calorieProgressFill.style.width = `${Math.min(percentage, 100)}%`;
+
+          if (consumed > target) {
+            const overBy = consumed - target;
+            calorieMeta.textContent = `${numberFormat.format(overBy)} kcal over daily target`;
+            calorieProgress.classList.add("is-over-target");
+            warning.hidden = false;
+            warningMessage.textContent =
+              `You are ${numberFormat.format(overBy)} kcal above your ${numberFormat.format(target)} kcal daily target.`;
+          } else {
+            calorieMeta.textContent = `of ${numberFormat.format(target)} kcal target`;
+            calorieProgress.classList.remove("is-over-target");
+            warning.hidden = true;
+          }
+        };
+
+        const average = (records) =>
+          Math.round(records.reduce((total, record) => total + record.calories, 0) / records.length);
+        const renderTrend = (period) => {
+          const isMonthly = period === "month";
+          const records = isMonthly ? last30Days : recentWeek;
+          let bars;
+
+          if (isMonthly) {
+            bars = [];
+            for (let index = 0; index < records.length; index += 7) {
+              const days = records.slice(index, index + 7);
+              bars.push({
+                label: `Week ${bars.length + 1}`,
+                dateRange: `${shortDate(days[0].date)}–${shortDate(days[days.length - 1].date)}`,
+                calories: average(days),
+                days: days.length
+              });
+            }
+          } else {
+            bars = records.map((record, index) => ({
+              label: index === records.length - 1
+                ? "Today"
+                : record.date.toLocaleDateString(undefined, { weekday: "short" }),
+              dateRange: shortDate(record.date),
+              calories: record.calories,
+              days: 1
+            }));
+          }
+
+          const maxCalories = Math.max(target, ...bars.map((bar) => bar.calories));
+          chart.style.gridTemplateColumns = `repeat(${bars.length}, minmax(0, 1fr))`;
+          chart.setAttribute(
+            "aria-label",
+            `${isMonthly ? "Monthly" : "Weekly"} calorie intake trend. ${bars.map((bar) => `${bar.label}: ${numberFormat.format(bar.calories)} calories`).join("; ")}. Average ${numberFormat.format(average(records))} calories per day against a ${numberFormat.format(target)} calorie target.`
+          );
+          chart.innerHTML = bars.map((bar) => {
+            const height = Math.max((bar.calories / maxCalories) * 100, 4);
+            const isOverTarget = bar.calories > target;
+            return `<div class="chart-day" aria-hidden="true" title="${bar.dateRange}: ${numberFormat.format(bar.calories)} kcal${bar.days > 1 ? ` average across ${bar.days} days` : ""}">
+              <strong class="chart-value">${compactFormat.format(bar.calories)}</strong>
+              <div class="chart-track"><span class="${isOverTarget ? "is-over-target" : ""}" style="height: ${height}%"></span></div>
+              <span class="chart-label">${bar.label}</span>
+            </div>`;
+          }).join("");
+
+          const dailyAverage = average(records);
+          const withinTargetDays = records.filter((record) => record.calories <= target).length;
+          document.getElementById("trend-eyebrow").textContent = isMonthly
+            ? "LAST 30 DAYS"
+            : "LAST 7 DAYS";
+          document.getElementById("calorie-average").innerHTML =
+            `${numberFormat.format(dailyAverage)} <small>kcal/day</small>`;
+          document.getElementById("calorie-average-label").textContent =
+            `${isMonthly ? "monthly" : "weekly"} average`;
+          document.getElementById("calorie-trend-insight").textContent =
+            `${withinTargetDays} of ${records.length} days at or below your daily target`;
+          document.getElementById("chart-caption-label").textContent = isMonthly
+            ? "Average daily intake by week"
+            : "Daily calorie intake";
+          document.getElementById("chart-period-summary").textContent = isMonthly
+            ? "30-day sample · daily average"
+            : "7-day sample";
+
+          document.querySelectorAll(".trend-period-button").forEach((button) => {
+            const isSelected = button.dataset.period === period;
+            button.classList.toggle("is-active", isSelected);
+            button.setAttribute("aria-pressed", String(isSelected));
+          });
+        };
+
+        updateCalorieLimit();
+        renderTrend("week");
+
+        document.querySelectorAll(".trend-period-button").forEach((button) => {
+          button.addEventListener("click", () => renderTrend(button.dataset.period));
+        });
+
+        document.getElementById("download-calorie-report").addEventListener("click", () => {
+          const period = document.querySelector(".trend-period-button.is-active").dataset.period;
+          const records = period === "month" ? last30Days : recentWeek;
+          const rows = [
+            ["Date", "Calories consumed (kcal)", "Daily target (kcal)", "Difference (kcal)", "Status"],
+            ...records.map((record) => {
+              const difference = record.calories - target;
+              return [
+                toIsoDate(record.date),
+                record.calories,
+                target,
+                difference,
+                difference > 0 ? "Over target" : "Within target"
+              ];
+            })
+          ];
+          const csv = rows.map((row) =>
+            row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(",")
+          ).join("\r\n");
+          const file = new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" });
+          const downloadUrl = URL.createObjectURL(file);
+          const link = document.createElement("a");
+          link.href = downloadUrl;
+          link.download = `nutrihealth-calorie-report-${period}-${toIsoDate(today)}.csv`;
+          link.hidden = true;
+          document.body.append(link);
+          link.click();
+          link.remove();
+          window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+          document.getElementById("report-status").textContent =
+            `${period === "month" ? "Monthly" : "Weekly"} calorie report downloaded as a CSV file.`;
+        });
+      })();
+    </script>
+  </body>
+</html>

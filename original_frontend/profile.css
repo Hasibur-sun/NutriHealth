@@ -1,0 +1,542 @@
+.profile-page {
+  min-height: 100vh;
+  background: var(--surface);
+}
+
+.profile-header {
+  display: grid;
+  min-height: 68px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(18px, 3vw, 44px);
+  padding: 0 clamp(24px, 5vw, 76px);
+  border-bottom: 1px solid var(--border);
+  background: rgb(244 247 251 / 92%);
+  backdrop-filter: blur(8px);
+}
+
+.profile-progress ol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2.7vw, 38px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-progress li {
+  padding: 9px 0;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.profile-progress li span {
+  margin-right: 4px;
+}
+
+.profile-progress li[aria-current="step"] {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.profile-header-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 28px);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.profile-header-actions a,
+.profile-header-actions button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--nav);
+  cursor: pointer;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.profile-header-actions a:hover,
+.profile-header-actions button:hover {
+  color: var(--brand);
+}
+
+.profile-layout {
+  display: grid;
+  min-height: calc(100vh - 68px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.profile-intro {
+  display: grid;
+  min-width: 0;
+  align-items: center;
+  padding: 56px clamp(28px, 5vw, 76px);
+  background: var(--page-bg);
+}
+
+.profile-intro-content {
+  width: min(100%, 560px);
+  margin: 0 auto;
+}
+
+.profile-intro .eyebrow {
+  margin-bottom: 20px;
+}
+
+.profile-intro h1 {
+  font-size: clamp(42px, 5.5vw, 72px);
+  letter-spacing: -0.06em;
+  line-height: 1.02;
+}
+
+.profile-description {
+  max-width: 470px;
+  margin: 24px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.profile-form-section {
+  display: grid;
+  min-width: 0;
+  align-items: center;
+  padding: 48px clamp(28px, 5vw, 76px);
+  background: var(--surface);
+}
+
+.metrics-card {
+  width: min(100%, 560px);
+  margin: 0 auto;
+  padding: clamp(24px, 3.2vw, 42px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgb(15 23 42 / 4%);
+}
+
+.metrics-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 26px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.metrics-heading h2 {
+  margin: 0;
+  color: var(--nav);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.metrics-heading span,
+.metrics-actions > span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.profile-field {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+}
+
+.profile-field > label,
+.sex-field legend {
+  color: var(--body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.profile-field input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--border-control);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--body);
+  font: inherit;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.profile-field input:focus {
+  border-color: var(--brand);
+  outline: 0;
+  box-shadow: 0 0 0 3px rgb(13 122 95 / 12%);
+}
+
+.profile-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--border-control);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--body);
+  font: inherit;
+}
+
+.profile-field select:focus {
+  border-color: var(--brand);
+  outline: 0;
+  box-shadow: 0 0 0 3px rgb(13 122 95 / 12%);
+}
+
+.compact-field {
+  margin-top: 16px;
+}
+
+.choice-fieldset {
+  min-width: 0;
+  margin: 0 0 22px;
+  padding: 0;
+  border: 0;
+}
+
+.choice-fieldset legend {
+  margin-bottom: 10px;
+  color: var(--body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.choice-fieldset legend span {
+  color: var(--muted);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.choice-option {
+  position: relative;
+  min-width: 0;
+}
+
+.choice-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.choice-option label {
+  display: flex;
+  min-height: 66px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-control);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--body);
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.choice-option label strong {
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.choice-option label span {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.choice-option input:checked + label {
+  border-color: var(--brand);
+  background: var(--soft-green);
+  color: var(--brand);
+}
+
+.choice-option input:checked + label span {
+  color: var(--brand);
+}
+
+.choice-option input:focus-visible + label {
+  outline: 3px solid rgb(13 122 95 / 18%);
+  outline-offset: 3px;
+}
+
+.goal-grid .choice-option label,
+.habit-grid .choice-option label {
+  min-height: 54px;
+}
+
+.habit-fieldset {
+  margin-bottom: 20px;
+}
+
+.sex-field {
+  min-width: 0;
+  margin: 24px 0 22px;
+  padding: 0;
+  border: 0;
+}
+
+.sex-field legend {
+  margin-bottom: 9px;
+}
+
+.sex-field legend span {
+  color: var(--muted);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.sex-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sex-options input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.sex-options label {
+  display: grid;
+  min-height: 46px;
+  place-items: center;
+  border: 1px solid var(--border-control);
+  border-radius: 8px;
+  color: var(--nav);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.sex-options input:checked + label {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--surface);
+}
+
+.sex-options input:focus-visible + label {
+  outline: 3px solid rgb(13 122 95 / 18%);
+  outline-offset: 3px;
+}
+
+.sex-field p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-style: italic;
+}
+
+.measurement-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.unit-field {
+  position: relative;
+}
+
+.unit-field input {
+  padding-right: 48px;
+}
+
+.unit-field > span {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.metrics-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.metrics-actions .button {
+  min-height: 46px;
+  gap: 9px;
+}
+
+.metrics-actions > a.button-outline {
+  min-width: 96px;
+}
+
+.metrics-actions svg {
+  width: 16px;
+  height: 16px;
+}
+
+.profile-header-actions a:focus-visible,
+.profile-header-actions button:focus-visible,
+.sex-options label:focus-visible {
+  outline: 3px solid rgb(13 122 95 / 18%);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1000px) {
+  .profile-header {
+    grid-template-columns: auto 1fr;
+    row-gap: 6px;
+    padding: 10px 24px;
+  }
+
+  .profile-progress {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .profile-progress ol {
+    justify-content: flex-start;
+  }
+
+  .profile-header-actions {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .profile-layout {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  }
+
+  .profile-intro,
+  .profile-form-section {
+    padding-right: 28px;
+    padding-left: 28px;
+  }
+}
+
+@media (max-width: 700px) {
+  .profile-header {
+    padding: 12px 18px 8px;
+  }
+
+  .profile-header-actions > span {
+    display: none;
+  }
+
+  .profile-header-actions {
+    font-size: 12px;
+  }
+
+  .profile-progress ol {
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .profile-progress li {
+    flex: 1;
+    min-width: 0;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-intro {
+    padding: 38px 22px 28px;
+  }
+
+  .profile-intro h1 {
+    font-size: clamp(38px, 10vw, 54px);
+  }
+
+  .profile-description {
+    margin-top: 16px;
+    font-size: 14px;
+  }
+
+  .profile-form-section {
+    padding: 20px 18px 36px;
+    border-top: 1px solid var(--border);
+  }
+
+  .metrics-card {
+    padding: 22px 18px;
+  }
+
+  .measurement-fields {
+    gap: 10px;
+  }
+
+  .metrics-actions .button {
+    padding: 0 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-field input,
+  .sex-options label {
+    transition-duration: 0.01ms;
+  }
+}

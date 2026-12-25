@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dietitian Verification | NutriHealth</title>
+    <link rel="stylesheet" href="CSS/auth.css">
+    <link rel="stylesheet" href="CSS/team-theme.css">
+</head>
+
+<body>
+
+    <main class="auth-layout verification-layout">
+
+        <!-- LEFT PANEL -->
+
+        <aside class="intro-panel">
+
+            <a href="verification.html" class="brand nh-brand">
+            <span class="nh-logo-mark" aria-hidden="true">♡</span>
+            <span class="nh-brand-name">NutriHealth</span>
+           </a>
+
+            <div class="intro-content">
+
+                <p class="eyebrow">ACCOUNT VERIFICATION</p>
+
+                <h1>Join as a qualified dietitian.</h1>
+
+                <p class="intro-description">
+                    Your professional credentials will be reviewed
+                    before you can access the dietitian workspace.
+                </p>
+
+                <ul class="verification-steps">
+
+                    <li>
+                        <span>1</span>
+                        Complete your professional profile
+                    </li>
+
+                    <li>
+                        <span>2</span>
+                        Provide qualification evidence
+                    </li>
+
+                    <li>
+                        <span>3</span>
+                        Receive the approval decision
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <p class="intro-footer">
+                Do not upload real identity or qualification
+                documents in this demo.
+            </p>
+
+        </aside>
+
+
+        <!-- APPLICATION FORM -->
+
+        <section class="form-panel">
+
+            <div class="auth-card application-card">
+
+                <a class="back-link" href="login.html">
+                    ← Back to login
+                </a>
+
+                <h2>Apply for access.</h2>
+
+                <p class="muted">
+                    All fields are required unless marked optional.
+                </p>
+
+                <form
+                    action="/auth/dietitian/apply"
+                    method="post"
+                    enctype="multipart/form-data"
+                >
+
+                    <!-- PERSONAL INFORMATION -->
+
+                    <h3>Personal information</h3>
+
+                    <div class="form-grid">
+
+                        <div class="field">
+
+                            <label for="full-name">Full name</label>
+
+                            <input
+                                type="text"
+                                id="full-name"
+                                name="full_name"
+                                autocomplete="name"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="apply-email">
+                                Professional email
+                            </label>
+
+                            <input
+                                type="email"
+                                id="apply-email"
+                                name="email"
+                                autocomplete="email"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="new-password">Create password</label>
+
+                        <input
+                            type="password"
+                            id="new-password"
+                            name="password"
+                            autocomplete="new-password"
+                            minlength="15"
+                            required
+                        >
+
+                        <small>Use at least 15 characters.</small>
+
+                    </div>
+
+
+                    <!-- PROFESSIONAL QUALIFICATIONS -->
+
+                    <h3>Professional qualifications</h3>
+
+                    <div class="form-grid">
+
+                        <div class="field">
+
+                            <label for="qualification">Qualification</label>
+
+                            <input
+                                type="text"
+                                id="qualification"
+                                name="qualification"
+                                placeholder="Degree or professional credential"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="institution">
+                                Educational institution
+                            </label>
+
+                            <input
+                                type="text"
+                                id="institution"
+                                name="institution"
+                                placeholder="Institution name"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="issuing-body">
+                                Credential issuing organization
+                            </label>
+
+                            <input
+                                type="text"
+                                id="issuing-body"
+                                name="issuing_body"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="registration-number">
+                                Registration number (optional)
+                            </label>
+
+                            <input
+                                type="text"
+                                id="registration-number"
+                                name="registration_number"
+                                placeholder="If applicable to your credential"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CERTIFICATE UPLOAD -->
+
+                    <div class="field">
+
+                        <label for="certificate">
+                            Supporting qualification certificate
+                        </label>
+
+                        <input
+                            type="file"
+                            id="certificate"
+                            name="certificate"
+                            accept=".pdf,.jpg,.jpeg,.png"
+                            required
+                        >
+
+                        <small>
+                            PDF, JPG or PNG.
+                            Use a fictional file for this prototype.
+                        </small>
+
+                    </div>
+
+
+                    <!-- DECLARATION -->
+
+                    <label class="confirm-row">
+
+                        <input
+                            type="checkbox"
+                            name="confirm_accuracy"
+                            value="yes"
+                            required
+                        >
+
+                        <span>
+                            I confirm that the information provided
+                            is accurate and understand that access
+                            requires credential verification.
+                        </span>
+
+                    </label>
+
+
+                    <!-- SUBMIT BUTTON -->
+
+                    <button class="primary-button" type="submit">
+                        Submit for review
+                        <span aria-hidden="true">→</span>
+                    </button>
+
+                </form>
+
+            <a href="application-status.html"
+                class="outline-button">
+                    Preview Application Status
+                </a>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

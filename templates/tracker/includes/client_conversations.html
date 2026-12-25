@@ -1,0 +1,15 @@
+{# The conversation list on the client's page. #}
+{% for row in conversations %}
+                <a class="conversation-link is-default" href="{% url 'client_messages' %}">
+                  <span class="conversation-avatar" aria-hidden="true">{{ row.initials }}</span>
+                  <span class="conversation-preview">
+                    <strong>{{ row.name }}</strong>
+                    <small>{{ row.user.dietitianprofile.specialty|default:"Dietitian" }}</small>
+                    <span>{% if row.last %}{{ row.last.text|truncatechars:80 }}{% else %}Start a conversation{% endif %}</span>
+                  </span>
+                  <span class="conversation-meta">
+                    {% if row.last %}<time datetime="{{ row.last.created_at|date:'c' }}">{% if row.last.created_at|date:"Y-m-d" == today|date:"Y-m-d" %}{{ row.last.created_at|date:"g:i A" }}{% else %}{{ row.last.created_at|date:"j M" }}{% endif %}</time>{% else %}<span class="new-indicator">NEW</span>{% endif %}
+                    {% if row.unread %}<span class="unread-count">{{ row.unread }}</span>{% endif %}
+                  </span>
+                </a>
+{% endfor %}

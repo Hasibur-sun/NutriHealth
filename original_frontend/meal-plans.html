@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Explore meal plans and recipes, and view dietitian recipe tools in NutriHealth."
+    >
+    <title>Meal plans — NutriHealth</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="meal-plans.css">
+  </head>
+  <body class="dashboard-page meal-plans-page">
+    <div class="dashboard-shell">
+      <aside class="sidebar" aria-label="Dashboard sidebar">
+        <a class="brand sidebar-brand" href="index.html" aria-label="NutriHealth home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M20.8 8.8c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10a4.7 4.7 0 0 1 8.8-2.3 4.7 4.7 0 0 1 8.8 2.3Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span>NutriHealth</span>
+        </a>
+        <p class="sidebar-tagline">Find your balance.</p>
+
+        <nav class="sidebar-nav" aria-label="Dashboard navigation">
+          <a class="sidebar-link" href="overview.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+            </svg>
+            <span>Overview</span>
+          </a>
+          <a class="sidebar-link" href="meals.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M17 3v18m0-18c2 2 3 5 3 8h-3" />
+            </svg>
+            <span>My meals</span>
+          </a>
+          <a class="sidebar-link" href="habits.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 11 12 14 21 4" />
+              <path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10" />
+            </svg>
+            <span>Daily habits</span>
+          </a>
+          <a class="sidebar-link is-active" href="#meal-plans" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5h16v14H4zM8 9h8M8 13h5" />
+            </svg>
+            <span>Meal plans</span>
+          </a>
+          <a class="sidebar-link" href="dietitian.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21a8 8 0 0 1 16 0" />
+            </svg>
+            <span>My dietitian</span>
+          </a>
+          <a class="sidebar-link" href="messages.html#sarah">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5h16v11H9l-5 4V5Z" />
+              <path d="M8 9h8m-8 4h5" />
+            </svg>
+            <span>Messages</span>
+          </a>
+          <a class="sidebar-link" href="recipes-guides.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z" />
+              <path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8m-8 4h6" />
+            </svg>
+            <span>Recipes &amp; Guides</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="workspace-card">
+            <span class="workspace-dot" aria-hidden="true"></span>
+            <span>
+              <strong>User workspace</strong>
+              <small>Personal account</small>
+            </span>
+          </div>
+          <a class="logout-link" href="login.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10 17l5-5-5-5m5 5H3" />
+              <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" />
+            </svg>
+            <span>Log out</span>
+          </a>
+        </div>
+      </aside>
+
+      <div class="dashboard-main">
+        <header class="dashboard-topbar">
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-4-4" />
+            </svg>
+            <input type="search" placeholder="Search plans and recipes" aria-label="Search plans and recipes">
+          </label>
+
+          <div class="topbar-actions">
+            <a class="icon-button has-notifications" href="#notifications" aria-label="Open notifications">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+                <path d="M10 21h4" />
+              </svg>
+            </a>
+            <a class="user-pill" href="user-profile.html" aria-label="Your profile">
+              <span class="user-avatar" aria-hidden="true">U</span>
+              <span class="user-name">User</span>
+              <svg class="chevron-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m7 10 5 5 5-5" />
+              </svg>
+            </a>
+          </div>
+        </header>
+
+        <main class="meal-plans-content" id="meal-plans">
+          <section class="plans-hero" aria-labelledby="plans-title">
+            <div>
+              <p class="dashboard-eyebrow">YOUR PERSONAL MEAL PLAN</p>
+              <h1 id="plans-title">The art of eating well.</h1>
+              <p class="welcome-copy">
+                Thoughtfully planned meals, useful recipes, and guidance from your dietitian.
+              </p>
+              <div class="plans-hero-actions">
+                <a class="button button-primary" href="#daily-plan">View this week's plan</a>
+                <a class="small-link" href="#recipe-explorer">Explore recipes <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+            <aside class="plan-cover">
+              <div class="cover-art" aria-hidden="true">
+                <img src="assets/images/meal-grain-bowl.jpg" alt="">
+              </div>
+              <div class="cover-caption">
+                <span>PLATE 01 · CURATED BALANCE</span>
+                <span>WEEKLY PLAN</span>
+              </div>
+            </aside>
+          </section>
+
+          <section class="current-plan-card dashboard-card" aria-labelledby="current-plan-title">
+            <div class="plan-section-line">
+              <p class="section-eyebrow">01 / CURRENT PLAN</p>
+              <nav class="plan-tabs" aria-label="Plan sections">
+                <a class="is-current" href="#current-plan">Current plan</a>
+                <a href="#previous-plans">Previous plans</a>
+              </nav>
+            </div>
+            <div class="plan-overview" id="current-plan">
+              <div class="plan-overview-item plan-name">
+                <span class="field-label">PLAN NAME</span>
+                <h2 id="current-plan-title">Balanced week</h2>
+                <span class="plan-subtitle">Simple meals, steady energy</span>
+              </div>
+              <div class="plan-overview-item">
+                <span class="field-label">PREPARED BY</span>
+                <strong class="plan-dietitian">NutriHealth dietitian team</strong>
+                <a class="small-link" href="#recipe-explorer">View dietitian recipes <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="plan-overview-item">
+                <span class="field-label">DURATION</span>
+                <strong>7 days</strong>
+                <small>14–20 Dec 2026</small>
+              </div>
+              <div class="plan-overview-item plan-calories">
+                <span class="field-label">DAILY ENERGY</span>
+                <strong>1,850 <small>kcal / day</small></strong>
+              </div>
+              <div class="plan-overview-item">
+                <span class="field-label">STATUS</span>
+                <span class="status-pill">Sample plan</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="weekly-plan-section" aria-labelledby="week-title">
+            <div class="section-heading-row">
+              <div>
+                <p class="section-eyebrow">02 / YOUR WEEK</p>
+                <h2 id="week-title">A week on your plate.</h2>
+              </div>
+              <span class="week-cycle">WEEK 01 · 2026</span>
+            </div>
+            <nav class="week-days" aria-label="Days in the meal plan">
+              <a href="#daily-plan"><span>MON</span><strong>14</strong><small>DEC</small></a>
+              <a href="#daily-plan"><span>TUE</span><strong>15</strong><small>DEC</small></a>
+              <a href="#daily-plan"><span>WED</span><strong>16</strong><small>DEC</small></a>
+              <a href="#daily-plan"><span>THU</span><strong>17</strong><small>DEC</small></a>
+              <a class="is-today" href="#daily-plan" aria-current="date"><span>FRI</span><strong>18</strong><small>TODAY</small></a>
+              <a href="#daily-plan"><span>SAT</span><strong>19</strong><small>DEC</small></a>
+              <a href="#daily-plan"><span>SUN</span><strong>20</strong><small>DEC</small></a>
+            </nav>
+          </section>
+
+          <div class="daily-plan-layout" id="daily-plan">
+            <section class="daily-menu dashboard-card" aria-labelledby="daily-menu-title">
+              <div class="daily-menu-heading">
+                <div>
+                  <p class="section-eyebrow">03 / YOUR DAILY SELECTION</p>
+                  <h2 id="daily-menu-title">Friday's menu.</h2>
+                </div>
+                <div class="menu-date">
+                  <strong>Friday, 18 December 2026</strong>
+                  <small>Sample plan · prepared by the NutriHealth team</small>
+                </div>
+              </div>
+
+              <section class="meal-group" aria-labelledby="breakfast-title">
+                <div class="meal-group-heading">
+                  <h3 id="breakfast-title"><span>01</span> Breakfast</h3>
+                  <strong>410 <small>kcal</small></strong>
+                </div>
+                <article class="planned-recipe">
+                  <div class="recipe-art oatmeal-art" aria-hidden="true">
+                    <img src="assets/images/meal-oats.jpg" alt="">
+                  </div>
+                  <div class="planned-recipe-copy">
+                    <h4>Berry oats with almond milk</h4>
+                    <p>Rolled oats, berries, almond milk</p>
+                    <small>1 bowl · plant-forward</small>
+                  </div>
+                  <div class="planned-recipe-nutrition">
+                    <strong>250 <small>kcal</small></strong>
+                    <span>P 8 g · C 38 g · F 7 g</span>
+                    <details class="recipe-details">
+                      <summary>Recipe details</summary>
+                      <p>Combine oats and almond milk, simmer until soft, then top with berries.</p>
+                    </details>
+                  </div>
+                </article>
+                <article class="planned-recipe">
+                  <div class="recipe-art toast-art" aria-hidden="true">
+                    <img src="assets/images/meal-toast-egg.jpg" alt="">
+                  </div>
+                  <div class="planned-recipe-copy">
+                    <h4>Seeded toast with egg</h4>
+                    <p>Whole-grain toast, egg, greens</p>
+                    <small>1 serving · protein source</small>
+                  </div>
+                  <div class="planned-recipe-nutrition">
+                    <strong>160 <small>kcal</small></strong>
+                    <span>P 11 g · C 16 g · F 5 g</span>
+                    <details class="recipe-details">
+                      <summary>Recipe details</summary>
+                      <p>Toast seeded bread and serve with a softly poached egg and leafy greens.</p>
+                    </details>
+                  </div>
+                </article>
+                <a class="log-plan-meal" href="meals.html#meal-logger">+ Log breakfast to My Meals</a>
+              </section>
+
+              <section class="meal-group" aria-labelledby="lunch-title">
+                <div class="meal-group-heading">
+                  <h3 id="lunch-title"><span>02</span> Lunch</h3>
+                  <strong>620 <small>kcal</small></strong>
+                </div>
+                <article class="planned-recipe">
+                  <div class="recipe-art grain-art" aria-hidden="true">
+                    <img src="assets/images/meal-grain-bowl.jpg" alt="">
+                  </div>
+                  <div class="planned-recipe-copy">
+                    <h4>Roasted quinoa and vegetable bowl</h4>
+                    <p>Quinoa, roasted vegetables, tahini</p>
+                    <small>1 bowl · fiber-rich</small>
+                  </div>
+                  <div class="planned-recipe-nutrition">
+                    <strong>440 <small>kcal</small></strong>
+                    <span>P 14 g · C 64 g · F 16 g</span>
+                    <details class="recipe-details">
+                      <summary>Recipe details</summary>
+                      <p>Serve cooked quinoa with roasted vegetables and a light tahini dressing.</p>
+                    </details>
+                  </div>
+                </article>
+                <article class="planned-recipe">
+                  <div class="recipe-art greens-art" aria-hidden="true">
+                    <img src="assets/images/meal-chickpea-greens.jpg" alt="">
+                  </div>
+                  <div class="planned-recipe-copy">
+                    <h4>Lemon greens with chickpeas</h4>
+                    <p>Seasonal greens, chickpeas, lemon</p>
+                    <small>1 side · plant protein</small>
+                  </div>
+                  <div class="planned-recipe-nutrition">
+                    <strong>180 <small>kcal</small></strong>
+                    <span>P 9 g · C 24 g · F 5 g</span>
+                    <details class="recipe-details">
+                      <summary>Recipe details</summary>
+                      <p>Toss greens and chickpeas with lemon juice, olive oil, and a pinch of seasoning.</p>
+                    </details>
+                  </div>
+                </article>
+                <a class="log-plan-meal" href="meals.html#meal-logger">+ Log lunch to My Meals</a>
+              </section>
+
+              <section class="meal-group" aria-labelledby="dinner-title">
+                <div class="meal-group-heading">
+                  <h3 id="dinner-title"><span>03</span> Dinner</h3>
+                  <strong>580 <small>kcal</small></strong>
+                </div>
+                <article class="planned-recipe">
+                  <div class="recipe-art salmon-art" aria-hidden="true">
+                    <img src="assets/images/meal-herb-salmon.jpg" alt="">
+                  </div>
+                  <div class="planned-recipe-copy">
+                    <h4>Herb-roasted salmon plate</h4>
+                    <p>Salmon, brown rice, green vegetables</p>
+                    <small>1 plate · omega-3 source</small>
+                  </div>
+                  <div class="planned-recipe-nutrition">
+                    <strong>360 <small>kcal</small></strong>
+                    <span>P 32 g · C 34 g · F 12 g</span>
+                    <details class="recipe-details">
+                      <summary>Recipe details</summary>
+                      <p>Roast salmon with herbs and serve with brown rice and steamed vegetables.</p>
+                    </details>
+                  </div>
+                </article>
+                <article class="planned-recipe">
+                  <div class="recipe-art soup-art" aria-hidden="true">
+                    <img src="assets/images/meal-lentil-soup.jpg" alt="">
+                  </div>
+                  <div class="planned-recipe-copy">
+                    <h4>Lentil and vegetable soup</h4>
+                    <p>Lentils, carrots, herbs, vegetable broth</p>
+                    <small>1 bowl · comforting favorite</small>
+                  </div>
+                  <div class="planned-recipe-nutrition">
+                    <strong>220 <small>kcal</small></strong>
+                    <span>P 14 g · C 28 g · F 4 g</span>
+                    <details class="recipe-details">
+                      <summary>Recipe details</summary>
+                      <p>Simmer lentils and vegetables in broth until tender, then finish with fresh herbs.</p>
+                    </details>
+                  </div>
+                </article>
+                <a class="log-plan-meal" href="meals.html#meal-logger">+ Log dinner to My Meals</a>
+              </section>
+
+              <section class="meal-group" aria-labelledby="snacks-title">
+                <div class="meal-group-heading">
+                  <h3 id="snacks-title"><span>04</span> Snacks</h3>
+                  <strong>240 <small>kcal</small></strong>
+                </div>
+                <article class="planned-recipe">
+                  <div class="recipe-art snack-art" aria-hidden="true">
+                    <img src="assets/images/meal-apple-nuts.jpg" alt="">
+                  </div>
+                  <div class="planned-recipe-copy">
+                    <h4>Apple slices with almond butter</h4>
+                    <p>Apple, almond butter</p>
+                    <small>1 snack · easy to prepare</small>
+                  </div>
+                  <div class="planned-recipe-nutrition">
+                    <strong>150 <small>kcal</small></strong>
+                    <span>P 4 g · C 19 g · F 8 g</span>
+                    <details class="recipe-details">
+                      <summary>Recipe details</summary>
+                      <p>Slice an apple and serve with a small spoonful of almond butter.</p>
+                    </details>
+                  </div>
+                </article>
+                <article class="planned-recipe">
+                  <div class="recipe-art tea-art" aria-hidden="true">
+                    <img src="assets/images/meal-herbal-tea.jpg" alt="">
+                  </div>
+                  <div class="planned-recipe-copy">
+                    <h4>Warm herbal tea</h4>
+                    <p>Herbal infusion, optional lemon</p>
+                    <small>1 cup · caffeine-free</small>
+                  </div>
+                  <div class="planned-recipe-nutrition">
+                    <strong>90 <small>kcal</small></strong>
+                    <span>P 2 g · C 8 g · F 3 g</span>
+                    <details class="recipe-details">
+                      <summary>Recipe details</summary>
+                      <p>Steep your preferred herbal tea and add lemon if you like.</p>
+                    </details>
+                  </div>
+                </article>
+                <a class="log-plan-meal" href="meals.html#meal-logger">+ Log snacks to My Meals</a>
+              </section>
+            </section>
+
+            <aside class="daily-summary-column">
+              <section class="dashboard-card daily-nutrition-summary" aria-labelledby="nutrition-summary-title">
+                <p class="section-eyebrow">04 / DAILY NUTRITION</p>
+                <h2 id="nutrition-summary-title">Planned nutrition.</h2>
+                <div class="planned-energy">
+                  <span class="field-label">TOTAL PLANNED ENERGY</span>
+                  <strong>1,850</strong>
+                  <small>kcal per day</small>
+                </div>
+                <div class="macro-balance">
+                  <div class="macro-heading"><span>Macro balance</span><span>100%</span></div>
+                  <div class="macro-bar" aria-label="Sample macronutrient distribution">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="macro-key">
+                    <p><span class="macro-dot protein-dot"></span><span>Protein</span><strong>110 g</strong></p>
+                    <p><span class="macro-dot carb-dot"></span><span>Carbs</span><strong>210 g</strong></p>
+                    <p><span class="macro-dot fat-dot"></span><span>Fat</span><strong>60 g</strong></p>
+                  </div>
+                </div>
+                <p class="sample-note">
+                  Example plan values only. Nutrition needs vary; follow guidance from your care team.
+                </p>
+              </section>
+
+              <aside class="plan-note-card">
+                <div class="note-art" aria-hidden="true">
+                  <svg viewBox="0 0 280 150" fill="none">
+                    <rect width="280" height="150" rx="9" fill="#e6f7f1" />
+                    <path d="M0 124h280v26H0z" fill="#dbe3ee" />
+                    <path d="M69 83h83l-7 40H76l-7-40Z" fill="#fff" stroke="#cbd5e1" stroke-width="2" />
+                    <path d="M79 91h62" stroke="#b9c9a0" stroke-width="4" />
+                    <path d="M192 118c2-30 11-49 30-64 17 18 24 37 22 64h-52Z" fill="#d9a441" opacity=".75" />
+                    <path d="M221 53c-4-17 2-29 16-39 6 15 2 28-16 39Z" fill="#0d7a5f" />
+                    <path d="M216 53c-15-13-28-13-41-4 11 12 24 14 41 4Z" fill="#4c956c" />
+                  </svg>
+                </div>
+                <p class="section-eyebrow">A NOTE ON BALANCE</p>
+                <p>Choose flexible, satisfying meals that fit your own routine.</p>
+              </aside>
+            </aside>
+          </div>
+
+          <section class="dietitian-note dashboard-card" aria-labelledby="dietitian-note-title">
+            <div class="dietitian-note-heading">
+              <div>
+                <p class="section-eyebrow">05 / NOTES FROM YOUR DIETITIAN</p>
+                <h2 id="dietitian-note-title">A little guidance.</h2>
+              </div>
+              <span>Sample note</span>
+            </div>
+            <div class="dietitian-note-content">
+              <blockquote>
+                “Keep meals regular when you can, and choose the options that feel practical and satisfying for you.”
+              </blockquote>
+              <div class="dietitian-note-actions">
+                <strong>NutriHealth dietitian team</strong>
+                <a class="button button-outline" href="habits.html">Review daily habits</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="recipe-explorer" id="recipe-explorer" aria-labelledby="recipe-explorer-title">
+            <div class="section-heading-row">
+              <div>
+                <p class="section-eyebrow">06 / DIETITIAN RECIPE LIBRARY</p>
+                <h2 id="recipe-explorer-title">Recipes from dietitians.</h2>
+                <p class="panel-description">Published recipes shared by dietitians for you to explore.</p>
+              </div>
+              <span class="sample-badge">Published examples</span>
+            </div>
+            <div class="recipe-filter-row" aria-label="Recipe categories">
+              <span class="filter-chip is-selected">All recipes</span>
+              <span class="filter-chip">Breakfast</span>
+              <span class="filter-chip">Vegetarian</span>
+              <span class="filter-chip">Quick meals</span>
+            </div>
+            <div class="recipe-library-grid">
+              <article class="library-recipe">
+                <div class="library-recipe-art oatmeal-art" aria-hidden="true">
+                  <img src="assets/images/meal-oats.jpg" alt="">
+                </div>
+                <div class="library-recipe-copy">
+                  <div class="recipe-tags"><span>Breakfast</span><span>Vegetarian</span></div>
+                  <h3>Berry overnight oats</h3>
+                  <p>Prep 10 min · 320 kcal · Easy</p>
+                  <small class="recipe-author">By Dietitian Amina Rahman</small>
+                  <details class="library-recipe-details">
+                    <summary>View recipe</summary>
+                    <p>Mix oats, milk, and chia seeds. Chill overnight, then top with berries and yogurt.</p>
+                  </details>
+                </div>
+              </article>
+              <article class="library-recipe">
+                <div class="library-recipe-art grain-art" aria-hidden="true">
+                  <img src="assets/images/meal-grain-bowl.jpg" alt="">
+                </div>
+                <div class="library-recipe-copy">
+                  <div class="recipe-tags"><span>Lunch</span><span>Plant-based</span></div>
+                  <h3>Roasted quinoa bowl</h3>
+                  <p>Prep 25 min · 440 kcal · Medium</p>
+                  <small class="recipe-author">By Dietitian Amina Rahman</small>
+                  <details class="library-recipe-details">
+                    <summary>View recipe</summary>
+                    <p>Combine quinoa, seasonal roasted vegetables, chickpeas, and a lemon-tahini dressing.</p>
+                  </details>
+                </div>
+              </article>
+              <article class="library-recipe">
+                <div class="library-recipe-art salmon-art" aria-hidden="true">
+                  <img src="assets/images/meal-herb-salmon.jpg" alt="">
+                </div>
+                <div class="library-recipe-copy">
+                  <div class="recipe-tags"><span>Dinner</span><span>High protein</span></div>
+                  <h3>Herb-roasted salmon</h3>
+                  <p>Prep 30 min · 360 kcal · Medium</p>
+                  <small class="recipe-author">By Dr. Elena Rostova</small>
+                  <details class="library-recipe-details">
+                    <summary>View recipe</summary>
+                    <p>Roast salmon with herbs and lemon. Serve with brown rice and steamed vegetables.</p>
+                  </details>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="previous-plans" id="previous-plans" aria-labelledby="previous-plans-title">
+            <div class="section-heading-row">
+              <div>
+                <p class="section-eyebrow">07 / PLAN HISTORY</p>
+                <h2 id="previous-plans-title">Previous plans.</h2>
+              </div>
+              <span class="week-cycle">2 SAMPLE PLANS</span>
+            </div>
+            <div class="previous-plan-list">
+              <article class="previous-plan-row">
+                <div><strong>Everyday balance</strong><small>7 days · 1,800 kcal/day · 01–07 Dec</small></div>
+                <span class="status-pill status-complete">Completed</span>
+                <a class="small-link" href="#daily-plan">View plan <span aria-hidden="true">→</span></a>
+              </article>
+              <article class="previous-plan-row">
+                <div><strong>Gentle reset</strong><small>5 days · 1,750 kcal/day · 24–28 Nov</small></div>
+                <span class="status-pill status-archived">Archived</span>
+                <a class="small-link" href="#daily-plan">View plan <span aria-hidden="true">→</span></a>
+              </article>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <section class="notification-overlay" id="notifications" aria-label="Notifications">
+      <a class="notification-overlay-backdrop" href="#" aria-label="Close notifications"></a>
+      <aside class="notification-popover" role="dialog" aria-modal="true" aria-labelledby="notification-title" tabindex="-1">
+        <header class="notification-heading">
+          <div><p class="section-eyebrow">YOUR DAILY CHECK-IN</p><h2 id="notification-title">Notifications</h2></div>
+          <a class="notification-close" href="#" aria-label="Close notifications">×</a>
+        </header>
+        <p class="notification-count">3 reminders for your routine</p>
+        <ul class="notification-list">
+          <li class="notification-item">
+            <span class="notification-symbol water-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3s6 7 6 12a6 6 0 0 1-12 0c0-5 6-12 6-12Z"/><path d="M9 16a3 3 0 0 0 3 3"/></svg></span>
+            <div><strong>Time for a water break</strong><p>A gentle reminder to pause and hydrate.</p><small>Today · 10:30 AM</small><a href="habits.html#hydration">View daily habits <span aria-hidden="true">→</span></a></div>
+          </li>
+          <li class="notification-item">
+            <span class="notification-symbol meal-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M17 3v18m0-18c2 2 3 5 3 8h-3"/></svg></span>
+            <div><strong>Log your evening meal</strong><p>Your meal diary is ready when you are.</p><small>Today · 6:00 PM</small><a href="meals.html#meal-logger">Log a meal <span aria-hidden="true">→</span></a></div>
+          </li>
+          <li class="notification-item">
+            <span class="notification-symbol meeting-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 4h2m4 0h2m-8 3h2"/></svg></span>
+            <div><strong>Dietitian check-in coming up</strong><p>Meet with Dr. Sarah Ahmed to review your routine.</p><small>Tuesday · 2:00 PM</small><a href="dietitian.html#assigned-profile">View your dietitian <span aria-hidden="true">→</span></a></div>
+          </li>
+        </ul>
+        <p class="notification-footnote">These are sample reminders. Notification scheduling is not connected.</p>
+      </aside>
+    </section>
+  </body>
+</html>

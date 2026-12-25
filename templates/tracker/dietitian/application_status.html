@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Application Status | NutriHealth{% endblock %}
+
+{% block main_css %}<link rel="stylesheet" href="{% static 'dietitian/CSS/status.css' %}">
+    <link rel="stylesheet" href="{% static 'dietitian/CSS/team-theme.css' %}">{% endblock %}
+
+{% block body %}
+    <main class="status-page">
+
+        <a class="brand nh-brand" href="{% url 'login' %}">
+            <span class="nh-logo-mark" aria-hidden="true">♡</span>
+            <span class="nh-brand-name">NutriHealth</span>
+        </a>
+
+        <div class="status-card">
+
+            <div class="status-icon pending-icon">
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2">
+
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v5l3 2"/>
+
+                </svg>
+            </div>
+
+            <h1>Awaiting Verification</h1>
+
+            <span class="badge pending-badge">
+                Pending Review
+            </span>
+
+            <p class="description">
+                Your professional qualifications will be
+                reviewed by our administration team.
+            </p>
+
+            <div class="progress-box">
+
+                <h2>Application Progress</h2>
+
+                <div class="progress-item">
+
+                    <span class="step completed">✓</span>
+
+                    <div class="progress-text">
+                        <strong>Application Submitted</strong>
+                        <small>Application received</small>
+                    </div>
+
+                    <span class="badge approved-badge">
+                        Completed
+                    </span>
+
+                </div>
+
+                <div class="progress-item">
+
+                    <span class="step pending">2</span>
+
+                    <div class="progress-text">
+                        <strong>Credential Verification</strong>
+                        <small>Qualifications under review</small>
+                    </div>
+
+                    <span class="badge pending-badge">
+                        Pending
+                    </span>
+
+                </div>
+
+                <div class="progress-item">
+
+                    <span class="step waiting">3</span>
+
+                    <div class="progress-text">
+                        <strong>Admin Approval</strong>
+                        <small>Waiting for approval</small>
+                    </div>
+
+                    <span class="badge waiting-badge">
+                        Waiting
+                    </span>
+
+                </div>
+
+                <div class="progress-item">
+
+                    <span class="step waiting">4</span>
+
+                    <div class="progress-text">
+                        <strong>Account Activation</strong>
+                        <small>Available after approval</small>
+                    </div>
+
+                    <span class="badge waiting-badge">
+                        Locked
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="info-box pending-info">
+
+                <strong>What Happens Next?</strong>
+
+                <p>
+                    The administrator will review your
+                    certificates and professional qualifications.
+                    You can sign in after approval.
+                </p>
+
+            </div>
+
+            <a href="{% url 'login' %}" class="primary-button">
+                Back to Login
+            </a>
+
+        </div>
+
+    </main>
+{% endblock %}

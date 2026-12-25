@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Messages | NutriHealth</title>
+
+    <link rel="stylesheet" href="CSS/services.css">
+    <link rel="stylesheet" href="CSS/sidebar.css">
+</head>
+
+<body>
+
+<div class="sv-workspace">
+
+    <!-- SIDEBAR -->
+
+    <aside class="nh-sidebar" data-page="messages">
+
+    <!-- LOGO -->
+
+    <a href="index.html" class="nh-side-brand">
+
+        <span class="nh-side-logo">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>
+            </svg>
+
+        </span>
+
+        <span>NutriHealth</span>
+
+    </a>
+
+    <p class="nh-side-caption">
+        Dietitian workspace
+    </p>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="nh-side-nav" aria-label="Dietitian navigation">
+
+        <!-- DASHBOARD -->
+
+        <a href="index.html" data-menu="dashboard">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+            </svg>
+
+            <span>Dashboard</span>
+
+        </a>
+
+
+        <!-- CLIENTS -->
+
+        <a href="clients.html" data-menu="clients">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M22 21v-2a4 4 0 0 0-3-4M16 3a4 4 0 0 1 0 8"/>
+            </svg>
+
+            <span>Clients</span>
+
+        </a>
+
+
+        <!-- MEAL PLANS -->
+
+        <a href="meal-plans.html" data-menu="meal-plans">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="2"/>
+                <path d="M16 3v4M8 3v4M3 10h18M8 15h2M14 15h2"/>
+            </svg>
+
+            <span>Meal Plans</span>
+
+        </a>
+
+
+        <!-- RESOURCES -->
+
+        <a href="resources.html" data-menu="resources">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 5h7a2 2 0 0 1 2 2v14a3 3 0 0 0-3-3H3z"/>
+                <path d="M21 5h-7a2 2 0 0 0-2 2v14a3 3 0 0 1 3-3h6z"/>
+            </svg>
+
+            <span>Resources</span>
+
+        </a>
+
+
+        <!-- MESSAGES -->
+
+        <a href="messages.html" data-menu="messages">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 11.5a8.4 8.4 0 0 1-9 8.5 9 9 0 0 1-4-.9L3 21l1.8-5A8.5 8.5 0 1 1 21 11.5Z"/>
+            </svg>
+
+            <span>Messages</span>
+
+            <span class="nh-unread-count">5</span>
+
+        </a>
+
+    </nav>
+
+
+    <!-- LOG OUT -->
+
+    <div class="nh-side-footer">
+
+        <a href="../login.html" class="nh-login-button">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10 17l5-5-5-5"/>
+                <path d="M15 12H3"/>
+                <path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/>
+            </svg>
+
+            <span>Log out</span>
+
+        </a>
+
+    </div>
+
+</aside>
+
+
+    <main class="sv-main">
+
+        <header class="sv-header">
+
+            <h1>Messages</h1>
+
+            <p>Communicate with your clients and share recommendations.</p>
+
+        </header>
+
+
+        <!-- CLIENT SELECTION -->
+
+        <input type="radio"
+               name="conversation"
+               id="chat-nusrat"
+               class="sv-control"
+               checked>
+
+        <input type="radio"
+               name="conversation"
+               id="chat-arif"
+               class="sv-control">
+
+        <input type="radio"
+               name="conversation"
+               id="chat-tania"
+               class="sv-control">
+
+
+        <div class="chat-layout">
+
+            <!-- CLIENT CONVERSATION LIST -->
+
+            <aside class="conversation-list">
+
+                <div class="conversation-heading">
+                    <h2>Conversations</h2>
+                    <span class="sv-badge mint">3 Clients</span>
+                </div>
+
+                <label for="chat-nusrat"
+                       class="conversation-item">
+
+                    <img src="image/clients/nusrat.png"
+                         alt="Nusrat Rahman">
+
+                    <div>
+                        <strong>Nusrat Rahman</strong>
+                        <small>Updated my meal journal...</small>
+                    </div>
+
+                    <span class="unread-count">2</span>
+
+                </label>
+
+
+                <label for="chat-arif"
+                       class="conversation-item">
+
+                    <img src="image/clients/arif.png"
+                         alt="Arif Hasan">
+
+                    <div>
+                        <strong>Arif Hasan</strong>
+                        <small>About my meal plan...</small>
+                    </div>
+
+                    <span class="unread-count">3</span>
+
+                </label>
+
+
+                <label for="chat-tania"
+                       class="conversation-item">
+
+                    <img src="image/clients/tania.png"
+                         alt="Tania Sultana">
+
+                    <div>
+                        <strong>Tania Sultana</strong>
+                        <small>Thank you for your response.</small>
+                    </div>
+
+                </label>
+
+            </aside>
+
+
+            <section class="conversation-area">
+
+                <!-- =====================
+                     NUSRAT CONVERSATION
+                ====================== -->
+
+                <article class="chat-panel nusrat-chat">
+
+                    <header class="chat-header">
+
+                        <img src="image/clients/nusrat.png"
+                             alt="Nusrat Rahman">
+
+                        <div>
+                            <h3>Nusrat Rahman</h3>
+                            <p>Weight Management</p>
+                        </div>
+
+                        <a href="client-details.html#nusrat"
+                           class="sv-outline"
+                           target="_blank"
+                           rel="noopener">
+                            View Profile ↗
+                        </a>
+
+                    </header>
+
+
+                    <div class="chat-messages">
+
+                        <div class="chat-date">
+                            19 December 2026
+                        </div>
+
+                        <div class="message received">
+                            Hello! I have updated my meal journal.
+                            <small>9:30 AM</small>
+                        </div>
+
+                        <div class="message sent">
+                            Thank you, Nusrat. I'll review your records.
+                            <small>9:35 AM</small>
+                        </div>
+
+                        <div class="message received">
+                            I have also updated my health profile.
+                            <small>9:40 AM</small>
+                        </div>
+
+                    </div>
+
+
+                    <!-- RECOMMENDATION FORM -->
+
+                    <details class="recommendation-box">
+
+                        <summary>
+                            + Send Recommendation
+                        </summary>
+
+                        <form class="sv-form recommendation-form">
+
+                            <label for="nusrat-category">
+                                Category
+                            </label>
+
+                            <select id="nusrat-category"
+                                    name="category"
+                                    required>
+
+                                <option value="">Choose category</option>
+                                <option>Diet</option>
+                                <option>Exercise</option>
+                                <option>Sleep</option>
+                                <option>Hydration</option>
+
+                            </select>
+
+                            <label for="nusrat-advice">
+                                Recommendation
+                            </label>
+
+                            <textarea id="nusrat-advice"
+                                      rows="3"
+                                      name="recommendation"
+                                      placeholder="Write personalized advice..."
+                                      required></textarea>
+
+                            <button type="button"
+                                    class="sv-btn review-button"
+                                    popovertarget="recommendation-preview">
+                                Review Recommendation
+                            </button>
+
+                            <button type="button"
+                                    class="sv-btn unavailable-button"
+                                    disabled>
+                                Review Recommendation
+                            </button>
+
+                        </form>
+
+                    </details>
+
+
+                    <!-- MESSAGE COMPOSER -->
+
+                    <form class="message-composer">
+
+                        <textarea name="message"
+                                  rows="2"
+                                  aria-label="Message to Nusrat"
+                                  placeholder="Write a message to Nusrat..."
+                                  required></textarea>
+
+                        <button type="button"
+                                class="sv-btn review-button"
+                                popovertarget="message-preview">
+                            Review →
+                        </button>
+
+                        <button type="button"
+                                class="sv-btn unavailable-button"
+                                disabled>
+                            Review
+                        </button>
+
+                    </form>
+
+                </article>
+
+
+                <!-- =====================
+                     ARIF CONVERSATION
+                ====================== -->
+
+                <article class="chat-panel arif-chat">
+
+                    <header class="chat-header">
+
+                        <img src="image/clients/arif.png"
+                             alt="Arif Hasan">
+
+                        <div>
+                            <h3>Arif Hasan</h3>
+                            <p>Strength & Fitness</p>
+                        </div>
+
+                        <a href="client-details.html#arif"
+                           class="sv-outline"
+                           target="_blank"
+                           rel="noopener">
+                            View Profile ↗
+                        </a>
+
+                    </header>
+
+
+                    <div class="chat-messages">
+
+                        <div class="chat-date">
+                            19 December 2026
+                        </div>
+
+                        <div class="message received">
+                            Hello! When can I view my next meal plan?
+                            <small>10:00 AM</small>
+                        </div>
+
+                        <div class="message sent">
+                            I'll review your latest health information first.
+                            <small>10:10 AM</small>
+                        </div>
+
+                        <div class="message received">
+                            Okay, thank you. My profile is updated.
+                            <small>10:15 AM</small>
+                        </div>
+
+                    </div>
+
+
+                    <details class="recommendation-box">
+
+                        <summary>
+                            + Send Recommendation
+                        </summary>
+
+                        <form class="sv-form recommendation-form">
+
+                            <label for="arif-category">Category</label>
+
+                            <select id="arif-category"
+                                    name="category"
+                                    required>
+
+                                <option value="">Choose category</option>
+                                <option>Diet</option>
+                                <option>Exercise</option>
+                                <option>Sleep</option>
+                                <option>Hydration</option>
+
+                            </select>
+
+                            <label for="arif-advice">Recommendation</label>
+
+                            <textarea id="arif-advice"
+                                      name="recommendation"
+                                      rows="3"
+                                      placeholder="Write personalized advice..."
+                                      required></textarea>
+
+                            <button type="button"
+                                    class="sv-btn review-button"
+                                    popovertarget="recommendation-preview">
+                                Review Recommendation
+                            </button>
+
+                            <button type="button"
+                                    class="sv-btn unavailable-button"
+                                    disabled>
+                                Review Recommendation
+                            </button>
+
+                        </form>
+
+                    </details>
+
+
+                    <form class="message-composer">
+
+                        <textarea name="message"
+                                  rows="2"
+                                  aria-label="Message to Arif"
+                                  placeholder="Write a message to Arif..."
+                                  required></textarea>
+
+                        <button type="button"
+                                class="sv-btn review-button"
+                                popovertarget="message-preview">
+                            Review →
+                        </button>
+
+                        <button type="button"
+                                class="sv-btn unavailable-button"
+                                disabled>
+                            Review
+                        </button>
+
+                    </form>
+
+                </article>
+
+
+                <!-- =====================
+                     TANIA CONVERSATION
+                ====================== -->
+
+                <article class="chat-panel tania-chat">
+
+                    <header class="chat-header">
+
+                        <img src="image/clients/tania.png"
+                             alt="Tania Sultana">
+
+                        <div>
+                            <h3>Tania Sultana</h3>
+                            <p>General Wellness</p>
+                        </div>
+
+                        <a href="client-details.html#tania"
+                           class="sv-outline"
+                           target="_blank"
+                           rel="noopener">
+                            View Profile ↗
+                        </a>
+
+                    </header>
+
+
+                    <div class="chat-messages">
+
+                        <div class="chat-date">
+                            18 December 2026
+                        </div>
+
+                        <div class="message received">
+                            Hello! Where can I see the resources you share?
+                            <small>4:00 PM</small>
+                        </div>
+
+                        <div class="message sent">
+                            You can find available resources in your
+                            user workspace after publication.
+                            <small>4:08 PM</small>
+                        </div>
+
+                        <div class="message received">
+                            Thank you for your response.
+                            <small>4:15 PM</small>
+                        </div>
+
+                    </div>
+
+
+                    <details class="recommendation-box">
+
+                        <summary>
+                            + Send Recommendation
+                        </summary>
+
+                        <form class="sv-form recommendation-form">
+
+                            <label for="tania-category">Category</label>
+
+                            <select id="tania-category"
+                                    name="category"
+                                    required>
+
+                                <option value="">Choose category</option>
+                                <option>Diet</option>
+                                <option>Exercise</option>
+                                <option>Sleep</option>
+                                <option>Hydration</option>
+
+                            </select>
+
+                            <label for="tania-advice">Recommendation</label>
+
+                            <textarea id="tania-advice"
+                                      name="recommendation"
+                                      rows="3"
+                                      placeholder="Write personalized advice..."
+                                      required></textarea>
+
+                            <button type="button"
+                                    class="sv-btn review-button"
+                                    popovertarget="recommendation-preview">
+                                Review Recommendation
+                            </button>
+
+                            <button type="button"
+                                    class="sv-btn unavailable-button"
+                                    disabled>
+                                Review Recommendation
+                            </button>
+
+                        </form>
+
+                    </details>
+
+
+                    <form class="message-composer">
+
+                        <textarea name="message"
+                                  rows="2"
+                                  aria-label="Message to Tania"
+                                  placeholder="Write a message to Tania..."
+                                  required></textarea>
+
+                        <button type="button"
+                                class="sv-btn review-button"
+                                popovertarget="message-preview">
+                            Review →
+                        </button>
+
+                        <button type="button"
+                                class="sv-btn unavailable-button"
+                                disabled>
+                            Review
+                        </button>
+
+                    </form>
+
+                </article>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- MESSAGE REVIEW -->
+
+<div popover="auto"
+     id="message-preview"
+     class="sv-popover">
+
+    <div class="popover-mark">✓</div>
+
+    <h2>Message Ready</h2>
+
+    <p>Your message is prepared for the selected client.</p>
+
+    <span class="sv-badge amber">
+        Pending send
+    </span>
+
+    <button type="button"
+            class="sv-btn"
+            popovertarget="message-preview"
+            popovertargetaction="hide">
+        Continue Editing
+    </button>
+
+</div>
+
+
+<!-- RECOMMENDATION REVIEW -->
+
+<div popover="auto"
+     id="recommendation-preview"
+     class="sv-popover">
+
+    <div class="popover-mark">✓</div>
+
+    <h2>Recommendation Ready</h2>
+
+    <p>Your recommendation and category have been prepared.</p>
+
+    <span class="sv-badge amber">
+        Pending send
+    </span>
+
+    <button type="button"
+            class="sv-btn"
+            popovertarget="recommendation-preview"
+            popovertargetaction="hide">
+        Continue Editing
+    </button>
+
+</div>
+
+</body>
+</html>

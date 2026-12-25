@@ -1,0 +1,23 @@
+{% load static %}
+{# The conversation list on the dietitian's page. #}
+{# The open conversation is a label for the radio button, because the CSS colours it that way. #}
+                <div class="conversation-heading">
+                    <h2>Conversations</h2>
+                    <span class="sv-badge mint">{{ conversations|length }} Client{{ conversations|pluralize }}</span>
+                </div>
+
+                {% for row in conversations %}
+                {% if row.user.id == partner.id %}<label for="chat-nusrat" class="conversation-item">{% else %}<a href="{% url 'dietitian_conversation' row.user.id %}" class="conversation-item">{% endif %}
+
+                    <img src="{% static 'dietitian/image/clients/client.svg' %}"
+                         alt="{{ row.name }}">
+
+                    <div>
+                        <strong>{{ row.name }}</strong>
+                        <small>{% if row.last %}{{ row.last.text|truncatechars:80 }}{% else %}No messages yet{% endif %}</small>
+                    </div>
+
+                    {% if row.unread %}<span class="unread-count">{{ row.unread }}</span>{% endif %}
+
+                {% if row.user.id == partner.id %}</label>{% else %}</a>{% endif %}
+                {% endfor %}

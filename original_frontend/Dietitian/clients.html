@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Clients | NutriHealth</title>
+
+    <link rel="stylesheet" href="CSS/client-pages.css">
+    <link rel="stylesheet" href="CSS/team-theme.css">
+    <link rel="stylesheet" href="CSS/sidebar.css">
+
+</head>
+
+<body class="clients-page">
+
+<div class="workspace">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="nh-sidebar" data-page="clients">
+
+        <!-- LOGO -->
+
+        <a href="index.html" class="nh-side-brand">
+
+            <span class="nh-side-logo">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>
+                </svg>
+
+            </span>
+
+            <span>NutriHealth</span>
+
+        </a>
+
+        <p class="nh-side-caption">
+            Dietitian workspace
+        </p>
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="nh-side-nav" aria-label="Dietitian navigation">
+
+            <!-- Dashboard -->
+
+            <a href="index.html"
+               data-menu="dashboard">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                </svg>
+
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <!-- Clients -->
+
+            <a href="clients.html"
+               data-menu="clients"
+               aria-current="page">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M22 21v-2a4 4 0 0 0-3-4M16 3a4 4 0 0 1 0 8"/>
+                </svg>
+
+                <span>Clients</span>
+
+            </a>
+
+
+            <!-- Meal Plans -->
+
+            <a href="meal-plans.html"
+               data-menu="meal-plans">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="16" rx="2"/>
+                    <path d="M16 3v4M8 3v4M3 10h18M8 15h2M14 15h2"/>
+                </svg>
+
+                <span>Meal Plans</span>
+
+            </a>
+
+
+            <!-- Resources -->
+
+            <a href="resources.html"
+               data-menu="resources">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 5h7a2 2 0 0 1 2 2v14a3 3 0 0 0-3-3H3z"/>
+                    <path d="M21 5h-7a2 2 0 0 0-2 2v14a3 3 0 0 1 3-3h6z"/>
+                </svg>
+
+                <span>Resources</span>
+
+            </a>
+
+
+            <!-- Messages -->
+
+            <a href="messages.html"
+               data-menu="messages">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 11.5a8.4 8.4 0 0 1-9 8.5 9 9 0 0 1-4-.9L3 21l1.8-5A8.5 8.5 0 1 1 21 11.5Z"/>
+                </svg>
+
+                <span>Messages</span>
+
+                <span class="nh-unread-count">5</span>
+
+            </a>
+
+        </nav>
+
+
+        <!-- LOG OUT -->
+
+        <div class="nh-side-footer">
+
+            <a href="../login.html" class="nh-login-button">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M10 17l5-5-5-5"/>
+                    <path d="M15 12H3"/>
+                    <path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/>
+                </svg>
+
+                <span>Log out</span>
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+
+        <!-- PAGE HEADER -->
+
+        <header class="page-header">
+
+            <div>
+
+                <p class="eyebrow">Client Management</p>
+
+                <h1>Your clients.</h1>
+
+                <p>Manage client profiles and review their progress.</p>
+
+            </div>
+
+            <span class="total-badge">
+                3 Total Clients
+            </span>
+
+        </header>
+
+
+        <!-- ================= STATISTICS ================= -->
+
+        <section class="stats-grid">
+
+            <article class="stat-card sage">
+
+                <span>Total Clients</span>
+
+                <strong>03</strong>
+
+                <p>Registered clients</p>
+
+            </article>
+
+
+            <article class="stat-card amber">
+
+                <span>Active Plans</span>
+
+                <strong>02</strong>
+
+                <p>Currently assigned</p>
+
+            </article>
+
+
+            <article class="stat-card lavender">
+
+                <span>Pending Plans</span>
+
+                <strong>01</strong>
+
+                <p>Awaiting preparation</p>
+
+            </article>
+
+        </section>
+
+
+        <!-- ================= CLIENT DIRECTORY ================= -->
+
+        <section class="surface directory">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>Client Directory</h2>
+
+                    <p>Select a client to view their details.</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- SEARCH CLIENT -->
+
+            <div class="client-search">
+
+                <input type="search"
+                       id="client-search"
+                       name="q"
+                       aria-label="Search client"
+                       placeholder="Search by name or client ID...">
+
+            </div>
+
+
+            <!-- CSS-ONLY FILTERS -->
+
+            <input type="radio"
+                   name="goal"
+                   id="all"
+                   checked>
+
+            <input type="radio"
+                   name="goal"
+                   id="weight">
+
+            <input type="radio"
+                   name="goal"
+                   id="fitness">
+
+            <input type="radio"
+                   name="goal"
+                   id="wellness">
+
+
+            <div class="filter-bar nh-directory-filters">
+
+                <label for="all">
+                    All Clients
+                </label>
+
+                <label for="weight">
+                    Weight Management
+                </label>
+
+                <label for="fitness">
+                    Strength &amp; Fitness
+                </label>
+
+                <label for="wellness">
+                    General Wellness
+                </label>
+
+            </div>
+
+
+            <!-- DIRECTORY COLUMN HEADINGS -->
+
+            <div class="directory-head nh-directory-heading">
+
+                <span>Client</span>
+
+                <span>Health Goal</span>
+
+                <span>Meal Plan</span>
+
+                <span>Status</span>
+
+                <span></span>
+
+            </div>
+
+
+            <!-- ================= CLIENT ROWS ================= -->
+
+            <div class="client-list">
+
+
+                <!-- CLIENT 001: NUSRAT RAHMAN -->
+
+                <a href="client-details.html#nusrat"
+                   class="client-row weight-client">
+
+                    <div class="client-identity">
+
+                        <img src="image/clients/nusrat.png"
+                             class="client-photo"
+                             alt="Nusrat Rahman">
+
+                        <div>
+
+                            <strong>Nusrat Rahman</strong>
+
+                            <small>Client #001</small>
+
+                        </div>
+
+                    </div>
+
+
+                    <span class="goal-chip sage">
+
+                        Weight Management
+
+                    </span>
+
+
+                    <span>Assigned</span>
+
+
+                    <span class="status active-status">
+
+                        Active
+
+                    </span>
+
+
+                    <span class="profile-arrow">
+
+                        →
+
+                    </span>
+
+                </a>
+
+
+                <!-- CLIENT 002: ARIF HASAN -->
+
+                <a href="client-details.html#arif"
+                   class="client-row fitness-client">
+
+                    <div class="client-identity">
+
+                        <img src="image/clients/arif.png"
+                             class="client-photo"
+                             alt="Arif Hasan">
+
+                        <div>
+
+                            <strong>Arif Hasan</strong>
+
+                            <small>Client #002</small>
+
+                        </div>
+
+                    </div>
+
+
+                    <span class="goal-chip amber">
+
+                        Strength &amp; Fitness
+
+                    </span>
+
+
+                    <span>Not Assigned</span>
+
+
+                    <span class="status pending-status">
+
+                        Pending Plan
+
+                    </span>
+
+
+                    <span class="profile-arrow">
+
+                        →
+
+                    </span>
+
+                </a>
+
+
+                <!-- CLIENT 003: TANIA SULTANA -->
+
+                <a href="client-details.html#tania"
+                   class="client-row wellness-client">
+
+                    <div class="client-identity">
+
+                        <img src="image/clients/tania.png"
+                             class="client-photo"
+                             alt="Tania Sultana">
+
+                        <div>
+
+                            <strong>Tania Sultana</strong>
+
+                            <small>Client #003</small>
+
+                        </div>
+
+                    </div>
+
+
+                    <span class="goal-chip lavender">
+
+                        General Wellness
+
+                    </span>
+
+
+                    <span>Assigned</span>
+
+
+                    <span class="status active-status">
+
+                        Active
+
+                    </span>
+
+
+                    <span class="profile-arrow">
+
+                        →
+
+                    </span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="page-footer">
+
+            NutriHealth · Fictional client records for demonstration.
+
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

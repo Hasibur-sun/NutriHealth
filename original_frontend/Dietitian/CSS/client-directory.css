@@ -1,0 +1,440 @@
+/* ================= HEADER ================= */
+
+.directory-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.directory-header h1 {
+    color: var(--primary);
+    font-size: 40px;
+}
+
+.directory-subtitle {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* ================= COMPACT SUMMARY ================= */
+
+.client-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.summary-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-radius: 14px;
+    padding: 16px 20px;
+}
+
+.summary-item span {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.summary-item strong {
+    font-size: 26px;
+}
+
+.summary-green {
+    background: #dce6cf;
+    color: #36533a;
+}
+
+.summary-amber {
+    background: #ecd4ad;
+    color: #73502e;
+}
+
+.summary-purple {
+    background: #e5ddea;
+    color: #65536d;
+}
+
+
+/* ================= CLIENT DIRECTORY ================= */
+
+.directory-shell {
+    background: #fff6e6;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px;
+}
+
+.directory-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.directory-heading h2 {
+    color: var(--primary);
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 400;
+}
+
+.client-count {
+    background: #dce6cf;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+
+/* ================= SEARCH ================= */
+
+.directory-search {
+    max-width: 350px;
+    margin-bottom: 18px;
+}
+
+.directory-search input {
+    width: 100%;
+    padding: 12px 14px;
+    background: #f7ecd8;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font: inherit;
+}
+
+.directory-search input:disabled {
+    opacity: 0.8;
+    cursor: not-allowed;
+}
+
+.directory-search small {
+    margin-top: 5px;
+    font-size: 11px;
+}
+
+
+/* ================= FILTER BUTTONS ================= */
+
+.filter-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.filter-chip {
+    position: relative;
+    padding: 8px 14px;
+    background: #f7ecd8;
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.filter-chip input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.filter-chip:has(input:checked) {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.filter-chip:has(input:focus-visible) {
+    outline: 3px solid #a96f37;
+    outline-offset: 3px;
+}
+
+.filter-chip:hover {
+    border-color: var(--primary);
+}
+
+
+/* ================= FILTER LOGIC ================= */
+
+.directory-shell:has(#weight:checked)
+.client-row:not(.goal-weight) {
+    display: none;
+}
+
+.directory-shell:has(#strength:checked)
+.client-row:not(.goal-strength) {
+    display: none;
+}
+
+.directory-shell:has(#wellness:checked)
+.client-row:not(.goal-wellness) {
+    display: none;
+}
+
+
+/* ================= COLUMN LAYOUT ================= */
+
+.directory-columns,
+.client-row {
+    display: grid;
+    grid-template-columns:
+        minmax(170px, 1.4fr)
+        minmax(140px, 1fr)
+        minmax(90px, 0.7fr)
+        minmax(90px, 0.7fr)
+        32px;
+    align-items: center;
+    gap: 15px;
+}
+
+.directory-columns {
+    background: #f0e2ca;
+    padding: 13px 16px;
+    border-radius: 9px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+
+/* ================= CLIENT ROW ================= */
+
+.client-row {
+    padding: 17px 16px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    color: var(--text);
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.client-row:hover {
+    background: #f1e5cf;
+    border-radius: 10px;
+}
+
+.client-row:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    border-radius: 10px;
+}
+
+
+/* ================= CLIENT IMAGE AND NAME ================= */
+
+.row-person {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.client-photo,
+.profile-photo {
+    background-image: url("../image/client-portraits.png");
+    background-size: 300% auto;
+    background-repeat: no-repeat;
+    background-color: #ded3bc;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.client-photo {
+    width: 48px;
+    height: 48px;
+    border: 2px solid #e7d8bc;
+}
+
+/* For client-details.html */
+
+.profile-photo {
+    width: 76px;
+    height: 76px;
+}
+
+.portrait-nusrat {
+    background-position: left center;
+}
+
+.portrait-arif {
+    background-position: center center;
+}
+
+.portrait-tania {
+    background-position: right center;
+}
+
+.client-name strong {
+    display: block;
+    font-size: 14px;
+    color: var(--primary);
+}
+
+.client-name small {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+
+/* ================= GOAL BADGES ================= */
+
+.goal-badge {
+    display: inline-block;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.goal-sage {
+    background: #dce6cf;
+    color: #36533a;
+}
+
+.goal-amber {
+    background: #ecd4ad;
+    color: #73502e;
+}
+
+.goal-lavender {
+    background: #e5ddea;
+    color: #65536d;
+}
+
+
+/* ================= PLAN AND STATUS ================= */
+
+.row-plan {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.active-status {
+    background: #e0ead6;
+    color: #36533a;
+}
+
+.pending-status {
+    background: #f1dfbc;
+    color: #825b30;
+}
+
+
+/* ================= ROW ARROW ================= */
+
+.row-arrow {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    background: #e8ebda;
+    border-radius: 50%;
+    color: var(--primary);
+    font-size: 16px;
+}
+
+.client-row:hover .row-arrow {
+    background: var(--primary);
+    color: white;
+}
+
+.directory-note {
+    margin-top: 16px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+
+/* ================= RESPONSIVE DESIGN ================= */
+
+@media (max-width: 1100px) {
+
+    .directory-columns {
+        display: none;
+    }
+
+    .client-row {
+        grid-template-columns: minmax(160px, 1fr) 1fr 32px;
+        gap: 10px;
+    }
+
+    .row-plan,
+    .row-status {
+        padding-left: 4px;
+    }
+
+    .row-arrow {
+        grid-column: 3;
+        grid-row: 1 / 3;
+    }
+
+}
+
+@media (max-width: 660px) {
+
+    .directory-header h1 {
+        font-size: 30px;
+    }
+
+    .directory-shell {
+        padding: 15px;
+    }
+
+    .client-summary {
+        grid-template-columns: 1fr;
+        gap: 7px;
+    }
+
+    .summary-item {
+        padding: 10px 15px;
+    }
+
+    .client-row {
+        grid-template-columns: 1fr 32px;
+        gap: 8px;
+        padding: 15px 9px;
+    }
+
+    .row-person,
+    .row-goal,
+    .row-plan,
+    .row-status {
+        grid-column: 1;
+    }
+
+    .row-arrow {
+        grid-column: 2;
+        grid-row: 1 / 5;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .client-row {
+        transition: none;
+    }
+
+}

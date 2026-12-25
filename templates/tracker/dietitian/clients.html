@@ -1,0 +1,220 @@
+{% extends "base_dietitian.html" %}
+{% load static %}
+
+{% block title %}Clients | NutriHealth{% endblock %}
+
+{% block main_css %}<link rel="stylesheet" href="{% static 'dietitian/CSS/client-pages.css' %}">
+    <link rel="stylesheet" href="{% static 'dietitian/CSS/team-theme.css' %}">
+    <link rel="stylesheet" href="{% static 'dietitian/CSS/sidebar.css' %}">{% endblock %}
+
+{% block body_attributes %} class="clients-page"{% endblock %}
+
+{% block content %}
+    <main class="main-content">
+
+
+        <!-- PAGE HEADER -->
+
+        <header class="page-header">
+
+            <div>
+
+                <p class="eyebrow">Client Management</p>
+
+                <h1>Your clients.</h1>
+
+                <p>Manage client profiles and review their progress.</p>
+
+            </div>
+
+            <span class="total-badge">
+                {{ client_count }} Total Client{{ client_count|pluralize }}
+            </span>
+
+        </header>
+
+
+        <!-- ================= STATISTICS ================= -->
+
+        <section class="stats-grid">
+
+            <article class="stat-card sage">
+
+                <span>Total Clients</span>
+
+                <strong>{{ client_count|stringformat:"02d" }}</strong>
+
+                <p>Registered clients</p>
+
+            </article>
+
+
+            <article class="stat-card amber">
+
+                <span>Active Plans</span>
+
+                <strong>{{ plan_count|stringformat:"02d" }}</strong>
+
+                <p>Currently assigned</p>
+
+            </article>
+
+
+            <article class="stat-card lavender">
+
+                <span>Pending Plans</span>
+
+                <strong>{{ without_plan|stringformat:"02d" }}</strong>
+
+                <p>Awaiting preparation</p>
+
+            </article>
+
+        </section>
+
+
+        <!-- ================= CLIENT DIRECTORY ================= -->
+
+        <section class="surface directory">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>Client Directory</h2>
+
+                    <p>Select a client to view their details.</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- SEARCH CLIENT -->
+
+            <form class="client-search" method="get">
+
+                <input type="search"
+                       id="client-search"
+                       name="q"
+                       aria-label="Search client"
+                       value="{{ search }}"
+                       placeholder="Search by name or client ID...">
+
+            </form>
+
+
+            <!-- CSS-ONLY FILTERS -->
+
+            <input type="radio"
+                   name="goal"
+                   id="all"
+                   checked>
+
+            <input type="radio"
+                   name="goal"
+                   id="weight">
+
+            <input type="radio"
+                   name="goal"
+                   id="fitness">
+
+            <input type="radio"
+                   name="goal"
+                   id="wellness">
+
+
+            <div class="filter-bar nh-directory-filters">
+
+                <label for="all">
+                    All Clients
+                </label>
+
+                <label for="weight">
+                    Weight Management
+                </label>
+
+                <label for="fitness">
+                    Strength &amp; Fitness
+                </label>
+
+                <label for="wellness">
+                    General Wellness
+                </label>
+
+            </div>
+
+
+            <!-- DIRECTORY COLUMN HEADINGS -->
+
+            <div class="directory-head nh-directory-heading">
+
+                <span>Client</span>
+
+                <span>Health Goal</span>
+
+                <span>Meal Plan</span>
+
+                <span>Status</span>
+
+                <span></span>
+
+            </div>
+
+
+            <!-- ================= CLIENT ROWS ================= -->
+
+            <div class="client-list">
+
+
+                {% for client in clients %}
+                <a href="{% url 'client_details' client.user.id %}"
+                   class="client-row {{ client.row_class }}">
+
+                    <div class="client-identity">
+
+                        <img src="{% static 'dietitian/image/clients/client.svg' %}"
+                             class="client-photo"
+                             alt="">
+
+                        <div>
+                            <strong>{{ client.name }}</strong>
+                            <small>Client {{ client.number }}</small>
+                        </div>
+
+                    </div>
+
+                    <span class="goal-chip {{ client.colour }}">
+                        {{ client.goal }}
+                    </span>
+
+                    <span>{% if client.has_plan %}Assigned{% else %}Not Assigned{% endif %}</span>
+
+                    <span class="status {% if client.has_plan %}active-status{% else %}pending-status{% endif %}">
+                        {% if client.has_plan %}Active{% else %}Pending Plan{% endif %}
+                    </span>
+
+                    <span class="profile-arrow">
+                        →
+                    </span>
+
+                </a>
+                {% empty %}
+                <p>{% if search %}No clients match your search.{% else %}No clients are assigned to you yet.{% endif %}</p>
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="page-footer">
+
+            NutriHealth
+
+        </footer>
+
+    </main>
+{% endblock %}

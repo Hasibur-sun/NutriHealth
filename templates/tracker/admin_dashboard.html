@@ -1,0 +1,316 @@
+{% extends "base.html" %}
+{% load static humanize %}
+
+{% block title %}NutriHealth — Admin Panel{% endblock %}
+
+{% block main_css %}<link rel="stylesheet" href="{% static 'css/admin.css' %}">{% endblock %}
+
+{% block body %}
+  <div class="container">
+<!-------------------- Sidebar -->
+    <div class="sidebar">
+      <div class="brand">NutriHealth</div>
+      <div class="nav">
+        <a href="#dashboard" class="nav_active">Dashboard</a>
+        <a href="#users" class="nav_link">Manage Users</a>
+        <a href="#dietitians" class="nav_link">Approve Dietitians <span class="badge"></span></a>
+        <a href="#food" class="nav_link">Food Database</a>
+        <a href="#reports" class="nav_link">Reports</a>
+      </div>
+      <div class="sidebar_footer">Admin Panel</div>
+      <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="logout_btn">
+        <!-- <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> -->
+        Logout
+      </a>
+    </div>
+
+<!------------------------------ Main part -->
+    <div class="main">
+      <div class="topbar">
+        {# The hidden form is outside, so the search box keeps its place in the design. #}
+        <input type="search" class="search" name="q" form="search-form" value="{{ search }}" placeholder="Search users, dietitians, foods...">
+        <div class="admin_info">Admin</div>
+      </div>
+
+<!--------------------------- . Dashboard -->
+      <div id="dashboard" class="section">
+        <div class="section_head">
+          <div>
+            <h1>Dashboard Overview</h1>
+            <p class="subtitle">Smart Health &amp; Diet Recommendation System</p>
+          </div>
+        </div>
+
+        <div class="stats_grid">
+          <div class="stat_card">
+            <span class="stat_label">Total Users</span>
+            <strong class="stat_value">{{ user_count }}</strong>
+          </div>
+          <div class="stat_card">
+            <span class="stat_label">Pending Dietitians</span>
+            <strong class="stat_warn">{{ pending_count }}</strong>
+          </div>
+          <div class="stat_card">
+            <span class="stat_label">Food Items</span>
+            <strong class="stat_value">{{ food_count }}</strong>
+          </div>
+          <div class="stat_card">
+            <span class="stat_label">Approved Dietitians</span>
+            <strong class="stat_ok">{{ approved_count }}</strong>
+          </div>
+        </div>
+      </div>
+
+<!---------------------------- Manage Users and Assign Dietitian -->
+      <div id="users" class="section">
+        <div class="section_head">
+          <div>
+            <h2>Manage Users</h2>
+            <p class="subtitle">Manage user accounts and assign each user to a dietitian.</p>
+          </div>
+
+<!-- ---------->
+          <details{% if user_form.errors %} open{% endif %}>
+            <summary class="btn_primary">+ Add User</summary>
+            <form class="add_form" action="{% url 'add_user' %}#users" method="post">
+              {% csrf_token %}
+              <input type="text" name="full_name" value="{{ user_form.full_name.value|default_if_none:'' }}" maxlength="150" placeholder="Full Name" required>
+              <input type="email" name="email" value="{{ user_form.email.value|default_if_none:'' }}" maxlength="150" placeholder="Email" required>
+              <select name="goal">
+                <option value="">Select Goal</option>
+                {% for value, label in goals %}
+                <option value="{{ value }}"{% if user_form.goal.value == value %} selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+              </select>
+              <select name="dietitian">
+                <option value="">Assign Dietitian</option>
+                {% for dietitian in approved_dietitians %}
+                <option value="{{ dietitian.user_id }}"{% if user_form.dietitian.value == dietitian.user_id|stringformat:"d" %} selected{% endif %}>{{ dietitian.user.get_full_name|default:dietitian.user.email }}</option>
+                {% endfor %}
+              </select>
+              <button type="submit" class="btn_primary">Save</button>
+            </form>
+          </details>
+        </div>
+
+        {% for message in messages %}{% if message.extra_tags == "users" %}
+        <div class="request_card" style="margin-bottom: 14px" role="status">
+          <p class="meta">{{ message }}</p>
+        </div>
+        {% endif %}{% endfor %}
+        {% for field in user_form %}{% for error in field.errors %}
+        <div class="request_card" style="margin-bottom: 14px" role="alert">
+          <p class="meta">{{ field.label }}: {{ error }}</p>
+        </div>
+        {% endfor %}{% endfor %}
+        <div class="table_box">
+          <table>
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Email</th>
+                <th>Goal</th>
+                <th>Assigned Dietitian</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for person in users %}
+              <tr>
+                <td><strong>{{ person.get_full_name|default:"—" }}</strong></td>
+                <td>{{ person.email }}</td>
+                <td><span class="pill_soft">{{ person.profile.get_primary_goal_display|default:"—" }}</span></td>
+                <td>
+                  <form action="{% url 'assign_dietitian' person.id %}" method="post">
+                    {% csrf_token %}
+                    <select class="select_small" name="dietitian" onchange="this.form.submit()">
+                      <option value="">Unassigned</option>
+                      {% for dietitian in approved_dietitians %}
+                      <option value="{{ dietitian.user_id }}"{% if dietitian.user_id == person.profile.dietitian_id %} selected{% endif %}>{{ dietitian.user.get_full_name|default:dietitian.user.email }}</option>
+                      {% endfor %}
+                    </select>
+                  </form>
+                </td>
+                <td>{% if person.is_active %}<span class="pill_green">Active</span>{% else %}<span class="pill_red">Inactive</span>{% endif %}</td>
+                <td>
+                  <form action="{% url 'change_user_status' person.id %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" name="action" value="{% if person.is_active %}remove{% else %}restore{% endif %}" class="btn_outline_small">{% if person.is_active %}Remove{% else %}Restore{% endif %}</button>
+                  </form>
+                </td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="6">{% if search %}No users match your search.{% else %}No users yet.{% endif %}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+<!-- ----------------------------------- Approve Dietitians -->
+      <div id="dietitians" class="section">
+        <div class="section_head">
+          <div>
+            <h2>Approve Dietitians</h2>
+            <p class="subtitle">Review and approve or reject pending dietitian requests.</p>
+          </div>
+        </div>
+
+        {% for message in messages %}{% if message.extra_tags == "dietitians" %}
+        <div class="request_card" style="margin-bottom: 14px" role="status">
+          <p class="meta">{{ message }}</p>
+        </div>
+        {% endif %}{% endfor %}
+        <div class="list">
+          {% for person in waiting %}
+          <div class="request_card">
+            <div>
+              <h3>{{ person.get_full_name|default:person.email }} <span class="pill_soft">Lic #{{ person.dietitianprofile.registration_number }}</span></h3>
+              <p class="meta">{% if person.dietitianprofile.specialty %}{{ person.dietitianprofile.specialty }} | {{ person.dietitianprofile.experience_years }} yrs experience | {% endif %}{{ person.email }}</p>
+            </div>
+            <form class="actions" action="{% url 'review_dietitian' person.dietitianprofile.id %}" method="post">
+              {% csrf_token %}
+              <button type="submit" name="decision" value="approved" class="btn_primary">Approve</button>
+              <button type="submit" name="decision" value="rejected" class="btn_danger">Reject</button>
+            </form>
+          </div>
+          {% empty %}
+          <div class="request_card">
+            <p class="meta">{% if search %}No pending requests match your search.{% else %}No pending requests.{% endif %}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+<!-- ------------------------------------- Food Database -->
+      <div id="food" class="section">
+        <div class="section_head">
+          <div>
+            <h2>Food Database</h2>
+            <p class="subtitle">Manage food items and nutritional values.</p>
+          </div>
+          <details{% if food_form.errors %} open{% endif %}>
+            <summary class="btn_primary">+ Add Food Item</summary>
+            <form class="add_form" action="{% url 'add_food' %}#food" method="post">
+              {% csrf_token %}
+              <input type="text" name="name" maxlength="100" value="{{ food_form.name.value|default_if_none:'' }}" placeholder="Food Name" required>
+              <input type="text" name="category" list="food-categories" value="{{ food_form.category.value|default_if_none:'' }}" placeholder="Category" required>
+              <datalist id="food-categories">{% for value, label in food_categories %}<option value="{{ label }}">{% endfor %}</datalist>
+              <input type="text" name="serving" maxlength="50" value="{{ food_form.serving.value|default_if_none:'' }}" placeholder="Serving (e.g. 100g)" required>
+              <input type="number" name="calories" min="0" value="{{ food_form.calories.value|default_if_none:'' }}" placeholder="Calories (kcal)" required>
+              <input type="number" step="0.1" name="protein" min="0" value="{{ food_form.protein.value|default_if_none:'' }}" placeholder="Protein (g)" required>
+              <input type="number" step="0.1" name="carbs" min="0" value="{{ food_form.carbs.value|default_if_none:'' }}" placeholder="Carbs (g)" required>
+              <input type="number" step="0.1" name="fat" min="0" value="{{ food_form.fat.value|default_if_none:'' }}" placeholder="Fats (g)" required>
+              <button type="submit" class="btn_primary">Add</button>
+            </form>
+          </details>
+        </div>
+
+        {% for message in messages %}{% if message.extra_tags == "food" %}
+        <div class="request_card" style="margin-bottom: 14px" role="status">
+          <p class="meta">{{ message }}</p>
+        </div>
+        {% endif %}{% endfor %}
+        {% for field in food_form %}{% for error in field.errors %}
+        <div class="request_card" style="margin-bottom: 14px" role="alert">
+          <p class="meta">{{ field.label }}: {{ error }}</p>
+        </div>
+        {% endfor %}{% endfor %}
+        <div class="table_box">
+          <table>
+            <thead>
+              <tr>
+                <th>Food Name</th>
+                <th>Category</th>
+                <th>Serving</th>
+                <th>Calories</th>
+                <th>Protein</th>
+                <th>Carbs</th>
+                <th>Fats</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for food in foods %}
+              <tr>
+                <td><strong>{{ food.name }}</strong></td>
+                <td><span class="{% if food.category == 'produce' %}pill_green{% else %}pill_soft{% endif %}">{{ food.get_category_display }}</span></td>
+                <td>{{ food.serving }}</td>
+                <td>{{ food.calories }} kcal</td>
+                <td>{{ food.protein }}g</td>
+                <td>{{ food.carbs }}g</td>
+                <td>{{ food.fat }}g</td>
+                <td>
+                  <form action="{% url 'delete_food' food.id %}" method="post" onsubmit="return confirm('Delete this food?')">
+                    {% csrf_token %}
+                    <button type="submit" class="btn_outline_small">Delete</button>
+                  </form>
+                </td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="8">{% if search %}No foods match your search.{% else %}No foods yet.{% endif %}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+<!------------------------------- Reports generate -->
+      <div id="reports" class="section">
+        <div class="section_head">
+          <div>
+            <h2>Reports</h2>
+            <p class="subtitle">Sort reports by period and user regularity.</p>
+          </div>
+          <form class="report_filter" action="{% url 'admin_dashboard' %}#reports" method="get">
+            <select name="period" aria-label="Sort by Period">
+              <option value="week"{% if period == "week" %} selected{% endif %}>Week</option>
+              <option value="month"{% if period == "month" %} selected{% endif %}>Month</option>
+            </select>
+            <select name="type" aria-label="Sort by User Type">
+              <option value="regular"{% if user_type == "regular" %} selected{% endif %}>Regular User</option>
+              <option value="irregular"{% if user_type == "irregular" %} selected{% endif %}>Irregular User</option>
+            </select>
+            <button type="submit" class="btn_primary">Apply</button>
+          </form>
+        </div>
+
+        <div class="table_box">
+          <table>
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Assigned Dietitian</th>
+                <th>Period</th>
+                <th>User Type</th>
+                <th>Avg. Calories</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in report %}
+              <tr>
+                <td><strong>{{ row.user.get_full_name|default:row.user.email }}</strong></td>
+                <td>{% if row.user.profile.dietitian %}{{ row.user.profile.dietitian.get_full_name|default:row.user.profile.dietitian.email }}{% else %}Unassigned{% endif %}</td>
+                <td>{{ period|title }}</td>
+                <td>{% if row.is_regular %}<span class="pill_green">Regular User</span>{% else %}<span class="pill_red">Irregular User</span>{% endif %}</td>
+                <td>{% if row.average is None %}—{% else %}{{ row.average|intcomma }} kcal/day{% endif %}</td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="5">No {{ user_type }} users in this period.</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <form id="search-form" action="{% url 'admin_dashboard' %}" method="get" hidden></form>
+  {% include "tracker/includes/logout_form.html" %}
+{% endblock %}

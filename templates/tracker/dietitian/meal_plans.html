@@ -1,0 +1,126 @@
+{% extends "base_dietitian.html" %}
+{% load static %}
+
+{% block title %}Meal Plans | NutriHealth{% endblock %}
+
+{% block main_css %}<link rel="stylesheet" href="{% static 'dietitian/CSS/meal-plans.css' %}">
+    <link rel="stylesheet" href="{% static 'dietitian/CSS/sidebar.css' %}">{% endblock %}
+
+{% block workspace_class %}mp-workspace{% endblock %}
+
+{% block content %}
+    <main class="mp-main">
+
+        <header class="mp-page-header">
+            <h1>Meal Plans</h1>
+            <p>Create and manage personalized client meal plans.</p>
+        </header>
+
+        <section class="mp-stats">
+
+            <article class="mp-stat mint">
+                <span>Assigned Clients</span>
+                <strong>{{ clients|length|stringformat:"02d" }}</strong>
+            </article>
+
+            <article class="mp-stat blue">
+                <span>Published Plans</span>
+                <strong>{{ published_count|stringformat:"02d" }}</strong>
+            </article>
+
+            <article class="mp-stat amber">
+                <span>Draft Plans</span>
+                <strong>{{ draft_count|stringformat:"02d" }}</strong>
+            </article>
+
+        </section>
+
+        <section class="mp-card">
+
+            <div class="mp-section-heading">
+                <h2>Client Meal Plans</h2>
+                <p>Select a client to prepare their weekly meal plan.</p>
+            </div>
+
+            <input type="radio" name="filter"
+                   id="filter-all" class="mp-control" checked>
+
+            <input type="radio" name="filter"
+                   id="filter-published" class="mp-control">
+
+            <input type="radio" name="filter"
+                   id="filter-draft" class="mp-control">
+
+            <div class="mp-filters">
+
+                <label for="filter-all">All Clients</label>
+                <label for="filter-published">Published</label>
+                <label for="filter-draft">Draft</label>
+
+            </div>
+
+            <div class="mp-table-wrap">
+                <table class="mp-table">
+
+                    <thead>
+                        <tr>
+                            <th>Client</th>
+                            <th>Health Goal</th>
+                            <th>Plan Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for client in clients %}
+                        <tr class="{{ client.plan.status }}">
+
+                            <td>
+                                <div class="mp-person">
+
+                                    <img src="{% static 'dietitian/image/clients/client.svg' %}"
+                                         alt="">
+
+                                    <div>
+                                        <strong>{{ client.name }}</strong>
+                                        <small>Client {{ client.number }}</small>
+                                    </div>
+
+                                </div>
+                            </td>
+
+                            <td>
+                                <span class="mp-badge {% if client.colour == 'sage' %}mint{% elif client.colour == 'amber' %}blue{% else %}lavender{% endif %}">
+                                    {{ client.goal }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="mp-badge {% if client.plan.status == 'published' %}mint{% else %}amber{% endif %}">
+                                    {% if client.plan %}{{ client.plan.get_status_display }}{% else %}No plan yet{% endif %}
+                                </span>
+                            </td>
+
+                            <td>
+                                <a class="mp-btn"
+                                   href="{% url 'plan_builder' client.user.id %}">
+                                    Create Meal Plan →
+                                </a>
+                            </td>
+
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4">No clients are assigned to you yet.</td>
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+{% endblock %}

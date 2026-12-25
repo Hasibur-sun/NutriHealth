@@ -1,0 +1,11 @@
+{# The messages on the dietitian's page. new_messages in views.py uses this file too. #}
+{% for message in chat_messages %}
+                        {% if message.new_day %}<div class="chat-date">
+                            {{ message.new_day|date:"j F Y" }}
+                        </div>{% endif %}
+
+                        <div class="message {% if message.sender_id == request.user.id %}sent{% else %}received{% endif %}">
+                            <span style="white-space: pre-line">{{ message.text }}</span>
+                            <small>{% if message.category %}{{ message.get_category_display }} recommendation · {% endif %}{{ message.created_at|date:"g:i A" }}</small>
+                        </div>
+{% endfor %}

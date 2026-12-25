@@ -1,0 +1,336 @@
+{% extends "base_user.html" %}
+{% load static humanize %}
+
+{% block meta %}<meta
+      name="description"
+      content="Track hydration, sleep, and body-weight habits with NutriHealth."
+    >{% endblock %}
+
+{% block title %}Daily habits — NutriHealth{% endblock %}
+
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/habits.css' %}">{% endblock %}
+
+{% block content %}
+        <main class="habits-content" id="daily-habits">
+          <section class="habits-intro" aria-labelledby="habits-title">
+            <div>
+              <p class="dashboard-eyebrow">YOUR DAILY HABITS · {% if is_today %}TODAY{% else %}{{ day|date:"M j, Y"|upper }}{% endif %} · <a class="small-link" href="{% url 'habits' %}?date={{ previous_day|date:'Y-m-d' }}">← Previous day</a>{% if not is_today %} · <a class="small-link" href="{% url 'habits' %}?date={{ next_day|date:'Y-m-d' }}">Next day →</a>{% endif %}</p>
+              <h1 id="habits-title">Small habits.<br>Lasting change.</h1>
+              <p class="welcome-copy">
+                Track the everyday routines that support your well-being.
+              </p>
+            </div>
+            <aside class="habit-spotlight">
+              <div class="spotlight-art" aria-hidden="true">
+                <svg viewBox="0 0 240 130" fill="none">
+                  <path d="M15 107h210" stroke="currentColor" stroke-width="2" />
+                  <path d="M50 104c5-15 9-30 20-39 11 9 15 24 20 39H50Z" fill="currentColor" opacity=".14" />
+                  <path d="M71 66c-5-14-1-26 10-35 5 13 3 25-10 35Zm2 2c10-15 22-18 36-14-8 12-19 18-36 14Z" fill="currentColor" opacity=".65" />
+                  <path d="M121 52h45l-5 51h-35l-5-51Z" fill="white" stroke="currentColor" stroke-width="2" />
+                  <path d="M126 72h35" stroke="currentColor" stroke-width="2" opacity=".35" />
+                  <path d="M182 103c1-16 7-29 18-38 10 10 15 23 14 38h-32Z" fill="currentColor" opacity=".18" />
+                  <path d="M200 65c-3-12 1-21 10-28 4 11 1 20-10 28Z" fill="currentColor" opacity=".7" />
+                </svg>
+              </div>
+              <p class="section-eyebrow">A GENTLER ROUTINE</p>
+              <strong>Progress, one day at a time.</strong>
+            </aside>
+          </section>
+
+          {% for message in messages %}
+          <div class="calorie-warning" role="alert">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3 2.8 19h18.4L12 3Z" />
+              <path d="M12 9v4m0 3h.01" />
+            </svg>
+            <div>
+              <strong>Not saved</strong>
+              <span>{{ message }}</span>
+            </div>
+          </div>
+          {% endfor %}
+
+          <section class="habit-summary-grid" aria-label="Today's habit summary">
+            <article class="habit-summary-card">
+              <div class="summary-topline">
+                <span class="summary-icon water-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 3s7 8 7 12a7 7 0 0 1-14 0c0-4 7-12 7-12Z" /></svg>
+                </span>
+                <span class="summary-label">Hydration</span>
+              </div>
+              <strong class="summary-number">{{ water.litres }} <small>/ {{ water.goal_litres }} L</small></strong>
+              <div class="summary-track" role="progressbar" aria-label="Hydration goal completed" aria-valuenow="{{ water.bar_width }}" aria-valuemin="0" aria-valuemax="100">
+                <span style="width: {{ water.bar_width }}%"></span>
+              </div>
+              <span class="summary-note">{{ water.percent }}% of {% if is_today %}today's{% else %}the daily{% endif %} goal</span>
+            </article>
+
+            <article class="habit-summary-card">
+              <div class="summary-topline">
+                <span class="summary-icon sleep-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z" /></svg>
+                </span>
+                <span class="summary-label">Sleep</span>
+              </div>
+              <strong class="summary-number">{% if sleep.last_night %}{{ sleep.last_night.text }}{% else %}—{% endif %}</strong>
+              <div class="summary-track sleep-track" role="progressbar" aria-label="Sleep goal completed" aria-valuenow="{{ sleep.last_night.bar_width|default:0 }}" aria-valuemin="0" aria-valuemax="100">
+                <span style="width: {{ sleep.last_night.bar_width|default:0 }}%"></span>
+              </div>
+              <span class="summary-note">{% if is_today %}Last night{% else %}{{ day|date:"M j" }}{% endif %} · {% if sleep.last_night %}{{ sleep.last_night.percent }}% of {{ sleep.goal_hours }}h goal{% else %}not logged{% endif %}</span>
+            </article>
+
+            <article class="habit-summary-card">
+              <div class="summary-topline">
+                <span class="summary-icon weight-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M5 8h14l2 12H3L5 8Z" /><path d="M9 8a3 3 0 0 1 6 0m-4 4 2 2" /></svg>
+                </span>
+                <span class="summary-label">Latest weight</span>
+              </div>
+              <strong class="summary-number">{% if weight.latest %}{{ weight.latest.weight_kg }}{% else %}—{% endif %} <small>kg</small></strong>
+              <span class="summary-note"><span class="weight-delta">{{ weight.change }}</span> since previous entry</span>
+            </article>
+          </section>
+
+          <div class="habit-detail-grid">
+            <section class="dashboard-card hydration-panel" id="hydration" aria-labelledby="hydration-title">
+              <div class="habit-panel-heading">
+                <div>
+                  <p class="section-eyebrow">01 / HYDRATION</p>
+                  <h2 id="hydration-title">Stay refreshed.</h2>
+                  <p class="panel-description">Build steady hydration, one glass at a time.</p>
+                </div>
+                <details class="entry-disclosure">
+                  <summary class="button button-outline">Add water</summary>
+                  <form class="entry-form" action="{% url 'add_water' %}" method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="day" value="{{ day|date:'Y-m-d' }}">
+                    <label>
+                      Amount
+                      <span class="input-with-unit"><input type="number" name="amount_ml" min="1" max="5000" placeholder="250" required><span>ml</span></span>
+                    </label>
+                    <label>
+                      Time
+                      <input type="time" name="time" value="{% now 'H:i' %}" required>
+                    </label>
+                    <button class="button button-primary" type="submit">Save entry</button>
+                  </form>
+                </details>
+              </div>
+
+              <div class="hydration-current">
+                <div>
+                  <span class="field-label">CURRENT INTAKE</span>
+                  <strong class="large-measure">{{ water.total|intcomma }} <small>ml</small></strong>
+                  <p>Daily goal: {{ water.goal|intcomma }} ml</p>
+                </div>
+                <div class="hydration-quick-add">
+                  <span class="field-label">QUICK ADD</span>
+                  <form class="quick-add-options" action="{% url 'add_water' %}" method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="day" value="{{ day|date:'Y-m-d' }}">
+                    <button type="submit" name="amount_ml" value="150">+150 ml</button>
+                    <button type="submit" name="amount_ml" value="250">+250 ml</button>
+                    <button type="submit" name="amount_ml" value="500">+500 ml</button>
+                  </form>
+                  <div class="hydration-progress-label">
+                    <span>{{ water.percent }}% complete</span>
+                    <span>{{ water.remaining|intcomma }} ml to go</span>
+                  </div>
+                  <div class="summary-track" role="progressbar" aria-label="Water intake" aria-valuenow="{{ water.bar_width }}" aria-valuemin="0" aria-valuemax="100">
+                    <span style="width: {{ water.bar_width }}%"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="habit-log">
+                <div class="log-heading">
+                  <h3>{% if is_today %}Today's water log{% else %}Water log, {{ day|date:"M j" }}{% endif %}</h3>
+                  <span>{{ water.entries|length }} entr{{ water.entries|pluralize:"y,ies" }}</span>
+                </div>
+                {% for entry in water.entries %}
+                <div class="log-row">
+                  <time datetime="{{ entry.drunk_at|date:'H:i' }}">{{ entry.drunk_at|date:"g:i A" }}</time>
+                  <span class="log-dot" aria-hidden="true"></span>
+                  <strong>{{ entry.amount_ml }} ml</strong>
+                  <span class="log-description">Water</span>
+                </div>
+                {% endfor %}
+              </div>
+            </section>
+
+            <section class="dashboard-card sleep-panel" id="sleep" aria-labelledby="sleep-title">
+              <div class="habit-panel-heading">
+                <div>
+                  <p class="section-eyebrow">02 / REST &amp; RECOVERY</p>
+                  <h2 id="sleep-title">Rest is part of progress.</h2>
+                  <p class="panel-description">Notice your sleep routine and find a rhythm that works.</p>
+                </div>
+              </div>
+
+              <div class="sleep-current">
+                <div class="sleep-meta">
+                  <span class="field-label">{% if is_today %}LAST NIGHT'S SLEEP{% else %}SLEEP, {{ day|date:"M j"|upper }}{% endif %}</span>
+                  <span class="field-label">GOAL: {{ sleep.goal_hours }} HOUR{{ sleep.goal_hours|pluralize:"S" }}</span>
+                </div>
+                <strong class="large-measure">{% if sleep.last_night %}{{ sleep.last_night.text }}{% else %}—{% endif %}</strong>
+                <div class="sleep-progress">
+                  <span style="width: {{ sleep.last_night.bar_width|default:0 }}%"></span>
+                </div>
+                <div class="sleep-stats">
+                  <span>Deep sleep <strong>—</strong></span>
+                  <span>Efficiency <strong>—</strong></span>
+                </div>
+              </div>
+
+              <div class="sleep-actions">
+                <details class="entry-disclosure">
+                  <summary class="button button-primary">Log sleep</summary>
+                  <form class="entry-form" action="{% url 'save_sleep' %}" method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="day" value="{{ day|date:'Y-m-d' }}">
+                    <label>
+                      Bedtime
+                      <input type="time" name="bedtime" value="{{ sleep.last_night.entry.bedtime|date:'H:i'|default:'22:40' }}" required>
+                    </label>
+                    <label>
+                      Wake time
+                      <input type="time" name="wake_time" value="{{ sleep.last_night.entry.wake_time|date:'H:i'|default:'06:00' }}" required>
+                    </label>
+                    <button class="button button-primary" type="submit">Save sleep</button>
+                  </form>
+                </details>
+                <details class="entry-disclosure">
+                  <summary class="button button-outline">Edit sleep goal</summary>
+                  <form class="entry-form" action="{% url 'save_sleep_goal' %}" method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="day" value="{{ day|date:'Y-m-d' }}">
+                    <label>
+                      Hours per night
+                      <input type="number" name="sleep_goal_hours" min="1" max="24" value="{{ sleep.goal_hours }}" required>
+                    </label>
+                    <button class="button button-primary" type="submit">Save goal</button>
+                  </form>
+                </details>
+              </div>
+
+              <div class="recent-sleep">
+                <h3>Recent nights</h3>
+                {% for night in sleep.recent %}
+                <div class="sleep-row"><span>{{ night.entry.date|date:"l" }}</span><strong>{{ night.text }}</strong><small>{{ night.status }}</small></div>
+                {% empty %}
+                <div class="sleep-row"><span>No sleep logged yet</span></div>
+                {% endfor %}
+              </div>
+            </section>
+          </div>
+
+          <section class="dashboard-card weight-panel" id="weight" aria-labelledby="weight-title">
+            <div class="weight-panel-heading">
+              <div>
+                <p class="section-eyebrow">03 / BODY WEIGHT</p>
+                <h2 id="weight-title">Progress over time.</h2>
+                <p class="panel-description">Record your weight and review the trend over time.</p>
+              </div>
+              <details class="entry-disclosure">
+                <summary class="button button-primary">Log weight</summary>
+                <form class="entry-form weight-entry-form" action="{% url 'save_weight' %}" method="post">
+                  {% csrf_token %}
+                  <input type="hidden" name="day" value="{{ day|date:'Y-m-d' }}">
+                  <label>
+                    Weight
+                    <span class="input-with-unit"><input type="number" name="weight_kg" min="1" max="500" step="0.1" placeholder="68.4" required><span>kg</span></span>
+                  </label>
+                  <label>
+                    Date
+                    <input type="date" name="date" value="{{ day|date:'Y-m-d' }}" max="{{ today|date:'Y-m-d' }}" required>
+                  </label>
+                  <button class="button button-primary" type="submit">Save weight</button>
+                </form>
+              </details>
+            </div>
+
+            <div class="weight-layout">
+              <aside class="weight-current">
+                <span class="field-label">CURRENT BODY WEIGHT</span>
+                <strong class="large-measure">{% if weight.latest %}{{ weight.latest.weight_kg }}{% else %}—{% endif %} <small>kg</small></strong>
+                <div class="weight-comparison">
+                  <div><span class="field-label">PREVIOUS</span><strong>{% if weight.previous %}{{ weight.previous.weight_kg }} kg{% else %}—{% endif %}</strong></div>
+                  <div><span class="field-label">CHANGE</span><strong class="weight-delta">{{ weight.change }}</strong></div>
+                </div>
+                <div class="weight-history">
+                  <h3>Recent entries</h3>
+                  {% for entry in weight.recent %}
+                  <div><time datetime="{{ entry.date|date:'Y-m-d' }}">{{ entry.date|date:"M j" }}</time><strong>{{ entry.weight_kg }} kg</strong></div>
+                  {% empty %}
+                  <div>No weight logged yet</div>
+                  {% endfor %}
+                </div>
+              </aside>
+
+              <div class="weight-chart-wrap">
+                <div class="weight-chart-heading">
+                  <span>Last 7 days</span>
+                  <span>Weight trend</span>
+                </div>
+                <svg class="weight-chart" viewBox="0 0 700 245" role="img" aria-labelledby="weight-chart-title weight-chart-description">
+                  <title id="weight-chart-title">Body weight trend over seven days</title>
+                  <desc id="weight-chart-description">Latest weight: {% if weight.latest %}{{ weight.latest.weight_kg }} kilograms{% else %}not logged{% endif %}.</desc>
+                  <line x1="44" y1="30" x2="680" y2="30" class="chart-grid-line" />
+                  <line x1="44" y1="85" x2="680" y2="85" class="chart-grid-line" />
+                  <line x1="44" y1="140" x2="680" y2="140" class="chart-grid-line" />
+                  <line x1="44" y1="195" x2="680" y2="195" class="chart-grid-line" />
+                  {% for line in weight.chart.axis %}
+                  <text x="0" y="{{ line.y }}" class="chart-axis-label">{{ line.weight }} kg</text>
+                  {% endfor %}
+                  <polyline points="{% for point in weight.chart.points %}{{ point.x }},{{ point.y }} {% endfor %}" class="weight-line" />
+                  {% for point in weight.chart.points %}
+                  <circle cx="{{ point.x }}" cy="{{ point.y }}" r="{% if forloop.last %}5{% else %}4{% endif %}" class="weight-point{% if forloop.last %} is-current{% endif %}" />
+                  {% endfor %}
+                  {% for chart_day in weight.chart.days %}
+                  {% if chart_day.date == today %}
+                  <text x="630" y="225" class="chart-axis-label">Today</text>
+                  {% else %}
+                  <text x="{{ chart_day.label_x }}" y="225" class="chart-axis-label">{{ chart_day.date|date:"D" }}</text>
+                  {% endif %}
+                  {% endfor %}
+                </svg>
+              </div>
+            </div>
+          </section>
+
+          <section class="dashboard-card week-summary" aria-labelledby="week-summary-title">
+            <div class="week-summary-heading">
+              <div>
+                <p class="section-eyebrow">04 / THIS WEEK</p>
+                <h2 id="week-summary-title">Your week at a glance.</h2>
+                <p class="panel-description">Small, consistent steps add up over time.</p>
+              </div>
+            </div>
+
+            <div class="week-habit-grid">
+              <article class="week-habit-card">
+                <div class="week-card-heading"><span>Hydration consistency</span><strong>{{ water.week_percent }}%</strong></div>
+                <p><strong>{{ water.week_count }} / 7</strong> days meeting your water goal</p>
+                <div class="week-dots" role="img" aria-label="Water goal met on {{ water.week_count }} of 7 days">
+                  {% for goal_met in water.week %}<span{% if goal_met %} class="is-complete"{% endif %}></span>{% endfor %}
+                </div>
+                <small>Keep a water bottle nearby during the day.</small>
+              </article>
+              <article class="week-habit-card">
+                <div class="week-card-heading"><span>Sleep routine</span><strong>{{ sleep.average_percent }}%</strong></div>
+                <p><strong>{{ sleep.average }}</strong> average sleep</p>
+                <div class="summary-track sleep-track" role="progressbar" aria-label="Weekly sleep goal average" aria-valuenow="{{ sleep.average_bar_width }}" aria-valuemin="0" aria-valuemax="100">
+                  <span style="width: {{ sleep.average_bar_width }}%"></span>
+                </div>
+                <small>{{ sleep.nights_tracked }} of 7 nights tracked this week.</small>
+              </article>
+              <article class="week-habit-card">
+                <div class="week-card-heading"><span>BMI status</span><strong>{{ bmi.status }}</strong></div>
+                <p><strong>{{ bmi.value }}</strong> from your profile</p>
+                <div class="bmi-placeholder" aria-hidden="true"></div>
+                <small>Calculated from your height and latest weight. The ranges are for adults.</small>
+              </article>
+            </div>
+          </section>
+        </main>
+{% endblock %}

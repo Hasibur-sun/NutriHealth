@@ -1,0 +1,19 @@
+# Database
+db.sqlite3
+
+# Secret settings
+.env
+
+# Virtual environment
+venv/
+.venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Uploaded recipe photos
+media/
+
+# Editor settings
+.vscode/

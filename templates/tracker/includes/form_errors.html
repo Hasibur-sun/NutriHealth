@@ -1,0 +1,9 @@
+{# Show every error of one form, using the existing message style. #}
+{% for error in form.non_field_errors %}
+  <p class="application-message" role="alert">{{ error }}</p>
+{% endfor %}
+{% for field in form %}
+  {% for error in field.errors %}
+    <p class="application-message" role="alert">{{ field.label }}: {{ error }}</p>
+  {% endfor %}
+{% endfor %}

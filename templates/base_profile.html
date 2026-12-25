@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load static %}
+{# Shared header for the three profile setup pages. #}
+
+{% block css %}<link rel="stylesheet" href="{% static 'css/login.css' %}">
+    <link rel="stylesheet" href="{% static 'css/profile.css' %}">{% endblock %}
+
+{% block body_attributes %} class="profile-page"{% endblock %}
+
+{% block body %}
+    <header class="profile-header">
+      <a class="brand" href="{% url 'home' %}" aria-label="NutriHealth home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path
+              d="M20.8 8.8c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10a4.7 4.7 0 0 1 8.8-2.3 4.7 4.7 0 0 1 8.8 2.3Z"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+        <span>NutriHealth</span>
+      </a>
+
+      <nav class="profile-progress" aria-label="Profile setup progress">
+        <ol>
+          <li{% if step_number == 1 %} aria-current="step"{% endif %}><span>01</span> About you</li>
+          <li{% if step_number == 2 %} aria-current="step"{% endif %}><span>02</span> Your lifestyle</li>
+          <li{% if step_number == 3 %} aria-current="step"{% endif %}><span>03</span> Your balance</li>
+        </ol>
+      </nav>
+
+      <div class="profile-header-actions">
+        <span>STEP 0{{ step_number }} OF 03</span>
+        <button type="button" id="save-and-exit-link">Save and exit</button>
+      </div>
+    </header>
+
+    {% block content %}{% endblock %}
+
+    <script>
+      // "Save and exit" is outside the form, so it clicks the hidden button inside it.
+      const saveAndExitLink = document.querySelector("#save-and-exit-link");
+      const saveAndExitButton = document.querySelector("#save-and-exit-button");
+      saveAndExitLink.addEventListener("click", () => saveAndExitButton.click());
+    </script>
+{% endblock %}

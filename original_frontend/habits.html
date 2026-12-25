@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Track hydration, sleep, and body-weight habits with NutriHealth."
+    >
+    <title>Daily habits — NutriHealth</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="habits.css">
+  </head>
+  <body class="dashboard-page habits-page">
+    <div class="dashboard-shell">
+      <aside class="sidebar" aria-label="Dashboard sidebar">
+        <a class="brand sidebar-brand" href="index.html" aria-label="NutriHealth home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M20.8 8.8c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10a4.7 4.7 0 0 1 8.8-2.3 4.7 4.7 0 0 1 8.8 2.3Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span>NutriHealth</span>
+        </a>
+        <p class="sidebar-tagline">Find your balance.</p>
+
+        <nav class="sidebar-nav" aria-label="Dashboard navigation">
+          <a class="sidebar-link" href="overview.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+            </svg>
+            <span>Overview</span>
+          </a>
+          <a class="sidebar-link" href="meals.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M17 3v18m0-18c2 2 3 5 3 8h-3" />
+            </svg>
+            <span>My meals</span>
+          </a>
+          <a class="sidebar-link is-active" href="#daily-habits" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 11 12 14 21 4" />
+              <path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10" />
+            </svg>
+            <span>Daily habits</span>
+          </a>
+          <a class="sidebar-link" href="meal-plans.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5h16v14H4zM8 9h8M8 13h5" />
+            </svg>
+            <span>Meal plans</span>
+          </a>
+          <a class="sidebar-link" href="dietitian.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21a8 8 0 0 1 16 0" />
+            </svg>
+            <span>My dietitian</span>
+          </a>
+          <a class="sidebar-link" href="messages.html#sarah">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5h16v11H9l-5 4V5Z" />
+              <path d="M8 9h8m-8 4h5" />
+            </svg>
+            <span>Messages</span>
+          </a>
+          <a class="sidebar-link" href="recipes-guides.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z" />
+              <path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8m-8 4h6" />
+            </svg>
+            <span>Recipes &amp; Guides</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="workspace-card">
+            <span class="workspace-dot" aria-hidden="true"></span>
+            <span>
+              <strong>User workspace</strong>
+              <small>Personal account</small>
+            </span>
+          </div>
+          <a class="logout-link" href="login.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10 17l5-5-5-5m5 5H3" />
+              <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" />
+            </svg>
+            <span>Log out</span>
+          </a>
+        </div>
+      </aside>
+
+      <div class="dashboard-main">
+        <header class="dashboard-topbar">
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-4-4" />
+            </svg>
+            <input type="search" placeholder="Search your habits" aria-label="Search your habits">
+          </label>
+
+          <div class="topbar-actions">
+            <a class="icon-button has-notifications" href="#notifications" aria-label="Open notifications">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+                <path d="M10 21h4" />
+              </svg>
+            </a>
+            <a class="user-pill" href="user-profile.html" aria-label="Your profile">
+              <span class="user-avatar" aria-hidden="true">U</span>
+              <span class="user-name">User</span>
+              <svg class="chevron-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m7 10 5 5 5-5" />
+              </svg>
+            </a>
+          </div>
+        </header>
+
+        <main class="habits-content" id="daily-habits">
+          <section class="habits-intro" aria-labelledby="habits-title">
+            <div>
+              <p class="dashboard-eyebrow">YOUR DAILY HABITS</p>
+              <h1 id="habits-title">Small habits.<br>Lasting change.</h1>
+              <p class="welcome-copy">
+                Track the everyday routines that support your well-being.
+              </p>
+            </div>
+            <aside class="habit-spotlight">
+              <div class="spotlight-art" aria-hidden="true">
+                <svg viewBox="0 0 240 130" fill="none">
+                  <path d="M15 107h210" stroke="currentColor" stroke-width="2" />
+                  <path d="M50 104c5-15 9-30 20-39 11 9 15 24 20 39H50Z" fill="currentColor" opacity=".14" />
+                  <path d="M71 66c-5-14-1-26 10-35 5 13 3 25-10 35Zm2 2c10-15 22-18 36-14-8 12-19 18-36 14Z" fill="currentColor" opacity=".65" />
+                  <path d="M121 52h45l-5 51h-35l-5-51Z" fill="white" stroke="currentColor" stroke-width="2" />
+                  <path d="M126 72h35" stroke="currentColor" stroke-width="2" opacity=".35" />
+                  <path d="M182 103c1-16 7-29 18-38 10 10 15 23 14 38h-32Z" fill="currentColor" opacity=".18" />
+                  <path d="M200 65c-3-12 1-21 10-28 4 11 1 20-10 28Z" fill="currentColor" opacity=".7" />
+                </svg>
+              </div>
+              <p class="section-eyebrow">A GENTLER ROUTINE</p>
+              <strong>Progress, one day at a time.</strong>
+            </aside>
+          </section>
+
+          <section class="habit-summary-grid" aria-label="Today's habit summary">
+            <article class="habit-summary-card">
+              <div class="summary-topline">
+                <span class="summary-icon water-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 3s7 8 7 12a7 7 0 0 1-14 0c0-4 7-12 7-12Z" /></svg>
+                </span>
+                <span class="summary-label">Hydration</span>
+              </div>
+              <strong class="summary-number">1.5 <small>/ 2.5 L</small></strong>
+              <div class="summary-track" role="progressbar" aria-label="Hydration goal completed" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+                <span style="width: 60%"></span>
+              </div>
+              <span class="summary-note">60% of today's goal</span>
+            </article>
+
+            <article class="habit-summary-card">
+              <div class="summary-topline">
+                <span class="summary-icon sleep-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z" /></svg>
+                </span>
+                <span class="summary-label">Sleep</span>
+              </div>
+              <strong class="summary-number">7h 20m</strong>
+              <div class="summary-track sleep-track" role="progressbar" aria-label="Sleep goal completed" aria-valuenow="91" aria-valuemin="0" aria-valuemax="100">
+                <span style="width: 91%"></span>
+              </div>
+              <span class="summary-note">Last night · 91% of 8h goal</span>
+            </article>
+
+            <article class="habit-summary-card">
+              <div class="summary-topline">
+                <span class="summary-icon weight-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M5 8h14l2 12H3L5 8Z" /><path d="M9 8a3 3 0 0 1 6 0m-4 4 2 2" /></svg>
+                </span>
+                <span class="summary-label">Latest weight</span>
+              </div>
+              <strong class="summary-number">68.4 <small>kg</small></strong>
+              <span class="summary-note"><span class="weight-delta">−0.8 kg</span> since previous entry</span>
+            </article>
+          </section>
+
+          <div class="habit-detail-grid">
+            <section class="dashboard-card hydration-panel" id="hydration" aria-labelledby="hydration-title">
+              <div class="habit-panel-heading">
+                <div>
+                  <p class="section-eyebrow">01 / HYDRATION</p>
+                  <h2 id="hydration-title">Stay refreshed.</h2>
+                  <p class="panel-description">Build steady hydration, one glass at a time.</p>
+                </div>
+                <details class="entry-disclosure">
+                  <summary class="button button-outline">Add water</summary>
+                  <form class="entry-form">
+                    <label>
+                      Amount
+                      <span class="input-with-unit"><input type="number" min="1" placeholder="250"><span>ml</span></span>
+                    </label>
+                    <label>
+                      Time
+                      <input type="time" value="12:30">
+                    </label>
+                    <button class="button button-primary" type="button">Save entry</button>
+                  </form>
+                </details>
+              </div>
+
+              <div class="hydration-current">
+                <div>
+                  <span class="field-label">CURRENT INTAKE</span>
+                  <strong class="large-measure">1,500 <small>ml</small></strong>
+                  <p>Daily goal: 2,500 ml</p>
+                </div>
+                <div class="hydration-quick-add">
+                  <span class="field-label">QUICK ADD</span>
+                  <div class="quick-add-options">
+                    <button type="button">+150 ml</button>
+                    <button type="button">+250 ml</button>
+                    <button type="button">+500 ml</button>
+                  </div>
+                  <div class="hydration-progress-label">
+                    <span>60% complete</span>
+                    <span>1,000 ml to go</span>
+                  </div>
+                  <div class="summary-track" role="progressbar" aria-label="Water intake" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+                    <span style="width: 60%"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="habit-log">
+                <div class="log-heading">
+                  <h3>Today's water log</h3>
+                  <span>4 entries</span>
+                </div>
+                <div class="log-row">
+                  <time datetime="09:00">9:00 AM</time>
+                  <span class="log-dot" aria-hidden="true"></span>
+                  <strong>250 ml</strong>
+                  <span class="log-description">Water</span>
+                </div>
+                <div class="log-row">
+                  <time datetime="11:30">11:30 AM</time>
+                  <span class="log-dot" aria-hidden="true"></span>
+                  <strong>500 ml</strong>
+                  <span class="log-description">Water</span>
+                </div>
+                <div class="log-row">
+                  <time datetime="14:00">2:00 PM</time>
+                  <span class="log-dot" aria-hidden="true"></span>
+                  <strong>250 ml</strong>
+                  <span class="log-description">Filtered water</span>
+                </div>
+                <div class="log-row">
+                  <time datetime="16:15">4:15 PM</time>
+                  <span class="log-dot" aria-hidden="true"></span>
+                  <strong>500 ml</strong>
+                  <span class="log-description">Herbal tea</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="dashboard-card sleep-panel" id="sleep" aria-labelledby="sleep-title">
+              <div class="habit-panel-heading">
+                <div>
+                  <p class="section-eyebrow">02 / REST &amp; RECOVERY</p>
+                  <h2 id="sleep-title">Rest is part of progress.</h2>
+                  <p class="panel-description">Notice your sleep routine and find a rhythm that works.</p>
+                </div>
+              </div>
+
+              <div class="sleep-current">
+                <div class="sleep-meta">
+                  <span class="field-label">LAST NIGHT'S SLEEP</span>
+                  <span class="field-label">GOAL: 8 HOURS</span>
+                </div>
+                <strong class="large-measure">7h 20m</strong>
+                <div class="sleep-progress">
+                  <span style="width: 91%"></span>
+                </div>
+                <div class="sleep-stats">
+                  <span>Deep sleep <strong>1h 45m</strong></span>
+                  <span>Efficiency <strong>92%</strong></span>
+                </div>
+              </div>
+
+              <div class="sleep-actions">
+                <details class="entry-disclosure">
+                  <summary class="button button-primary">Log sleep</summary>
+                  <form class="entry-form">
+                    <label>
+                      Bedtime
+                      <input type="time" value="22:40">
+                    </label>
+                    <label>
+                      Wake time
+                      <input type="time" value="06:00">
+                    </label>
+                    <button class="button button-primary" type="button">Save sleep</button>
+                  </form>
+                </details>
+                <details class="entry-disclosure">
+                  <summary class="button button-outline">Edit sleep goal</summary>
+                  <form class="entry-form">
+                    <label>
+                      Hours per night
+                      <input type="number" min="1" max="24" value="8">
+                    </label>
+                    <button class="button button-primary" type="button">Save goal</button>
+                  </form>
+                </details>
+              </div>
+
+              <div class="recent-sleep">
+                <h3>Recent nights</h3>
+                <div class="sleep-row"><span>Monday</span><strong>7h 20m</strong><small>On target</small></div>
+                <div class="sleep-row"><span>Sunday</span><strong>8h 05m</strong><small>Goal reached</small></div>
+                <div class="sleep-row"><span>Saturday</span><strong>6h 45m</strong><small>Below goal</small></div>
+                <div class="sleep-row"><span>Friday</span><strong>7h 50m</strong><small>On target</small></div>
+              </div>
+            </section>
+          </div>
+
+          <section class="dashboard-card weight-panel" id="weight" aria-labelledby="weight-title">
+            <div class="weight-panel-heading">
+              <div>
+                <p class="section-eyebrow">03 / BODY WEIGHT</p>
+                <h2 id="weight-title">Progress over time.</h2>
+                <p class="panel-description">Record your weight and review the trend over time.</p>
+              </div>
+              <details class="entry-disclosure">
+                <summary class="button button-primary">Log weight</summary>
+                <form class="entry-form weight-entry-form">
+                  <label>
+                    Weight
+                    <span class="input-with-unit"><input type="number" min="1" step="0.1" placeholder="68.4"><span>kg</span></span>
+                  </label>
+                  <label>
+                    Date
+                    <input type="date" value="2026-12-18">
+                  </label>
+                  <button class="button button-primary" type="button">Save weight</button>
+                </form>
+              </details>
+            </div>
+
+            <div class="weight-layout">
+              <aside class="weight-current">
+                <span class="field-label">CURRENT BODY WEIGHT</span>
+                <strong class="large-measure">68.4 <small>kg</small></strong>
+                <div class="weight-comparison">
+                  <div><span class="field-label">PREVIOUS</span><strong>69.2 kg</strong></div>
+                  <div><span class="field-label">CHANGE</span><strong class="weight-delta">−0.8 kg</strong></div>
+                </div>
+                <p>Sample entries are shown for layout preview.</p>
+                <div class="weight-history">
+                  <h3>Recent entries</h3>
+                  <div><time datetime="2026-12-18">Dec 18</time><strong>68.4 kg</strong></div>
+                  <div><time datetime="2026-12-17">Dec 17</time><strong>68.8 kg</strong></div>
+                  <div><time datetime="2026-12-16">Dec 16</time><strong>69.2 kg</strong></div>
+                </div>
+              </aside>
+
+              <div class="weight-chart-wrap">
+                <div class="weight-chart-heading">
+                  <span>Last 7 days</span>
+                  <span>Weight trend · sample data</span>
+                </div>
+                <svg class="weight-chart" viewBox="0 0 700 245" role="img" aria-labelledby="weight-chart-title weight-chart-description">
+                  <title id="weight-chart-title">Sample body weight trend over seven days</title>
+                  <desc id="weight-chart-description">The sample trend moves from 69.2 kilograms to 68.4 kilograms.</desc>
+                  <line x1="44" y1="30" x2="680" y2="30" class="chart-grid-line" />
+                  <line x1="44" y1="85" x2="680" y2="85" class="chart-grid-line" />
+                  <line x1="44" y1="140" x2="680" y2="140" class="chart-grid-line" />
+                  <line x1="44" y1="195" x2="680" y2="195" class="chart-grid-line" />
+                  <text x="0" y="34" class="chart-axis-label">70 kg</text>
+                  <text x="0" y="89" class="chart-axis-label">69 kg</text>
+                  <text x="0" y="144" class="chart-axis-label">68 kg</text>
+                  <line x1="44" y1="168" x2="680" y2="168" class="chart-target-line" />
+                  <polyline points="68,76 166,88 264,103 362,123 460,137 558,151 656,151" class="weight-line" />
+                  <circle cx="68" cy="76" r="4" class="weight-point" />
+                  <circle cx="166" cy="88" r="4" class="weight-point" />
+                  <circle cx="264" cy="103" r="4" class="weight-point" />
+                  <circle cx="362" cy="123" r="4" class="weight-point" />
+                  <circle cx="460" cy="137" r="4" class="weight-point" />
+                  <circle cx="558" cy="151" r="4" class="weight-point" />
+                  <circle cx="656" cy="151" r="5" class="weight-point is-current" />
+                  <text x="48" y="225" class="chart-axis-label">Thu</text>
+                  <text x="146" y="225" class="chart-axis-label">Fri</text>
+                  <text x="244" y="225" class="chart-axis-label">Sat</text>
+                  <text x="342" y="225" class="chart-axis-label">Sun</text>
+                  <text x="440" y="225" class="chart-axis-label">Mon</text>
+                  <text x="538" y="225" class="chart-axis-label">Tue</text>
+                  <text x="630" y="225" class="chart-axis-label">Today</text>
+                </svg>
+              </div>
+            </div>
+          </section>
+
+          <section class="dashboard-card week-summary" aria-labelledby="week-summary-title">
+            <div class="week-summary-heading">
+              <div>
+                <p class="section-eyebrow">04 / THIS WEEK</p>
+                <h2 id="week-summary-title">Your week at a glance.</h2>
+                <p class="panel-description">Small, consistent steps add up over time.</p>
+              </div>
+              <span class="sample-badge">Sample data</span>
+            </div>
+
+            <div class="week-habit-grid">
+              <article class="week-habit-card">
+                <div class="week-card-heading"><span>Hydration consistency</span><strong>57%</strong></div>
+                <p><strong>4 / 7</strong> days meeting your water goal</p>
+                <div class="week-dots" role="img" aria-label="Water goal met on four of seven days">
+                  <span class="is-complete"></span><span class="is-complete"></span><span></span><span class="is-complete"></span><span></span><span class="is-complete"></span><span></span>
+                </div>
+                <small>Keep a water bottle nearby during the day.</small>
+              </article>
+              <article class="week-habit-card">
+                <div class="week-card-heading"><span>Sleep routine</span><strong>86%</strong></div>
+                <p><strong>7h 15m</strong> average sleep</p>
+                <div class="summary-track sleep-track" role="progressbar" aria-label="Weekly sleep goal average" aria-valuenow="86" aria-valuemin="0" aria-valuemax="100">
+                  <span style="width: 86%"></span>
+                </div>
+                <small>6 of 7 nights tracked this week.</small>
+              </article>
+              <article class="week-habit-card">
+                <div class="week-card-heading"><span>BMI status</span><strong>—</strong></div>
+                <p><strong>Not set</strong> in your profile</p>
+                <div class="bmi-placeholder" aria-hidden="true"></div>
+                <small>Add your height and weight to calculate BMI. No personal value is shown in this preview.</small>
+              </article>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <section class="notification-overlay" id="notifications" aria-label="Notifications">
+      <a class="notification-overlay-backdrop" href="#" aria-label="Close notifications"></a>
+      <aside class="notification-popover" role="dialog" aria-modal="true" aria-labelledby="notification-title" tabindex="-1">
+        <header class="notification-heading">
+          <div><p class="section-eyebrow">YOUR DAILY CHECK-IN</p><h2 id="notification-title">Notifications</h2></div>
+          <a class="notification-close" href="#" aria-label="Close notifications">×</a>
+        </header>
+        <p class="notification-count">3 reminders for your routine</p>
+        <ul class="notification-list">
+          <li class="notification-item">
+            <span class="notification-symbol water-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3s6 7 6 12a6 6 0 0 1-12 0c0-5 6-12 6-12Z"/><path d="M9 16a3 3 0 0 0 3 3"/></svg></span>
+            <div><strong>Time for a water break</strong><p>A gentle reminder to pause and hydrate.</p><small>Today · 10:30 AM</small><a href="#hydration">View daily habits <span aria-hidden="true">→</span></a></div>
+          </li>
+          <li class="notification-item">
+            <span class="notification-symbol meal-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M17 3v18m0-18c2 2 3 5 3 8h-3"/></svg></span>
+            <div><strong>Log your evening meal</strong><p>Your meal diary is ready when you are.</p><small>Today · 6:00 PM</small><a href="meals.html#meal-logger">Log a meal <span aria-hidden="true">→</span></a></div>
+          </li>
+          <li class="notification-item">
+            <span class="notification-symbol meeting-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 4h2m4 0h2m-8 3h2"/></svg></span>
+            <div><strong>Dietitian check-in coming up</strong><p>Meet with Dr. Sarah Ahmed to review your routine.</p><small>Tuesday · 2:00 PM</small><a href="dietitian.html#assigned-profile">View your dietitian <span aria-hidden="true">→</span></a></div>
+          </li>
+        </ul>
+        <p class="notification-footnote">These are sample reminders. Notification scheduling is not connected.</p>
+      </aside>
+    </section>
+  </body>
+</html>

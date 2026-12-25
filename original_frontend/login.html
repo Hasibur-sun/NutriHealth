@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Sign in to your NutriHealth account and continue building healthier habits."
+    >
+    <title>Sign in — NutriHealth</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="login.css">
+  </head>
+  <body class="auth-page">
+    <main class="auth-layout">
+      <section class="auth-story" aria-labelledby="story-title">
+        <header class="story-header">
+          <a class="brand" href="index.html" aria-label="NutriHealth home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M20.8 8.8c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10a4.7 4.7 0 0 1 8.8-2.3 4.7 4.7 0 0 1 8.8 2.3Z"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <span>NutriHealth</span>
+          </a>
+          <span class="story-index">YOUR JOURNEY</span>
+        </header>
+
+        <div class="story-content">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> A HEALTHIER EVERYDAY</p>
+          <h1 id="story-title">Your balance<br>starts here.</h1>
+          <p class="story-copy">
+            Understand your nutrition, nourish your body, and build healthier
+            habits at your own pace.
+          </p>
+
+          <figure class="story-image">
+            <img
+              src="assets/images/hero-salad.jpg"
+              alt="A colorful bowl of fresh greens, vegetables, and fruit"
+            >
+            <figcaption>GOOD FOOD, GOOD FEELING</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="auth-panel" aria-labelledby="signin-title">
+        <div class="auth-content">
+          <p class="auth-kicker">NUTRIHEALTH ACCOUNT</p>
+          <h2 id="signin-title">Welcome back.</h2>
+          <p class="auth-intro">Sign in to continue your journey.</p>
+
+          <form class="signin-form">
+            <fieldset class="role-picker">
+              <legend class="visually-hidden">Choose your account type</legend>
+              <div class="role-options">
+                <input id="role-user" type="radio" name="role" value="user" checked>
+                <label for="role-user">User</label>
+
+                <input id="role-dietitian" type="radio" name="role" value="dietitian">
+                <label for="role-dietitian">Dietitian</label>
+
+                <input id="role-admin" type="radio" name="role" value="admin">
+                <label for="role-admin">Admin</label>
+              </div>
+            </fieldset>
+
+            <div class="form-field">
+              <label for="email">Email address</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              >
+            </div>
+
+            <div class="form-field">
+              <label for="password">Password</label>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              >
+            </div>
+
+            <div class="form-options">
+              <label class="remember-option" for="remember">
+                <input id="remember" name="remember" type="checkbox">
+                <span>Remember me</span>
+              </label>
+              <a class="form-link" href="forgot-password.html">Forgot password?</a>
+            </div>
+
+            <a id="signin-link" class="button button-primary signin-button" href="overview.html">
+              Sign in
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M5 12h14m-6-6 6 6-6 6"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </form>
+
+          <details class="dietitian-application">
+            <summary>Apply for dietitian access</summary>
+            <form class="application-form" id="dietitian-application-form">
+              <div class="form-field">
+                <label for="dietitian-type">Dietitian specialty</label>
+                <input
+                  id="dietitian-type"
+                  name="specialty"
+                  type="text"
+                  placeholder="e.g. Sports nutrition"
+                  required
+                >
+              </div>
+
+              <div class="form-field">
+                <label for="dietitian-experience">Years of experience</label>
+                <input
+                  id="dietitian-experience"
+                  name="experience"
+                  type="number"
+                  min="0"
+                  step="1"
+                  placeholder="Years"
+                  required
+                >
+              </div>
+
+              <div class="form-field">
+                <label for="dietitian-application-email">Email address</label>
+                <input
+                  id="dietitian-application-email"
+                  name="email"
+                  type="email"
+                  placeholder="you@example.com"
+                  autocomplete="email"
+                  required
+                >
+              </div>
+
+              <div class="form-field">
+                <label for="dietitian-university">Medical college or university</label>
+                <input
+                  id="dietitian-university"
+                  name="institution"
+                  type="text"
+                  placeholder="Institution name"
+                  required
+                >
+              </div>
+
+              <button class="button button-primary signin-button" type="submit">
+                Submit application
+              </button>
+              <p class="application-message" id="application-message" role="status" hidden></p>
+            </form>
+          </details>
+
+          <p class="signup-prompt">New to NutriHealth? <a class="form-link" href="register.html">Create an account</a></p>
+          <a class="back-link" href="index.html"><span aria-hidden="true">←</span> Back to home</a>
+        </div>
+      </section>
+    </main>
+    <script>
+      const signInLink = document.querySelector("#signin-link");
+      const accountRoles = document.querySelectorAll('input[name="role"]');
+
+      accountRoles.forEach((role) => {
+        role.addEventListener("change", () => {
+          if (role.value === "admin") {
+            signInLink.href = "admin.html";
+          } else if (role.value === "dietitian") {
+            signInLink.href = "Dietitian/index.html";
+          } else {
+            signInLink.href = "overview.html";
+          }
+        });
+      });
+
+      const applicationForm = document.querySelector("#dietitian-application-form");
+      const applicationMessage = document.querySelector("#application-message");
+
+      applicationForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        applicationMessage.textContent =
+          "Application details are valid. This preview does not save or send applications.";
+        applicationMessage.hidden = false;
+      });
+    </script>
+  </body>
+</html>

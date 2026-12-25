@@ -1,0 +1,416 @@
+{% extends "base.html" %}
+{% load static humanize %}
+{# This page has its own sidebar in the design, so it does not use base_dietitian.html. #}
+
+{% block title %}Client Details | NutriHealth{% endblock %}
+
+{% block main_css %}<link rel="stylesheet" href="{% static 'dietitian/CSS/client-pages.css' %}">
+    <link rel="stylesheet" href="{% static 'dietitian/CSS/team-theme.css' %}">{% endblock %}
+
+{% block body_attributes %} class="client-details-page"{% endblock %}
+
+{% block body %}
+<div class="workspace">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <a class="brand nh-brand" href="{% url 'dietitian_dashboard' %}">
+            <span class="nh-logo-mark" aria-hidden="true">♡</span>
+            <span class="nh-brand-name">NutriHealth</span>
+        </a>
+
+        <p class="sidebar-caption">Dietitian workspace</p>
+
+        <nav class="navigation">
+
+            <a href="{% url 'dietitian_dashboard' %}">Dashboard</a>
+            <a href="{% url 'clients' %}" class="active">Clients</a>
+            <a href="{% url 'dietitian_meal_plans' %}">Meal Plans</a>
+
+            <a href="{% url 'resources' %}">Resources</a>
+            <a href="{% url 'dietitian_messages' %}">Messages</a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Log out</a>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <div class="profile-toolbar">
+            <a href="{% url 'clients' %}" class="back-link">
+                ← Back to Clients
+            </a>
+        </div>
+
+        <section class="profile profile-default" id="client">
+
+            <header class="profile-hero">
+
+                <img src="{% static 'dietitian/image/clients/client.svg' %}"
+                     class="detail-photo"
+                     alt="">
+
+                <div class="hero-info">
+
+                    <p class="client-id">CLIENT {{ client.number }}</p>
+
+                    <h1>{{ client.name }}</h1>
+                    <p>{{ client.goal }}</p>
+
+                    <div class="profile-actions">
+
+                        <span class="status {% if client.has_plan %}active-status{% else %}pending-status{% endif %}">
+                            {% if client.has_plan %}Active{% else %}Pending Plan{% endif %}
+                        </span>
+
+
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- Statistics -->
+
+            <div class="stats-grid">
+
+                <article class="stat-card sage">
+                    <span>Age</span>
+                    <strong>{{ client.age|default_if_none:"—" }} <small>yrs</small></strong>
+                </article>
+
+                <article class="stat-card amber">
+                    <span>Height</span>
+                    <strong>{{ client.profile.height_cm|floatformat|default:"—" }} <small>cm</small></strong>
+                </article>
+
+                <article class="stat-card lavender">
+                    <span>Current Weight</span>
+                    <strong>{{ client.profile.weight_kg|floatformat|default:"—" }} <small>kg</small></strong>
+                </article>
+
+            </div>
+
+            <!-- Tabs -->
+
+            <div class="tab-group">
+
+                <input type="radio" name="client-tab"
+                       id="client-overview"
+                       class="overview-radio"{% if not show_meals %} checked{% endif %}>
+
+                <input type="radio" name="client-tab"
+                       id="client-weight"
+                       class="weight-radio">
+
+                <input type="radio" name="client-tab"
+                       id="client-meals"
+                       class="meals-radio"{% if show_meals %} checked{% endif %}>
+
+                <div class="tab-switch">
+
+                    <label for="client-overview">Overview</label>
+                    <label for="client-weight">Weight History</label>
+                    <label for="client-meals">Meal Logs</label>
+
+                </div>
+
+                <div class="panels">
+
+                    <!-- OVERVIEW -->
+
+                    <div class="tab-panel overview-panel">
+
+                        <div class="overview-grid">
+
+                            <article class="surface health-profile-card">
+
+                                <h2>Health Profile</h2>
+
+                                <dl class="info-list">
+
+                                    <div>
+                                        <dt>Health Goal</dt>
+                                        <dd>{{ client.profile.get_primary_goal_display|default:"Not reported" }}</dd>
+                                    </div>
+
+                                    <div>
+                                        <dt>Food Allergies</dt>
+                                        <dd>Not reported — verify</dd>
+                                    </div>
+
+                                    <div>
+                                        <dt>Medical Conditions</dt>
+                                        <dd>Not reported — verify</dd>
+                                    </div>
+
+                                    <div>
+                                        <dt>Medications</dt>
+                                        <dd>Not reported — verify</dd>
+                                    </div>
+
+                                    <div>
+                                        <dt>Meal Plan</dt>
+                                        <dd>{% if client.has_plan %}Assigned{% else %}Not Assigned{% endif %}</dd>
+                                    </div>
+
+                                </dl>
+
+                            </article>
+
+                            <!-- Dietary and Lifestyle -->
+
+                            <article class="surface lifestyle-card">
+
+                                <div class="lifestyle-heading">
+
+                                    <h2>Dietary & Lifestyle Information</h2>
+
+                                    <p>
+                                        Client-reported habits and preferences
+                                    </p>
+
+                                </div>
+
+                                <dl class="info-list">
+
+                                    <div>
+                                        <dt>Activity Level</dt>
+                                        <dd>{{ client.profile.get_activity_level_display|default:"Not reported" }}</dd>
+                                    </div>
+
+                                    <div>
+                                        <dt>Food Preferences</dt>
+                                        <dd>{{ client.profile.get_eating_style_display|default:"Not reported" }}</dd>
+                                    </div>
+
+                                    <div>
+                                        <dt>Daily Meal Frequency</dt>
+                                        <dd>{{ client.profile.get_meals_per_day_display|default:"Not reported" }}</dd>
+                                    </div>
+
+                                    <div>
+                                        <dt>Food Preparation</dt>
+                                        <dd>Not reported</dd>
+                                    </div>
+
+                                    <div>
+                                        <dt>Dietary Restrictions</dt>
+                                        <dd>Not reported — verify</dd>
+                                    </div>
+
+                                </dl>
+
+                            </article>
+
+                        </div>
+
+                    </div>
+
+                    <!-- WEIGHT HISTORY -->
+
+                    <div class="tab-panel weight-panel">
+
+                        <article class="surface">
+
+                            <div class="section-heading">
+
+                                <div>
+                                    <h2>Weight History</h2>
+                                    <p>{% if weight %}{{ weight.first.date|date:"F Y" }}{% if weight.first.date|date:"F Y" != weight.latest.date|date:"F Y" %} – {{ weight.latest.date|date:"F Y" }}{% endif %}{% else %}No weight entries yet{% endif %}</p>
+                                </div>
+
+                            </div>
+
+                            <div class="weight-trend">
+
+                                <div class="weight-summary">
+
+                                    <div>
+                                        <small>First Recorded</small>
+                                        <strong>{% if weight %}{{ weight.first.weight_kg }} kg{% else %}—{% endif %}</strong>
+                                    </div>
+
+                                    <div>
+                                        <small>Current Weight</small>
+                                        <strong>{% if weight %}{{ weight.latest.weight_kg }} kg{% else %}—{% endif %}</strong>
+                                    </div>
+
+                                    <div>
+                                        <small>Recorded Change</small>
+                                        <strong>{{ weight.change|default:"—" }}</strong>
+                                    </div>
+
+                                </div>
+
+                                {% if weight %}
+                                <div class="weight-graph"
+                                     role="img"
+                                     aria-label="{% for point in weight.graph.points %}{{ point.entry.date|date:'F j' }}: {{ point.entry.weight_kg }} kg{% if not forloop.last %}, {% endif %}{% endfor %}">
+
+                                    <div class="weight-axis">
+                                        {% for value in weight.graph.axis %}
+                                        <span>{{ value|floatformat:1 }} kg</span>
+                                        {% endfor %}
+                                    </div>
+
+                                    <div class="weight-plot"
+                                         style="{{ weight.graph.style }}">
+
+                                        {% if weight.graph.points|length > 1 %}
+                                        <div class="graph-area"></div>
+                                        <div class="graph-line"></div>
+                                        {% endif %}
+
+                                        {% for point in weight.graph.points %}
+                                        <div class="graph-point point-{{ point.name }}">
+                                            <b>{{ point.entry.weight_kg }}</b>
+                                        </div>
+                                        {% endfor %}
+
+                                        {% for point in weight.graph.points %}
+                                        <span class="graph-date date-{{ point.name }}">{{ point.entry.date|date:"M j" }}</span>
+                                        {% endfor %}
+
+                                    </div>
+
+                                </div>
+                                {% endif %}
+
+                                <p class="graph-note">
+                                    Client-reported weight records.
+                                </p>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                    <!-- MEAL LOGS -->
+
+                    <div class="tab-panel meals-panel">
+
+                        <article class="surface">
+
+                            <div class="section-heading">
+
+                                <div>
+                                    <h2>Recent Meal Logs</h2>
+                                    <p>{{ day|date:"j F Y" }}</p>
+                                </div>
+
+                                <span class="total-badge">{{ meal_rows|length }} Record{{ meal_rows|pluralize }}</span>
+
+                            </div>
+
+                            <p class="log-source">
+                                Food logged by this client: {{ total_calories|intcomma }} kcal in total.
+                            </p>
+
+                            <section class="daily-limit-panel" aria-labelledby="client-limit-heading">
+                                <div class="daily-limit-heading">
+                                    <div>
+                                        <p class="daily-limit-eyebrow">DIETITIAN SETTING</p>
+                                        <h3 id="client-limit-heading">Daily calorie limit</h3>
+                                        <p>Record a calorie limit for this client and date.</p>
+                                    </div>
+                                </div>
+                                <form class="daily-limit-form" action="{% url 'save_calorie_limit' client.user.id %}" method="post">
+                                    {% csrf_token %}
+                                    <label>
+                                        <span>Date</span>
+                                        <input type="date" name="limit-date" value="{{ day|date:'Y-m-d' }}" min="2000-01-01" required>
+                                    </label>
+                                    <label>
+                                        <span>Limit (kcal)</span>
+                                        <input type="number" name="limit-calories" min="1" max="10000" step="1" placeholder="e.g. 1,800" value="{{ limit.calories }}" required>
+                                    </label>
+                                    <button type="submit">Save daily limit</button>
+                                </form>
+                                {% if messages %}
+                                <p class="daily-limit-status" role="status" aria-live="polite" data-state="error">{% for message in messages %}{{ message }} {% endfor %}</p>
+                                {% elif limit %}
+                                <p class="daily-limit-status" role="status" aria-live="polite" data-state="saved">Recorded limit: {{ limit.calories|intcomma }} kcal for {{ day|date:"F j, Y" }}.</p>
+                                {% else %}
+                                <p class="daily-limit-status" role="status" aria-live="polite">No calorie limit recorded for {{ day|date:"F j, Y" }}.</p>
+                                {% endif %}
+                                <p class="daily-limit-note">The client sees this limit on their dashboard.</p>
+                            </section>
+
+                            <div class="meal-list">
+
+                                {% for row in meal_rows %}
+                                <article class="meal-row">
+
+                                    <img src="{% static row.image %}"
+                                         class="meal-photo"
+                                         alt="">
+
+                                    <div class="meal-info">
+                                        <span class="meal-tag {{ row.colour }}">
+                                            {{ row.label }}
+                                        </span>
+
+                                        <h3>{{ row.names }}</h3>
+                                        <small>Client-reported meal · {{ row.calories|intcomma }} kcal</small>
+                                    </div>
+
+                                    <time datetime="{{ row.eaten_at|date:'H:i' }}">{{ row.eaten_at|date:"g:i A" }}</time>
+
+                                </article>
+                                {% empty %}
+                                <p class="log-source">No meals logged on this day.</p>
+                                {% endfor %}
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="page-footer">
+            NutriHealth
+        </footer>
+
+    </main>
+
+</div>
+{% include "tracker/includes/logout_form.html" %}
+
+<script>
+    // Choosing another date opens the meals and the calorie limit of that date.
+    const dateInput = document.querySelector('[name="limit-date"]');
+    const caloriesInput = document.querySelector('[name="limit-calories"]');
+    let timer;
+
+    dateInput.addEventListener("change", () => {
+        // The old limit does not belong to the new date.
+        caloriesInput.value = "";
+        clearTimeout(timer);
+        // Wait a moment, so the user can finish typing the date.
+        timer = setTimeout(() => {
+            if (dateInput.checkValidity()) {
+                window.location.search = "?date=" + dateInput.value;
+            }
+        }, 800);
+    });
+
+    // Do not leave the page while the user types a limit.
+    caloriesInput.addEventListener("input", () => clearTimeout(timer));
+</script>
+{% endblock %}

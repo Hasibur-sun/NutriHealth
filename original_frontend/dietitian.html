@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="View your assigned dietitian and explore nutrition professionals in NutriHealth."
+    >
+    <title>My dietitian — NutriHealth</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="dietitian.css">
+  </head>
+  <body class="dashboard-page dietitian-page">
+    <div class="dashboard-shell">
+      <aside class="sidebar" aria-label="Dashboard sidebar">
+        <a class="brand sidebar-brand" href="index.html" aria-label="NutriHealth home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M20.8 8.8c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10a4.7 4.7 0 0 1 8.8-2.3 4.7 4.7 0 0 1 8.8 2.3Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span>NutriHealth</span>
+        </a>
+        <p class="sidebar-tagline">Find your balance.</p>
+
+        <nav class="sidebar-nav" aria-label="Dashboard navigation">
+          <a class="sidebar-link" href="overview.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+            </svg>
+            <span>Overview</span>
+          </a>
+          <a class="sidebar-link" href="meals.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M17 3v18m0-18c2 2 3 5 3 8h-3" />
+            </svg>
+            <span>My meals</span>
+          </a>
+          <a class="sidebar-link" href="habits.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 11 12 14 21 4" />
+              <path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10" />
+            </svg>
+            <span>Daily habits</span>
+          </a>
+          <a class="sidebar-link" href="meal-plans.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5h16v14H4zM8 9h8M8 13h5" />
+            </svg>
+            <span>Meal plans</span>
+          </a>
+          <a class="sidebar-link is-active" href="#assigned-dietitian" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21a8 8 0 0 1 16 0" />
+            </svg>
+            <span>My dietitian</span>
+          </a>
+          <a class="sidebar-link" href="messages.html#sarah">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5h16v11H9l-5 4V5Z" />
+              <path d="M8 9h8m-8 4h5" />
+            </svg>
+            <span>Messages</span>
+          </a>
+          <a class="sidebar-link" href="recipes-guides.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z" />
+              <path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8m-8 4h6" />
+            </svg>
+            <span>Recipes &amp; Guides</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="workspace-card">
+            <span class="workspace-dot" aria-hidden="true"></span>
+            <span>
+              <strong>User workspace</strong>
+              <small>Personal account</small>
+            </span>
+          </div>
+          <a class="logout-link" href="login.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10 17l5-5-5-5m5 5H3" />
+              <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" />
+            </svg>
+            <span>Log out</span>
+          </a>
+        </div>
+      </aside>
+
+      <div class="dashboard-main">
+        <header class="dashboard-topbar">
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-4-4" />
+            </svg>
+            <input type="search" placeholder="Search dietitians" aria-label="Search dietitians">
+          </label>
+
+          <div class="topbar-actions">
+            <a class="icon-button has-notifications" href="#notifications" aria-label="Open notifications">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+                <path d="M10 21h4" />
+              </svg>
+            </a>
+            <a class="user-pill" href="user-profile.html" aria-label="Your profile">
+              <span class="user-avatar" aria-hidden="true">U</span>
+              <span class="user-name">User</span>
+              <svg class="chevron-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m7 10 5 5 5-5" />
+              </svg>
+            </a>
+          </div>
+        </header>
+
+        <main class="dietitian-content" id="assigned-dietitian">
+          <section class="dietitian-intro" aria-labelledby="dietitian-page-title">
+            <div>
+              <p class="dashboard-eyebrow">PERSONAL NUTRITION SUPPORT</p>
+              <h1 id="dietitian-page-title">Guidance that fits your life.</h1>
+              <p class="welcome-copy">
+                See your assigned dietitian and explore other nutrition professionals.
+              </p>
+              <div class="intro-links">
+                <a href="#assigned-profile" class="is-current">Your dietitian</a>
+                <a href="#dietitian-directory">Explore directory</a>
+              </div>
+            </div>
+            <aside class="dietitian-spotlight" aria-label="Your dietitian, Dr. Sarah Ahmed">
+              <img class="spotlight-portrait" src="assets/images/dietitian-sarah.jpg" alt="Portrait of Dr. Sarah Ahmed">
+              <div class="spotlight-caption">
+                <span>YOUR CURRENT DIETITIAN</span>
+                <strong>Dr. Sarah Ahmed</strong>
+              </div>
+            </aside>
+          </section>
+
+          <section class="assigned-section" id="assigned-profile" aria-labelledby="assigned-title">
+            <div class="section-heading-row">
+              <div>
+                <p class="section-eyebrow">01 / YOUR DIETITIAN</p>
+                <h2 id="assigned-title">Your care, your pace.</h2>
+              </div>
+              <span class="sample-badge">Sample profile</span>
+            </div>
+
+            <article class="assigned-card dashboard-card">
+              <div class="assigned-portrait" aria-hidden="true">
+                <img src="assets/images/dietitian-sarah.jpg" alt="">
+                <span class="assigned-ribbon">ASSIGNED</span>
+              </div>
+
+              <div class="assigned-info">
+                <div class="profile-kicker">
+                  <span>LICENSED DIETITIAN · SAMPLE DATA</span>
+                  <span class="assigned-status"><span aria-hidden="true"></span> Currently assigned</span>
+                </div>
+                <h3>Dr. Sarah Ahmed, PhD</h3>
+                <p class="profile-subtitle">Clinical nutrition &amp; weight management · 8 years' experience</p>
+                <p class="profile-quote">
+                  “Helping people build balanced routines with practical, personalized nutrition guidance.”
+                </p>
+                <div class="specialty-tags" aria-label="Specialties">
+                  <span>Clinical nutrition</span>
+                  <span>Meal planning</span>
+                  <span>Healthy habits</span>
+                </div>
+
+                <details class="profile-details">
+                  <summary>View full profile</summary>
+                  <div class="profile-details-content">
+                    <p>
+                      Dr. Sarah focuses on flexible meal planning and sustainable daily routines.
+                      Her approach supports clients in making changes that work with their lifestyle.
+                    </p>
+                    <dl>
+                      <div><dt>Credentials</dt><dd>Registered dietitian · sample profile</dd></div>
+                      <div><dt>Languages</dt><dd>English, Bengali</dd></div>
+                      <div><dt>Consultation</dt><dd>Online appointments available</dd></div>
+                    </dl>
+                  </div>
+                </details>
+
+                <div class="profile-actions">
+                  <a class="button button-primary" href="messages.html#sarah">Message dietitian</a>
+                  <a class="button button-outline" href="meal-plans.html">View meal plans</a>
+                </div>
+              </div>
+              <footer class="assigned-footer">
+                <span>Next consultation <strong>Tuesday · 2:00 PM</strong></span>
+                <a href="#dietitian-directory">Explore other dietitians <span aria-hidden="true">→</span></a>
+              </footer>
+            </article>
+          </section>
+
+          <section class="directory-section" id="dietitian-directory" aria-labelledby="directory-title">
+            <div class="section-heading-row">
+              <div>
+                <p class="section-eyebrow">02 / FIND YOUR EXPERT</p>
+                <h2 id="directory-title">Explore dietitians.</h2>
+                <p class="directory-description">Browse sample profiles by specialty and approach.</p>
+              </div>
+              <span class="directory-count">3 SAMPLE PROFILES</span>
+            </div>
+
+            <div class="directory-filters">
+              <label class="directory-search">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m20 20-4-4" />
+                </svg>
+                <input type="search" placeholder="Search name or specialty" aria-label="Search dietitians by name or specialty">
+              </label>
+              <label>
+                <span class="visually-hidden">Filter by specialty</span>
+                <select aria-label="Filter by specialty">
+                  <option>All specialties</option>
+                  <option>Clinical nutrition</option>
+                  <option>Sports nutrition</option>
+                  <option>Plant-based nutrition</option>
+                </select>
+              </label>
+              <label>
+                <span class="visually-hidden">Sort dietitians</span>
+                <select aria-label="Sort dietitians">
+                  <option>Sort: Recommended</option>
+                  <option>Most experience</option>
+                  <option>Available soonest</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="dietitian-grid">
+              <article class="provider-card dashboard-card" id="profile-marcus">
+                <div class="provider-topline">
+                  <span>SPORTS NUTRITION</span>
+                  <span class="verified-label">SAMPLE PROFILE</span>
+                </div>
+                <div class="provider-main">
+                  <div class="provider-portrait portrait-marcus" aria-hidden="true">
+                    <img src="assets/images/dietitian-marcus.jpg" alt="">
+                  </div>
+                  <div class="provider-copy">
+                    <h3>Marcus Vance, RD</h3>
+                    <p class="provider-credentials">10 years' experience</p>
+                    <p>Sports nutrition and active-lifestyle meal planning.</p>
+                    <span class="availability"><span aria-hidden="true"></span> Accepting clients</span>
+                  </div>
+                </div>
+                <details class="provider-profile">
+                  <summary>View profile</summary>
+                  <div class="provider-profile-copy">
+                    <p>Supports active clients with practical fueling strategies and flexible meal routines.</p>
+                    <span>Focus areas: sports nutrition, performance, hydration</span>
+                    <a class="provider-message-link" href="messages.html#marcus">Message Marcus</a>
+                  </div>
+                </details>
+                <div class="provider-actions">
+                  <a class="button button-outline" href="messages.html#marcus">Message</a>
+                  <button class="button button-primary" type="button">Select dietitian</button>
+                </div>
+              </article>
+
+              <article class="provider-card dashboard-card" id="profile-elena">
+                <div class="provider-topline">
+                  <span>METABOLIC HEALTH</span>
+                  <span class="verified-label">SAMPLE PROFILE</span>
+                </div>
+                <div class="provider-main">
+                  <div class="provider-portrait portrait-elena" aria-hidden="true">
+                    <img src="assets/images/dietitian-elena.jpg" alt="">
+                  </div>
+                  <div class="provider-copy">
+                    <h3>Dr. Elena Rostova, RD</h3>
+                    <p class="provider-credentials">12 years' experience</p>
+                    <p>Clinical nutrition with a focus on sustainable daily habits.</p>
+                    <span class="availability"><span aria-hidden="true"></span> Consultations available</span>
+                  </div>
+                </div>
+                <details class="provider-profile">
+                  <summary>View profile</summary>
+                  <div class="provider-profile-copy">
+                    <p>Helps clients set realistic nutrition goals and build consistent routines over time.</p>
+                    <span>Focus areas: clinical nutrition, habit coaching, meal planning</span>
+                    <a class="provider-message-link" href="messages.html#elena">Message Elena</a>
+                  </div>
+                </details>
+                <div class="provider-actions">
+                  <a class="button button-outline" href="messages.html#elena">Message</a>
+                  <button class="button button-primary" type="button">Select dietitian</button>
+                </div>
+              </article>
+
+              <article class="provider-card dashboard-card" id="profile-julian">
+                <div class="provider-topline">
+                  <span>PLANT-BASED NUTRITION</span>
+                  <span class="verified-label">SAMPLE PROFILE</span>
+                </div>
+                <div class="provider-main">
+                  <div class="provider-portrait portrait-julian" aria-hidden="true">
+                    <img src="assets/images/dietitian-julian.jpg" alt="">
+                  </div>
+                  <div class="provider-copy">
+                    <h3>Julian Chen, MS, RD</h3>
+                    <p class="provider-credentials">7 years' experience</p>
+                    <p>Plant-forward nutrition and practical food planning.</p>
+                    <span class="availability"><span aria-hidden="true"></span> Accepting clients</span>
+                  </div>
+                </div>
+                <details class="provider-profile">
+                  <summary>View profile</summary>
+                  <div class="provider-profile-copy">
+                    <p>Offers flexible plant-forward ideas designed to fit a range of schedules and preferences.</p>
+                    <span>Focus areas: plant-based nutrition, everyday meals, food variety</span>
+                    <a class="provider-message-link" href="messages.html#julian">Message Julian</a>
+                  </div>
+                </details>
+                <div class="provider-actions">
+                  <a class="button button-outline" href="messages.html#julian">Message</a>
+                  <button class="button button-primary" type="button">Select dietitian</button>
+                </div>
+              </article>
+            </div>
+            <p class="directory-disclaimer">Directory information is sample content for this frontend preview.</p>
+          </section>
+        </main>
+      </div>
+    </div>
+    <section class="notification-overlay" id="notifications" aria-label="Notifications">
+      <a class="notification-overlay-backdrop" href="#" aria-label="Close notifications"></a>
+      <aside class="notification-popover" role="dialog" aria-modal="true" aria-labelledby="notification-title" tabindex="-1">
+        <header class="notification-heading">
+          <div><p class="section-eyebrow">YOUR DAILY CHECK-IN</p><h2 id="notification-title">Notifications</h2></div>
+          <a class="notification-close" href="#" aria-label="Close notifications">×</a>
+        </header>
+        <p class="notification-count">3 reminders for your routine</p>
+        <ul class="notification-list">
+          <li class="notification-item">
+            <span class="notification-symbol water-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3s6 7 6 12a6 6 0 0 1-12 0c0-5 6-12 6-12Z"/><path d="M9 16a3 3 0 0 0 3 3"/></svg></span>
+            <div><strong>Time for a water break</strong><p>A gentle reminder to pause and hydrate.</p><small>Today · 10:30 AM</small><a href="habits.html#hydration">View daily habits <span aria-hidden="true">→</span></a></div>
+          </li>
+          <li class="notification-item">
+            <span class="notification-symbol meal-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M17 3v18m0-18c2 2 3 5 3 8h-3"/></svg></span>
+            <div><strong>Log your evening meal</strong><p>Your meal diary is ready when you are.</p><small>Today · 6:00 PM</small><a href="meals.html#meal-logger">Log a meal <span aria-hidden="true">→</span></a></div>
+          </li>
+          <li class="notification-item">
+            <span class="notification-symbol meeting-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 4h2m4 0h2m-8 3h2"/></svg></span>
+            <div><strong>Dietitian check-in coming up</strong><p>Meet with Dr. Sarah Ahmed to review your routine.</p><small>Tuesday · 2:00 PM</small><a href="#assigned-profile">View your dietitian <span aria-hidden="true">→</span></a></div>
+          </li>
+        </ul>
+        <p class="notification-footnote">These are sample reminders. Notification scheduling is not connected.</p>
+      </aside>
+    </section>
+  </body>
+</html>

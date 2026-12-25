@@ -1,0 +1,364 @@
+{% extends "base.html" %}
+{% load static %}
+{# This page has its own sidebar in the design, so it does not use base_dietitian.html. #}
+{# The original CSS hides the client and the editor until a client is chosen with a #}
+{# link such as #nusrat. Here Django chooses the client, so they use display: block. #}
+
+{% block title %}Create Meal Plan | NutriHealth{% endblock %}
+
+{% block main_css %}<link rel="stylesheet" href="{% static 'dietitian/CSS/meal-plans.css' %}">{% endblock %}
+
+{% block body %}
+<div class="mp-workspace">
+
+    <aside class="mp-sidebar">
+
+        <a href="{% url 'dietitian_dashboard' %}" class="mp-brand">
+            <span class="mp-logo">♡</span>
+            NutriHealth
+        </a>
+
+        <p class="mp-caption">Dietitian workspace</p>
+
+        <nav class="mp-nav">
+            <a href="{% url 'dietitian_dashboard' %}">Dashboard</a>
+            <a href="{% url 'clients' %}">Clients</a>
+            <a href="{% url 'dietitian_meal_plans' %}" class="active">Meal Plans</a>
+
+            <a href="{% url 'resources' %}">Resources</a>
+            <a href="{% url 'dietitian_messages' %}">Messages</a>
+        </nav>
+
+    </aside>
+
+    <main class="mp-main">
+
+        <header class="mp-page-header">
+
+            <a href="{% url 'dietitian_meal_plans' %}" class="mp-back">
+                ← Back to Meal Plans
+            </a>
+
+            <h1>Create Meal Plan</h1>
+
+        </header>
+
+        <section class="mp-client mp-card" id="client" style="display: block">
+
+            <div class="mp-client-hero">
+
+                <img src="{% static 'dietitian/image/clients/client.svg' %}"
+                    alt="">
+
+                <div>
+                    <small>Client {{ client.number }}</small>
+                    <h2>{{ client.name }}</h2>
+                    <p>{{ client.goal }}</p>
+                </div>
+
+                <a href="{% url 'client_details' client.user.id %}"
+                class="mp-view-client"
+                target="_blank"
+                rel="noopener">
+                    View Client Details ↗
+                </a>
+
+            </div>
+
+            <div class="mp-vitals">
+
+                <div class="mint">
+                    <span>Age</span>
+                    <strong>{{ client.age|default_if_none:"—" }} <small>yrs</small></strong>
+                </div>
+
+                <div class="blue">
+                    <span>Height</span>
+                    <strong>{{ client.profile.height_cm|floatformat|default:"—" }} <small>cm</small></strong>
+                </div>
+
+                <div class="lavender">
+                    <span>Current Weight</span>
+                    <strong>{{ client.profile.weight_kg|floatformat|default:"—" }} <small>kg</small></strong>
+                </div>
+
+            </div>
+
+            <h3>Health Information</h3>
+
+            <dl class="mp-health">
+
+                <div>
+                    <dt>Health Goal</dt>
+                    <dd>{{ client.profile.get_primary_goal_display|default:"Not reported" }}</dd>
+                </div>
+
+                <div>
+                    <dt>Activity Level</dt>
+                    <dd>{{ client.profile.get_activity_level_display|default:"Not reported" }}</dd>
+                </div>
+
+                <div>
+                    <dt>Food Preferences</dt>
+                    <dd>{{ client.profile.get_eating_style_display|default:"Not reported" }}</dd>
+                </div>
+
+                <div>
+                    <dt>Food Allergies</dt>
+                    <dd class="mp-warning">Not reported</dd>
+                </div>
+
+                <div>
+                    <dt>Medical Conditions</dt>
+                    <dd>Not reported</dd>
+                </div>
+
+                <div>
+                    <dt>Medications</dt>
+                    <dd>Not reported</dd>
+                </div>
+
+                <div>
+                    <dt>Current Meal Plan</dt>
+                    <dd>{% if current_plan %}{{ current_plan.get_status_display }}{% else %}Not assigned{% endif %}</dd>
+                </div>
+
+            </dl>
+
+            <details class="mp-history">
+
+                <summary>Weight History</summary>
+
+                {% if weight %}
+                <div class="mp-weight-records">
+                    {% for point in weight.graph.points %}
+                    <div><small>{{ point.entry.date|date:"M j" }}</small><strong>{{ point.entry.weight_kg }} kg</strong></div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p>No weight entries yet.</p>
+                {% endif %}
+
+            </details>
+
+            <details class="mp-history">
+
+                <summary>Recent Meal Logs</summary>
+
+                {% for meal in recent_meals %}
+                <p>{{ meal.get_meal_type_display }} — {% for item in meal.mealitem_set.all %}{{ item.food.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+                {% empty %}
+                <p>No meals logged yet.</p>
+                {% endfor %}
+
+            </details>
+
+        </section>
+
+        <!-- WEEKLY MEAL PLAN EDITOR -->
+        <section class="mp-editor" style="display: block">
+
+            <form action="{% url 'plan_builder' client.user.id %}" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="plan_id" value="{{ plan_id }}">
+            {# This button stops the Enter key from saving the plan by accident. #}
+            <button type="submit" hidden disabled></button>
+
+            <!-- Page modes -->
+
+            <input type="radio" name="view" id="view-edit"
+                   class="mp-control"{% if not saved %} checked{% endif %}>
+
+            <input type="radio" name="view" id="view-draft"
+                   class="mp-control"{% if saved and plan.status == "draft" %} checked{% endif %}>
+
+            <input type="radio" name="view" id="view-review"
+                   class="mp-control"{% if saved and plan.status == "published" %} checked{% endif %}>
+
+
+            <div class="mp-card mp-content">
+
+                <div class="mp-edit-heading">
+
+                    <h2>Weekly Meal Schedule</h2>
+                    <p>Select foods for each day.</p>
+                    {% for error in errors %}
+                    <p><span class="mp-badge amber" role="alert">{{ error }}</span></p>
+                    {% endfor %}
+
+                </div>
+
+                <div class="mp-draft-heading">
+
+                    <h2>Draft Preview</h2>
+                    <span class="mp-badge amber">Saved as draft</span>
+
+                </div>
+
+                <div class="mp-review-heading">
+
+                    <h2>Review Meal Plan</h2>
+                    <span class="mp-badge blue">Published</span>
+
+                </div>
+
+                <div class="mp-plan-title">
+
+                    <strong>
+                        {{ client.name }} — Weekly Nutrition Plan
+                    </strong>
+                </div>
+
+                <div class="mp-date">
+                    <label for="start-date">Start Date</label>
+                    <input type="date" id="start-date" name="start_date"
+                           value="{{ start_value }}" required>
+                </div>
+
+
+                <!-- DAY SELECTOR -->
+
+                <input type="radio" name="day" id="day1"
+                       class="mp-control" checked>
+
+                <input type="radio" name="day" id="day2"
+                       class="mp-control">
+
+                <input type="radio" name="day" id="day3"
+                       class="mp-control">
+
+                <input type="radio" name="day" id="day4"
+                       class="mp-control">
+
+                <input type="radio" name="day" id="day5"
+                       class="mp-control">
+
+                <input type="radio" name="day" id="day6"
+                       class="mp-control">
+
+                <input type="radio" name="day" id="day7"
+                       class="mp-control">
+
+                <div class="mp-days">
+
+                    <label for="day1">Day 1</label>
+                    <label for="day2">Day 2</label>
+                    <label for="day3">Day 3</label>
+                    <label for="day4">Day 4</label>
+                    <label for="day5">Day 5</label>
+                    <label for="day6">Day 6</label>
+                    <label for="day7">Day 7</label>
+
+                </div>
+
+
+                {% for day in days %}
+                <!-- DAY {{ day.number }} -->
+                <section class="mp-day d{{ day.number }}">
+
+                    <h3>Day {{ day.number }}</h3>
+
+                    <div class="mp-meal-grid">
+
+                        {% for meal in day.meals %}
+                        <article class="mp-meal {{ meal.type }}">
+                            <h4>{{ meal.heading }}</h4>
+                            {% for recipe in meal.recipes %}
+                            <label class="food" style="--photo: url('{{ recipe.get_image_url }}'); --kcal: {{ recipe.calories }}; --portion: &quot;{{ recipe.serving }}&quot;">
+                                <input type="checkbox" name="{{ meal.name }}" value="{{ recipe.id }}"{% if recipe.id in meal.chosen %} checked{% endif %}>
+                                <span>{{ recipe.title }}</span>
+                            </label>
+                            {% endfor %}
+                        </article>
+                        {% endfor %}
+
+                    </div>
+
+                    <div class="mp-total">
+                        <span>Day {{ day.number }} — Selected calorie total</span>
+                        <strong></strong>
+                    </div>
+
+                </section>
+                {% endfor %}
+
+                <!-- NOTES -->
+
+                <div class="mp-notes">
+
+                    <label for="notes">Dietitian Notes</label>
+
+                    <textarea id="notes" name="notes"
+                              rows="4"
+                              placeholder="Add preparation instructions or dietary notes...">{{ notes }}</textarea>
+
+                    <small>
+                        Calorie values are for one serving of each recipe.
+                    </small>
+
+                </div>
+
+                <!-- ACTIONS -->
+
+                <div class="mp-actions edit-actions">
+
+                    <button type="submit" name="action" value="draft"
+                            class="mp-btn mp-outline"
+                            style="font-family: inherit; line-height: inherit; cursor: pointer">Save Draft</button>
+
+                    <button type="submit" name="action" value="publish"
+                            class="mp-btn"
+                            style="font-family: inherit; line-height: inherit; cursor: pointer">Review &amp; Assign →</button>
+
+                </div>
+
+                <div class="mp-actions preview-actions">
+
+                    <label for="view-edit"
+                           class="mp-btn mp-outline">
+                        ← Continue Editing
+                    </label>
+
+                    <a href="{% url 'dietitian_meal_plans' %}"
+                       class="mp-btn">
+                        Back to Meal Plans
+                    </a>
+
+                </div>
+
+            </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+    // Choosing another start date opens the plan of that date, if nothing was changed yet.
+    const planForm = document.querySelector(".mp-editor form");
+    const startDate = document.getElementById("start-date");
+    let hasChanges = {% if errors %}true{% else %}false{% endif %};
+    let timer;
+
+    planForm.addEventListener("input", (event) => {
+        const isTab = event.target.name === "day" || event.target.name === "view";
+        if (event.target !== startDate && !isTab) {
+            hasChanges = true;
+            clearTimeout(timer);
+        }
+    });
+
+    startDate.addEventListener("change", () => {
+        clearTimeout(timer);
+        // Wait a moment, so the user can finish typing the date.
+        timer = setTimeout(() => {
+            if (!hasChanges && startDate.value >= "2000-01-01") {
+                window.location.search = "?start=" + startDate.value;
+            }
+        }, 800);
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,85 @@
+{% extends "base_profile.html" %}
+{% load static %}
+
+{% block meta %}<meta
+      name="description"
+      content="Choose a personal wellness goal and the healthy habits you want to focus on."
+    >{% endblock %}
+
+{% block title %}Your balance — NutriHealth{% endblock %}
+
+{% block content %}
+    <main class="profile-layout">
+      <section class="profile-intro" aria-labelledby="profile-title">
+        <div class="profile-intro-content">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR BALANCE</p>
+          <h1 id="profile-title">Make it<br>your own.</h1>
+          <p class="profile-description">
+            Set a goal and choose the habits you would like to build, at your own pace.
+          </p>
+        </div>
+      </section>
+
+      <section class="profile-form-section" aria-labelledby="goals-title">
+        <form class="metrics-card" method="post">
+          {% csrf_token %}
+          <div class="metrics-heading">
+            <h2 id="goals-title">Your goals</h2>
+            <span>STEP 03</span>
+          </div>
+
+          <fieldset class="choice-fieldset">
+            <legend>What is your primary goal?</legend>
+            <div class="choice-grid goal-grid">
+              <div class="choice-option">
+                <input id="goal-lose" name="primary_goal" type="radio" value="lose-weight" required {% if form.primary_goal.value == "lose-weight" %}checked{% endif %}>
+                <label for="goal-lose"><strong>Lose weight</strong></label>
+              </div>
+              <div class="choice-option">
+                <input id="goal-maintain" name="primary_goal" type="radio" value="maintain" {% if form.primary_goal.value == "maintain" %}checked{% endif %}>
+                <label for="goal-maintain"><strong>Maintain weight</strong></label>
+              </div>
+              <div class="choice-option">
+                <input id="goal-gain" name="primary_goal" type="radio" value="gain-weight" {% if form.primary_goal.value == "gain-weight" %}checked{% endif %}>
+                <label for="goal-gain"><strong>Gain weight</strong></label>
+              </div>
+              <div class="choice-option">
+                <input id="goal-habits" name="primary_goal" type="radio" value="healthier-habits" {% if form.primary_goal.value == "healthier-habits" %}checked{% endif %}>
+                <label for="goal-habits"><strong>Build healthier habits</strong></label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="choice-fieldset habit-fieldset">
+            <legend>Habits to focus on <span>(choose any)</span></legend>
+            <div class="choice-grid habit-grid">
+              <div class="choice-option">
+                <input id="habit-balanced-meals" name="focus_balanced_meals" type="checkbox" {% if form.focus_balanced_meals.value %}checked{% endif %}>
+                <label for="habit-balanced-meals"><strong>Balanced meals</strong></label>
+              </div>
+              <div class="choice-option">
+                <input id="habit-water" name="focus_water" type="checkbox" {% if form.focus_water.value %}checked{% endif %}>
+                <label for="habit-water"><strong>Drink more water</strong></label>
+              </div>
+              <div class="choice-option">
+                <input id="habit-regular-meals" name="focus_regular_meals" type="checkbox" {% if form.focus_regular_meals.value %}checked{% endif %}>
+                <label for="habit-regular-meals"><strong>Eat regularly</strong></label>
+              </div>
+              <div class="choice-option">
+                <input id="habit-track-meals" name="focus_track_meals" type="checkbox" {% if form.focus_track_meals.value %}checked{% endif %}>
+                <label for="habit-track-meals"><strong>Track my meals</strong></label>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="metrics-actions">
+            <a class="button button-outline" href="{% url 'profile_step_2' %}">Back</a>
+            <button class="button button-primary" type="submit" style="font-family: inherit; line-height: inherit; cursor: pointer">Finish setup</button>
+          </div>
+          <button id="save-and-exit-button" type="submit" name="save_and_exit" formnovalidate hidden>Save and exit</button>
+          {% include "tracker/includes/form_errors.html" %}
+        </form>
+      </section>
+    </main>
+  
+{% endblock %}

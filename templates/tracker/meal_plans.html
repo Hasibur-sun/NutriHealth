@@ -1,0 +1,259 @@
+{% extends "base_user.html" %}
+{% load static humanize %}
+
+{% block meta %}<meta
+      name="description"
+      content="View your weekly meal plan and recipes from dietitians in NutriHealth."
+    >{% endblock %}
+
+{% block title %}Meal plans — NutriHealth{% endblock %}
+
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/meal-plans.css' %}">{% endblock %}
+
+{% block body_attributes %} class="dashboard-page meal-plans-page"{% endblock %}
+
+{% block content %}
+        <main class="meal-plans-content" id="meal-plans">
+          <section class="plans-hero" aria-labelledby="plans-title">
+            <div>
+              <p class="dashboard-eyebrow">YOUR PERSONAL MEAL PLAN</p>
+              <h1 id="plans-title">The art of eating well.</h1>
+              <p class="welcome-copy">
+                Thoughtfully planned meals, useful recipes, and guidance from your dietitian.
+              </p>
+              <div class="plans-hero-actions">
+                <a class="button button-primary" href="#daily-plan">View this week's plan</a>
+                <a class="small-link" href="#recipe-explorer">Explore recipes <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+            <aside class="plan-cover">
+              <div class="cover-art" aria-hidden="true">
+                <img src="{% static 'images/meal-grain-bowl.jpg' %}" alt="">
+              </div>
+              <div class="cover-caption">
+                <span>PLATE 01 · CURATED BALANCE</span>
+                <span>WEEKLY PLAN</span>
+              </div>
+            </aside>
+          </section>
+
+          <section class="current-plan-card dashboard-card" aria-labelledby="current-plan-title">
+            <div class="plan-section-line">
+              <p class="section-eyebrow">01 / CURRENT PLAN</p>
+              <nav class="plan-tabs" aria-label="Plan sections">
+                <a class="is-current" href="#current-plan">Current plan</a>
+                <a href="#previous-plans">Previous plans</a>
+              </nav>
+            </div>
+            <div class="plan-overview" id="current-plan">
+              <div class="plan-overview-item plan-name">
+                <span class="field-label">PLAN NAME</span>
+                <h2 id="current-plan-title">{% if plan %}Weekly nutrition plan{% else %}No plan yet{% endif %}</h2>
+                <span class="plan-subtitle">{% if plan %}Made for you by your dietitian{% else %}Your dietitian has not published a plan{% endif %}</span>
+              </div>
+              <div class="plan-overview-item">
+                <span class="field-label">PREPARED BY</span>
+                <strong class="plan-dietitian">{% if plan %}{{ plan.get_author }}{% else %}—{% endif %}</strong>
+                <a class="small-link" href="#recipe-explorer">View dietitian recipes <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="plan-overview-item">
+                <span class="field-label">DURATION</span>
+                <strong>{% if plan %}7 days{% else %}—{% endif %}</strong>
+                {% if plan %}<small>{{ plan.start_date|date:"j M" }} – {{ plan.get_end_date|date:"j M Y" }}</small>{% endif %}
+              </div>
+              <div class="plan-overview-item plan-calories">
+                <span class="field-label">DAILY ENERGY</span>
+                <strong>{% if plan %}{{ average_calories|intcomma }}{% else %}—{% endif %} <small>kcal / day</small></strong>
+              </div>
+              <div class="plan-overview-item">
+                <span class="field-label">STATUS</span>
+                <span class="status-pill">{% if not plan %}No plan yet{% elif plan.start_date > today %}Upcoming{% elif plan.get_end_date < today %}Completed{% else %}Active{% endif %}</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="weekly-plan-section" aria-labelledby="week-title">
+            <div class="section-heading-row">
+              <div>
+                <p class="section-eyebrow">02 / YOUR WEEK</p>
+                <h2 id="week-title">A week on your plate.</h2>
+              </div>
+              <span class="week-cycle">WEEK {{ dates.0.date|date:"W · o" }}</span>
+            </div>
+            <nav class="week-days" aria-label="Days in the meal plan">
+              {% for date in dates %}
+              <a{% if date.number == day.number %} class="is-today" aria-current="date"{% endif %} href="{% if plan %}?plan={{ plan.id }}&amp;day={{ date.number }}{% else %}?day={{ date.number }}{% endif %}#daily-plan"><span>{{ date.date|date:"D"|upper }}</span><strong>{{ date.date|date:"j" }}</strong><small>{% if date.date == today %}TODAY{% else %}{{ date.date|date:"M"|upper }}{% endif %}</small></a>
+              {% endfor %}
+            </nav>
+          </section>
+
+          <div class="daily-plan-layout" id="daily-plan">
+            <section class="daily-menu dashboard-card" aria-labelledby="daily-menu-title">
+              <div class="daily-menu-heading">
+                <div>
+                  <p class="section-eyebrow">03 / YOUR DAILY SELECTION</p>
+                  <h2 id="daily-menu-title">{{ day.date|date:"l" }}'s menu.</h2>
+                </div>
+                <div class="menu-date">
+                  <strong>{{ day.date|date:"l, j F Y" }}</strong>
+                  <small>{% if plan %}Prepared by {{ plan.get_author }}{% else %}No plan yet{% endif %}</small>
+                </div>
+              </div>
+
+              {% for meal in menu.meals %}
+              <section class="meal-group" aria-labelledby="{{ meal.type }}-title">
+                <div class="meal-group-heading">
+                  <h3 id="{{ meal.type }}-title"><span>0{{ forloop.counter }}</span> {{ meal.label }}</h3>
+                  <strong>{{ meal.calories|intcomma }} <small>kcal</small></strong>
+                </div>
+                {% for recipe in meal.recipes %}
+                <article class="planned-recipe">
+                  <div class="recipe-art" aria-hidden="true">
+                    <img src="{{ recipe.get_image_url }}" alt="">
+                  </div>
+                  <div class="planned-recipe-copy">
+                    <h4>{{ recipe.title }}</h4>
+                    <p>{{ recipe.get_summary }}</p>
+                    <small>{{ recipe.serving }}{% if recipe.is_vegetarian %} · vegetarian{% endif %}</small>
+                  </div>
+                  <div class="planned-recipe-nutrition">
+                    <strong>{{ recipe.calories|intcomma }} <small>kcal</small></strong>
+                    <span>P {{ recipe.protein|floatformat|default:"—" }} g · C {{ recipe.carbs|floatformat|default:"—" }} g · F {{ recipe.fat|floatformat|default:"—" }} g</span>
+                    <details class="recipe-details">
+                      <summary>Recipe details</summary>
+                      <p>{{ recipe.get_steps|join:" " }} Allergens: {{ recipe.allergens }}</p>
+                    </details>
+                  </div>
+                </article>
+                {% empty %}
+                <p class="panel-description">Nothing planned</p>
+                {% endfor %}
+                <a class="log-plan-meal" href="{% url 'meals' %}#meal-logger">+ Log {{ meal.label|lower }} to My Meals</a>
+              </section>
+              {% endfor %}
+            </section>
+
+            <aside class="daily-summary-column">
+              <section class="dashboard-card daily-nutrition-summary" aria-labelledby="nutrition-summary-title">
+                <p class="section-eyebrow">04 / DAILY NUTRITION</p>
+                <h2 id="nutrition-summary-title">Planned nutrition.</h2>
+                <div class="planned-energy">
+                  <span class="field-label">TOTAL PLANNED ENERGY</span>
+                  <strong>{% if menu.calories %}{{ menu.calories|intcomma }}{% else %}—{% endif %}</strong>
+                  <small>kcal per day</small>
+                </div>
+                <div class="macro-balance">
+                  <div class="macro-heading"><span>Macro balance</span><span>{% if menu.macros %}100%{% else %}—{% endif %}</span></div>
+                  <div class="macro-bar" aria-label="Macronutrient distribution">
+                    {% for width in menu.macros.widths %}<span style="width: {{ width }}%"></span>{% endfor %}
+                  </div>
+                  <div class="macro-key">
+                    <p><span class="macro-dot protein-dot"></span><span>Protein</span><strong>{{ menu.macros.protein|floatformat:0|default:"—" }} g</strong></p>
+                    <p><span class="macro-dot carb-dot"></span><span>Carbs</span><strong>{{ menu.macros.carbs|floatformat:0|default:"—" }} g</strong></p>
+                    <p><span class="macro-dot fat-dot"></span><span>Fat</span><strong>{{ menu.macros.fat|floatformat:0|default:"—" }} g</strong></p>
+                  </div>
+                </div>
+                <p class="sample-note">
+                  Nutrition needs vary; follow guidance from your care team.
+                </p>
+              </section>
+
+              <aside class="plan-note-card">
+                <div class="note-art" aria-hidden="true">
+                  <svg viewBox="0 0 280 150" fill="none">
+                    <rect width="280" height="150" rx="9" fill="#e6f7f1" />
+                    <path d="M0 124h280v26H0z" fill="#dbe3ee" />
+                    <path d="M69 83h83l-7 40H76l-7-40Z" fill="#fff" stroke="#cbd5e1" stroke-width="2" />
+                    <path d="M79 91h62" stroke="#b9c9a0" stroke-width="4" />
+                    <path d="M192 118c2-30 11-49 30-64 17 18 24 37 22 64h-52Z" fill="#d9a441" opacity=".75" />
+                    <path d="M221 53c-4-17 2-29 16-39 6 15 2 28-16 39Z" fill="#0d7a5f" />
+                    <path d="M216 53c-15-13-28-13-41-4 11 12 24 14 41 4Z" fill="#4c956c" />
+                  </svg>
+                </div>
+                <p class="section-eyebrow">A NOTE ON BALANCE</p>
+                <p>Choose flexible, satisfying meals that fit your own routine.</p>
+              </aside>
+            </aside>
+          </div>
+
+          <section class="dietitian-note dashboard-card" aria-labelledby="dietitian-note-title">
+            <div class="dietitian-note-heading">
+              <div>
+                <p class="section-eyebrow">05 / NOTES FROM YOUR DIETITIAN</p>
+                <h2 id="dietitian-note-title">A little guidance.</h2>
+              </div>
+              <span>{% if plan %}{{ plan.updated_at|date:"j M Y" }}{% endif %}</span>
+            </div>
+            <div class="dietitian-note-content">
+              <blockquote>
+                {% if plan.notes %}“{{ plan.notes }}”{% else %}No notes from your dietitian yet.{% endif %}
+              </blockquote>
+              <div class="dietitian-note-actions">
+                <strong>{% if plan %}{{ plan.get_author }}{% else %}NutriHealth dietitian team{% endif %}</strong>
+                <a class="button button-outline" href="{% url 'habits' %}">Review daily habits</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="recipe-explorer" id="recipe-explorer" aria-labelledby="recipe-explorer-title">
+            <div class="section-heading-row">
+              <div>
+                <p class="section-eyebrow">06 / DIETITIAN RECIPE LIBRARY</p>
+                <h2 id="recipe-explorer-title">Recipes from dietitians.</h2>
+                <p class="panel-description">Published recipes shared by dietitians for you to explore.</p>
+              </div>
+              <span class="sample-badge">{{ recipes|length }} recipe{{ recipes|length|pluralize }}</span>
+            </div>
+            <div class="recipe-filter-row" aria-label="Recipe categories">
+              <a class="filter-chip{% if recipe_filter == 'all' %} is-selected{% endif %}" href="?{% if plan %}plan={{ plan.id }}&amp;{% endif %}day={{ day.number }}&amp;recipes=all#recipe-explorer">All recipes</a>
+              <a class="filter-chip{% if recipe_filter == 'breakfast' %} is-selected{% endif %}" href="?{% if plan %}plan={{ plan.id }}&amp;{% endif %}day={{ day.number }}&amp;recipes=breakfast#recipe-explorer">Breakfast</a>
+              <a class="filter-chip{% if recipe_filter == 'vegetarian' %} is-selected{% endif %}" href="?{% if plan %}plan={{ plan.id }}&amp;{% endif %}day={{ day.number }}&amp;recipes=vegetarian#recipe-explorer">Vegetarian</a>
+              <a class="filter-chip{% if recipe_filter == 'quick' %} is-selected{% endif %}" href="?{% if plan %}plan={{ plan.id }}&amp;{% endif %}day={{ day.number }}&amp;recipes=quick#recipe-explorer">Quick meals</a>
+            </div>
+            <div class="recipe-library-grid">
+              {% for recipe in recipes %}
+              <article class="library-recipe">
+                <div class="library-recipe-art" aria-hidden="true">
+                  <img src="{{ recipe.get_image_url }}" alt="">
+                </div>
+                <div class="library-recipe-copy">
+                  <div class="recipe-tags"><span>{{ recipe.get_category_display }}</span>{% if recipe.is_vegetarian %}<span>Vegetarian</span>{% endif %}</div>
+                  <h3>{{ recipe.title }}</h3>
+                  <p>{% if recipe.get_total_minutes %}Total {{ recipe.get_total_minutes }} min · {% endif %}{{ recipe.calories|intcomma }} kcal · {{ recipe.serving }}</p>
+                  <small class="recipe-author">By {{ recipe.get_author }}</small>
+                  <details class="library-recipe-details">
+                    <summary>View recipe</summary>
+                    <p>{{ recipe.get_summary }}. {{ recipe.get_steps|join:" " }} Allergens: {{ recipe.allergens }}</p>
+                  </details>
+                </div>
+              </article>
+              {% empty %}
+              <p class="panel-description">No recipes found.</p>
+              {% endfor %}
+            </div>
+          </section>
+
+          <section class="previous-plans" id="previous-plans" aria-labelledby="previous-plans-title">
+            <div class="section-heading-row">
+              <div>
+                <p class="section-eyebrow">07 / PLAN HISTORY</p>
+                <h2 id="previous-plans-title">Previous plans.</h2>
+              </div>
+              <span class="week-cycle">{{ other_plans|length }} PLAN{{ other_plans|length|pluralize:"S" }}</span>
+            </div>
+            <div class="previous-plan-list">
+              {% for row in other_plans %}
+              <article class="previous-plan-row">
+                <div><strong>Weekly nutrition plan</strong><small>7 days · {{ row.calories|intcomma }} kcal/day · {{ row.plan.start_date|date:"j M" }} – {{ row.plan.get_end_date|date:"j M Y" }}</small></div>
+                <span class="status-pill {% if row.label == 'Archived' %}status-archived{% else %}status-complete{% endif %}">{{ row.label }}</span>
+                <a class="small-link" href="?plan={{ row.plan.id }}#daily-plan">View plan <span aria-hidden="true">→</span></a>
+              </article>
+              {% empty %}
+              <article class="previous-plan-row">
+                <div><small>No other plans yet.</small></div>
+              </article>
+              {% endfor %}
+            </div>
+          </section>
+        </main>
+{% endblock %}
