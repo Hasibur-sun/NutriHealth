@@ -29,7 +29,7 @@
       <div class="topbar">
         {# The hidden form is outside, so the search box keeps its place in the design. #}
         <input type="search" class="search" name="q" form="search-form" value="{{ search }}" placeholder="Search users, dietitians, foods...">
-        <div class="admin_info">Admin</div>
+        <a class="admin_info" href="{% url 'change_password' %}" style="color: inherit; text-decoration: none" title="Change password">Admin</a>
       </div>
 
 <!--------------------------- . Dashboard -->

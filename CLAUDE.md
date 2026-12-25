@@ -124,6 +124,20 @@ Also:
   message with a category. Files cannot be attached yet.
 - SECRET_KEY is in .env (not in git). settings.py reads the file with plain Python.
   On a new computer, copy .env.example to .env and put a new key in it.
+- My dietitian page: only the admin assigns dietitians. "Message" and "Select dietitian"
+  in the directory explain this with an alert(). Dietitians have no photos, so client.svg
+  is used. Languages and appointments have no data yet ("—" and "Not scheduled").
+- Profile page: each section is its own form and view. A new email also becomes the
+  username. A new weight is also saved as today's WeightEntry. The dietitian sees
+  the dietary notes under "Dietary Restrictions".
+- Reminder choices are saved, but no reminders are sent yet. Only metric units and the
+  Asia/Dhaka time zone work. Profile photos cannot be saved yet.
+- Change password: /change-password/ uses Django's PasswordChangeForm for all roles.
+  Users have the form on their profile page. Dietitians open the page with the name badge
+  on their dashboard, and admins with the "Admin" box.
+- Forgot password uses Django's built-in class-based views (the user allowed this
+  exception). They are set up in tracker/urls.py. The reset email is printed in the
+  terminal (EMAIL_BACKEND in settings.py). All password pages share base_password.html.
 
 ## Commands (Windows PowerShell)
 - Start the site: `venv\Scripts\python manage.py runserver`

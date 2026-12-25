@@ -89,6 +89,14 @@ class Profile(models.Model):
         default=8, validators=[MinValueValidator(1), MaxValueValidator(24)]
     )
 
+    # The user can write these on the profile page. The dietitian sees them.
+    dietary_notes = models.TextField(max_length=500, blank=True)
+
+    # Which reminders the user wants to get.
+    remind_water = models.BooleanField(default=True)
+    remind_meals = models.BooleanField(default=True)
+    remind_appointments = models.BooleanField(default=True)
+
     # The admin assigns the dietitian. If the dietitian is deleted, this becomes empty.
     # related_name is the name for the other direction: dietitian.client_profiles
     dietitian = models.ForeignKey(

@@ -1,3 +1,4 @@
+from django.contrib.auth import views as auth_views
 from django.urls import path
 
 from . import views
@@ -8,6 +9,22 @@ urlpatterns = [
     path("register/", views.register, name="register"),
     path("login/", views.login_page, name="login"),
     path("logout/", views.logout_page, name="logout"),
+
+    # Forgot password. These class-based views are part of Django. We use them because
+    # they already make safe reset links that work only once and stop working after 3 days.
+    path("forgot-password/", auth_views.PasswordResetView.as_view(
+        template_name="tracker/password_reset.html",
+        email_template_name="tracker/password_reset_email.txt",
+    ), name="password_reset"),
+    path("forgot-password/sent/", auth_views.PasswordResetDoneView.as_view(
+        template_name="tracker/password_reset_sent.html",
+    ), name="password_reset_done"),
+    path("forgot-password/<uidb64>/<token>/", auth_views.PasswordResetConfirmView.as_view(
+        template_name="tracker/password_reset_new.html",
+    ), name="password_reset_confirm"),
+    path("forgot-password/finished/", auth_views.PasswordResetCompleteView.as_view(
+        template_name="tracker/password_reset_finished.html",
+    ), name="password_reset_complete"),
 
     # Dietitian application
     path("dietitian/apply/", views.apply_dietitian, name="apply_dietitian"),
@@ -38,6 +55,16 @@ urlpatterns = [
     path("messages/", views.client_messages, name="client_messages"),
     path("messages/<int:person_id>/send/", views.send_message, name="send_message"),
     path("messages/<int:person_id>/new/", views.new_messages, name="new_messages"),
+
+    # My dietitian and the user's own profile
+    path("my-dietitian/", views.my_dietitian, name="my_dietitian"),
+    path("my-profile/", views.user_profile, name="user_profile"),
+    path("my-profile/personal/", views.save_personal_details, name="save_personal_details"),
+    path("my-profile/health/", views.save_health_profile, name="save_health_profile"),
+    path("my-profile/preferences/", views.save_preferences, name="save_preferences"),
+
+    # Change password (all roles)
+    path("change-password/", views.change_password, name="change_password"),
 
     # User dashboard
     path("overview/", views.overview, name="overview"),

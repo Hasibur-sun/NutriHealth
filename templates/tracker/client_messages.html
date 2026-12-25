@@ -41,7 +41,7 @@
                 </div>
                 <div class="conversation-header-links">
                   <a href="{% url 'meal_plans' %}">View meal plan</a>
-                  <a href="#">View profile</a>
+                  <a href="{% url 'my_dietitian' %}#assigned-profile">View profile</a>
                 </div>
               </header>
               <div class="conversation-messages{% if not chat_messages %} new-conversation{% endif %}" id="message-list" data-url="{% url 'new_messages' partner.id %}" data-last-id="{{ last_id }}">

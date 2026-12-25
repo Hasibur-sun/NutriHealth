@@ -1,8 +1,9 @@
 from datetime import date, datetime, timedelta
 
 from django.contrib import messages
-from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth import authenticate, login, logout, update_session_auth_hash
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import PasswordChangeForm
 from django.db import transaction
 from django.db.models import Q
 from django.http import Http404, JsonResponse
@@ -20,6 +21,7 @@ from .chat import (
     get_client_conversations,
     get_conversation,
     get_dietitian_conversations,
+    get_initials,
     get_name,
     get_recent_messages,
     mark_as_read,
@@ -41,10 +43,13 @@ from .forms import (
     DietitianApplicationForm,
     DietitianRegisterForm,
     FoodForm,
+    HealthProfileForm,
     LoginForm,
     MealForm,
     MealPlanForm,
     MessageForm,
+    PersonalDetailsForm,
+    PreferencesForm,
     ProfileStep1Form,
     ProfileStep2Form,
     ProfileStep3Form,
@@ -938,6 +943,168 @@ def new_messages(request, person_id):
         "messages_html": render_to_string(f"{folder}{page}_message_items.html", context, request),
         "conversations_html": render_to_string(f"{folder}{page}_conversations.html", context, request),
         "unread_total": context["unread_count"],
+    })
+
+
+# ---------- My dietitian (users only) ----------
+
+# Return the other approved dietitians. The search, specialty and sort come from the URL.
+def find_dietitians(request, assigned):
+    profiles = DietitianProfile.objects.filter(status="approved", user__is_active=True)
+    if assigned:
+        profiles = profiles.exclude(user=assigned)
+    for word in request.GET.get("q", "").split():
+        profiles = profiles.filter(
+            Q(user__first_name__icontains=word)
+            | Q(user__last_name__icontains=word)
+            | Q(specialty__icontains=word)
+        )
+    specialty = request.GET.get("specialty", "")
+    if specialty:
+        profiles = profiles.filter(specialty=specialty)
+    order = "-experience_years" if request.GET.get("sort") == "experience" else "id"
+    return profiles.select_related("user").order_by(order)
+
+
+# Show the assigned dietitian and the directory of the other dietitians.
+@login_required
+def my_dietitian(request):
+    if not is_ready_user(request.user):
+        return redirect(get_start_page(request.user))
+    assigned = request.user.profile.dietitian
+    approved = DietitianProfile.objects.filter(status="approved", user__is_active=True)
+    specialties = approved.exclude(specialty="").order_by("specialty")
+    return render(request, "tracker/my_dietitian.html", {
+        "active_page": "dietitian",
+        "search_text": "Search dietitians",
+        # None if the admin has not assigned a dietitian yet.
+        "assigned": DietitianProfile.objects.filter(user=assigned).first() if assigned else None,
+        "dietitians": find_dietitians(request, assigned),
+        "specialties": specialties.values_list("specialty", flat=True).distinct(),
+        "search": request.GET.get("q", ""),
+        "chosen_specialty": request.GET.get("specialty", ""),
+        "chosen_sort": request.GET.get("sort", ""),
+    })
+
+
+# ---------- User profile (users only) ----------
+
+# Show the profile page. If a form has mistakes, it is given with its name,
+# so the page shows the mistakes and what the user typed.
+def show_profile_page(request, form_name="", wrong_form=None):
+    user = request.user
+    forms = {
+        "personal_form": PersonalDetailsForm(user, initial={
+            "full_name": user.get_full_name(),
+            "email": user.email,
+            "date_of_birth": str(user.profile.date_of_birth),
+        }),
+        "health_form": HealthProfileForm(instance=user.profile),
+        "preferences_form": PreferencesForm(instance=user.profile, initial={"units": "metric"}),
+    }
+    if wrong_form:
+        forms[form_name] = wrong_form
+    return render(request, "tracker/user_profile.html", {
+        "active_page": "profile",
+        "search_text": "Search profile settings",
+        "name": get_name(user),
+        "initials": get_initials(user),
+        "activity_choices": Profile.ACTIVITY_CHOICES,
+        "goal_choices": Profile.GOAL_CHOICES,
+        "wrong_form": wrong_form,
+        **forms,
+    })
+
+
+# Show the user's own profile.
+@login_required
+def user_profile(request):
+    if not is_ready_user(request.user):
+        return redirect(get_start_page(request.user))
+    return show_profile_page(request)
+
+
+# Save the name, email and date of birth.
+@login_required
+@require_POST
+def save_personal_details(request):
+    if not is_ready_user(request.user):
+        return redirect(get_start_page(request.user))
+    form = PersonalDetailsForm(request.user, request.POST)
+    if not form.is_valid():
+        return show_profile_page(request, "personal_form", form)
+
+    user = request.user
+    user.first_name, _, user.last_name = form.cleaned_data["full_name"].partition(" ")
+    # The email is also the username, so both must change together.
+    user.email = form.cleaned_data["email"]
+    user.username = form.cleaned_data["email"]
+    user.save()
+    user.profile.date_of_birth = form.cleaned_data["date_of_birth"]
+    user.profile.save()
+    messages.success(request, "Your personal details are saved.")
+    return redirect("user_profile")
+
+
+# Save the height, weight, activity, goal and notes.
+@login_required
+@require_POST
+def save_health_profile(request):
+    if not is_ready_user(request.user):
+        return redirect(get_start_page(request.user))
+    form = HealthProfileForm(request.POST, instance=request.user.profile)
+    if not form.is_valid():
+        return show_profile_page(request, "health_form", form)
+
+    profile = form.save()
+    # A new weight also belongs in the weight history of the habits page.
+    if "weight_kg" in form.changed_data:
+        WeightEntry.objects.update_or_create(
+            user=request.user, date=timezone.localdate(),
+            defaults={"weight_kg": profile.weight_kg},
+        )
+    messages.success(request, "Your health profile is saved.")
+    return redirect("user_profile")
+
+
+# Save which reminders the user wants.
+@login_required
+@require_POST
+def save_preferences(request):
+    if not is_ready_user(request.user):
+        return redirect(get_start_page(request.user))
+    form = PreferencesForm(request.POST, instance=request.user.profile)
+    if not form.is_valid():
+        return show_profile_page(request, "preferences_form", form)
+    form.save()
+    messages.success(request, "Your preferences are saved. Reminders are not sent yet.")
+    return redirect("user_profile")
+
+
+# ---------- Change password (all roles) ----------
+
+# Change the password of the person who is logged in. Django's form checks the old
+# password and the password rules. Users do it on their profile page, and
+# dietitians and admins have their own small page.
+@login_required
+def change_password(request):
+    has_profile_page = is_ready_user(request.user)
+    form = PasswordChangeForm(request.user)
+    if request.method == "POST":
+        form = PasswordChangeForm(request.user, request.POST)
+        if form.is_valid():
+            form.save()
+            # Without this line, the new password would log the person out.
+            update_session_auth_hash(request, form.user)
+            messages.success(request, "Your password is changed.")
+            return redirect("user_profile" if has_profile_page else "change_password")
+        if has_profile_page:
+            return show_profile_page(request, "password_form", form)
+    elif has_profile_page:
+        return redirect(reverse("user_profile") + "#change-password")
+    return render(request, "tracker/change_password.html", {
+        "form": form,
+        "start_page": reverse(get_start_page(request.user)),
     })
 
 

@@ -56,7 +56,7 @@
             </svg>
             <span>Meal plans</span>
           </a>
-          <a class="sidebar-link{% if active_page == 'dietitian' %} is-active{% endif %}" href="#"{% if active_page == 'dietitian' %} aria-current="page"{% endif %}>
+          <a class="sidebar-link{% if active_page == 'dietitian' %} is-active{% endif %}" href="{% url 'my_dietitian' %}"{% if active_page == 'dietitian' %} aria-current="page"{% endif %}>
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="12" cy="8" r="4" />
               <path d="M4 21a8 8 0 0 1 16 0" />
@@ -114,9 +114,9 @@
                 <path d="M10 21h4" />
               </svg>
             </a>
-            <a class="user-pill" href="#" aria-label="Your profile">
-              <span class="user-avatar" aria-hidden="true">U</span>
-              <span class="user-name">User</span>
+            <a class="user-pill" href="{% url 'user_profile' %}" aria-label="Your profile">
+              <span class="user-avatar" aria-hidden="true">{% block user_initials %}U{% endblock %}</span>
+              <span class="user-name">{% block user_name %}User{% endblock %}</span>
               <svg class="chevron-icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m7 10 5 5 5-5" />
               </svg>
@@ -147,7 +147,7 @@
           </li>
           <li class="notification-item">
             <span class="notification-symbol meeting-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 4h2m4 0h2m-8 3h2"/></svg></span>
-            <div><strong>Dietitian check-in coming up</strong><p>Meet with Dr. Sarah Ahmed to review your routine.</p><small>Tuesday · 2:00 PM</small><a href="#">View your dietitian <span aria-hidden="true">→</span></a></div>
+            <div><strong>Dietitian check-in coming up</strong><p>Meet with Dr. Sarah Ahmed to review your routine.</p><small>Tuesday · 2:00 PM</small><a href="{% url 'my_dietitian' %}#assigned-profile">View your dietitian <span aria-hidden="true">→</span></a></div>
           </li>
         </ul>
       </aside>

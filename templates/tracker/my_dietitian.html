@@ -1,0 +1,180 @@
+{% extends "base_user.html" %}
+{% load static %}
+{# The assigned dietitian and the directory of the other approved dietitians. #}
+
+{% block meta %}<meta
+      name="description"
+      content="View your assigned dietitian and explore nutrition professionals in NutriHealth."
+    >{% endblock %}
+{% block title %}My dietitian — NutriHealth{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/dietitian.css' %}">{% endblock %}
+{% block body_attributes %} class="dashboard-page dietitian-page"{% endblock %}
+
+{% block content %}
+        <main class="dietitian-content" id="assigned-dietitian">
+          <section class="dietitian-intro" aria-labelledby="dietitian-page-title">
+            <div>
+              <p class="dashboard-eyebrow">PERSONAL NUTRITION SUPPORT</p>
+              <h1 id="dietitian-page-title">Guidance that fits your life.</h1>
+              <p class="welcome-copy">
+                See your assigned dietitian and explore other nutrition professionals.
+              </p>
+              <div class="intro-links">
+                <a href="#assigned-profile" class="is-current">Your dietitian</a>
+                <a href="#dietitian-directory">Explore directory</a>
+              </div>
+            </div>
+            <aside class="dietitian-spotlight" aria-label="Your dietitian">
+              <img class="spotlight-portrait" src="{% static 'dietitian/image/clients/client.svg' %}" alt="">
+              <div class="spotlight-caption">
+                <span>YOUR CURRENT DIETITIAN</span>
+                <strong>{% if assigned %}{{ assigned.user.get_full_name|default:"Your dietitian" }}{% else %}Not assigned yet{% endif %}</strong>
+              </div>
+            </aside>
+          </section>
+
+          <section class="assigned-section" id="assigned-profile" aria-labelledby="assigned-title">
+            <div class="section-heading-row">
+              <div>
+                <p class="section-eyebrow">01 / YOUR DIETITIAN</p>
+                <h2 id="assigned-title">Your care, your pace.</h2>
+              </div>
+            </div>
+
+            <article class="assigned-card dashboard-card">
+              <div class="assigned-portrait" aria-hidden="true">
+                <img src="{% static 'dietitian/image/clients/client.svg' %}" alt="">
+                {% if assigned %}<span class="assigned-ribbon">ASSIGNED</span>{% endif %}
+              </div>
+
+              <div class="assigned-info">
+                {% if assigned %}
+                <div class="profile-kicker">
+                  <span>REGISTERED DIETITIAN</span>
+                  <span class="assigned-status"><span aria-hidden="true"></span> Currently assigned</span>
+                </div>
+                <h3>{{ assigned.user.get_full_name|default:"Your dietitian" }}</h3>
+                <p class="profile-subtitle">{{ assigned.specialty|default:"Dietitian" }}{% if assigned.experience_years is not None %} · {{ assigned.experience_years }} year{{ assigned.experience_years|pluralize:"'s,s'" }} experience{% endif %}</p>
+                {% if assigned.institution %}
+                <p class="profile-quote">
+                  {{ assigned.institution }}
+                </p>
+                {% endif %}
+                {% if assigned.specialty %}
+                <div class="specialty-tags" aria-label="Specialties">
+                  <span>{{ assigned.specialty }}</span>
+                </div>
+                {% endif %}
+
+                <details class="profile-details">
+                  <summary>View full profile</summary>
+                  <div class="profile-details-content">
+                    <p>
+                      The NutriHealth admin approved this dietitian and assigned them to you.
+                    </p>
+                    <dl>
+                      <div><dt>Credentials</dt><dd>Registered dietitian</dd></div>
+                      <div><dt>Languages</dt><dd>—</dd></div>
+                      <div><dt>Consultation</dt><dd>NutriHealth messages</dd></div>
+                    </dl>
+                  </div>
+                </details>
+
+                <div class="profile-actions">
+                  <a class="button button-primary" href="{% url 'client_messages' %}">Message dietitian</a>
+                  <a class="button button-outline" href="{% url 'meal_plans' %}">View meal plans</a>
+                </div>
+                {% else %}
+                <h3>No dietitian yet</h3>
+                <p class="profile-subtitle">The admin has not assigned a dietitian to you. You will see your dietitian here after that.</p>
+                {% endif %}
+              </div>
+              <footer class="assigned-footer">
+                <span>Next consultation <strong>Not scheduled</strong></span>
+                <a href="#dietitian-directory">Explore other dietitians <span aria-hidden="true">→</span></a>
+              </footer>
+            </article>
+          </section>
+
+          <section class="directory-section" id="dietitian-directory" aria-labelledby="directory-title">
+            <div class="section-heading-row">
+              <div>
+                <p class="section-eyebrow">02 / FIND YOUR EXPERT</p>
+                <h2 id="directory-title">Explore dietitians.</h2>
+                <p class="directory-description">Browse profiles by specialty and approach.</p>
+              </div>
+              <span class="directory-count">{{ dietitians|length }} PROFILE{{ dietitians|length|pluralize:"S" }}</span>
+            </div>
+
+            <form class="directory-filters" method="get" action="#dietitian-directory">
+              <label class="directory-search">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m20 20-4-4" />
+                </svg>
+                <input type="search" name="q" value="{{ search }}" placeholder="Search name or specialty" aria-label="Search dietitians by name or specialty">
+              </label>
+              <label>
+                <span class="visually-hidden">Filter by specialty</span>
+                <select name="specialty" aria-label="Filter by specialty" onchange="this.form.submit()">
+                  <option value="">All specialties</option>
+                  {% for specialty in specialties %}
+                  <option{% if specialty == chosen_specialty %} selected{% endif %}>{{ specialty }}</option>
+                  {% endfor %}
+                </select>
+              </label>
+              <label>
+                <span class="visually-hidden">Sort dietitians</span>
+                <select name="sort" aria-label="Sort dietitians" onchange="this.form.submit()">
+                  <option value="">Sort: Recommended</option>
+                  <option value="experience"{% if chosen_sort == "experience" %} selected{% endif %}>Most experience</option>
+                </select>
+              </label>
+            </form>
+
+            <div class="dietitian-grid">
+              {% for dietitian in dietitians %}
+              <article class="provider-card dashboard-card" id="profile-{{ dietitian.user_id }}">
+                <div class="provider-topline">
+                  <span>{{ dietitian.specialty|default:"Dietitian"|upper }}</span>
+                  <span class="verified-label">APPROVED</span>
+                </div>
+                <div class="provider-main">
+                  <div class="provider-portrait" aria-hidden="true">
+                    <img src="{% static 'dietitian/image/clients/client.svg' %}" alt="">
+                  </div>
+                  <div class="provider-copy">
+                    <h3>{{ dietitian.user.get_full_name|default:"Dietitian" }}</h3>
+                    <p class="provider-credentials">{% if dietitian.experience_years is not None %}{{ dietitian.experience_years }} year{{ dietitian.experience_years|pluralize:"'s,s'" }} experience{% else %}Registered dietitian{% endif %}</p>
+                    {% if dietitian.institution %}<p>{{ dietitian.institution }}</p>{% endif %}
+                    <span class="availability"><span aria-hidden="true"></span> Assigned by the admin</span>
+                  </div>
+                </div>
+                <details class="provider-profile">
+                  <summary>View profile</summary>
+                  <div class="provider-profile-copy">
+                    <p>The NutriHealth admin approved this dietitian.</p>
+                    <span>Focus areas: {{ dietitian.specialty|default:"not reported" }}</span>
+                    <a class="provider-message-link" href="#profile-{{ dietitian.user_id }}" onclick="explainAssignment()">Message {{ dietitian.user.get_full_name|default:"dietitian" }}</a>
+                  </div>
+                </details>
+                <div class="provider-actions">
+                  <a class="button button-outline" href="#profile-{{ dietitian.user_id }}" onclick="explainAssignment()">Message</a>
+                  <button class="button button-primary" type="button" onclick="explainAssignment()">Select dietitian</button>
+                </div>
+              </article>
+              {% endfor %}
+            </div>
+            {% if not dietitians %}<p class="directory-description">No other dietitians to show.</p>{% endif %}
+          </section>
+        </main>
+{% endblock %}
+
+{% block scripts %}
+    <script>
+      // Users cannot choose a dietitian themselves, so explain it.
+      function explainAssignment() {
+        alert("The admin assigns the dietitians. You can send messages to the dietitian who is assigned to you.");
+      }
+    </script>
+{% endblock %}

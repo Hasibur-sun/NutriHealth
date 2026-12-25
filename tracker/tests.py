@@ -2,6 +2,7 @@ import shutil
 import tempfile
 from datetime import date, datetime, timedelta
 
+from django.core import mail
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
 from django.urls import reverse
@@ -1210,3 +1211,319 @@ class MessageTests(AccountTestCase):
         self.assertEqual(self.check(self.dietitian, self.ana).status_code, 404)
         self.client.force_login(self.dietitian)
         self.assertEqual(self.client.get(reverse("dietitian_dashboard")).context["unread_count"], 0)
+
+
+# Tests for the "My dietitian" page.
+class MyDietitianTests(AccountTestCase):
+
+    # A user, and two approved dietitians.
+    def setUp(self):
+        self.user = self.make_finished_user("u@test.com")
+        self.first = self.make_named_dietitian("Sarah Ahmed", "Clinical nutrition", 8)
+        self.second = self.make_named_dietitian("Marcus Vance", "Sports nutrition", 10)
+        self.client.force_login(self.user)
+
+    # Create an approved dietitian with a name, specialty and experience.
+    def make_named_dietitian(self, name, specialty, years, status="approved"):
+        first_name, last_name = name.split()
+        profile = self.make_dietitian(f"{first_name}@test.com".lower(), status)
+        profile.specialty = specialty
+        profile.experience_years = years
+        profile.save()
+        profile.user.first_name = first_name
+        profile.user.last_name = last_name
+        profile.user.save()
+        return profile
+
+    # Assign a dietitian to the user.
+    def assign(self, dietitian_profile):
+        self.user.profile.dietitian = dietitian_profile.user
+        self.user.profile.save()
+
+    def test_user_without_dietitian_sees_a_message(self):
+        response = self.client.get(reverse("my_dietitian"))
+        self.assertContains(response, "No dietitian yet")
+        self.assertNotContains(response, "Message dietitian")
+
+    def test_page_shows_the_assigned_dietitian(self):
+        self.assign(self.first)
+        response = self.client.get(reverse("my_dietitian"))
+        self.assertEqual(response.context["assigned"], self.first)
+        self.assertContains(response, "<h3>Sarah Ahmed</h3>", html=True)
+        self.assertContains(response, "8 years&#x27; experience")
+        self.assertNotContains(response, "No dietitian yet")
+        # The assigned dietitian is not repeated in the directory.
+        self.assertEqual(list(response.context["dietitians"]), [self.second])
+
+    def test_directory_only_shows_approved_dietitians_without_emails(self):
+        self.make_named_dietitian("Wanda Waiting", "Clinical nutrition", 1, "pending")
+        response = self.client.get(reverse("my_dietitian"))
+        self.assertNotContains(response, "Wanda")
+        self.assertNotContains(response, "marcus@test.com")
+
+    def test_directory_search_filter_and_sort(self):
+        for query, expected in [
+            ({"q": "marcus"}, [self.second]),
+            ({"q": "clinical"}, [self.first]),
+            ({"specialty": "Sports nutrition"}, [self.second]),
+            ({"sort": "experience"}, [self.second, self.first]),
+            ({"q": "nobody"}, []),
+        ]:
+            response = self.client.get(reverse("my_dietitian"), query)
+            self.assertEqual(list(response.context["dietitians"]), expected)
+
+    def test_view_profile_link_on_the_messages_page(self):
+        self.assign(self.first)
+        link = reverse("my_dietitian") + "#assigned-profile"
+        self.assertContains(
+            self.client.get(reverse("client_messages")), f'<a href="{link}">View profile</a>', html=True
+        )
+
+    def test_other_roles_cannot_open_the_page(self):
+        self.client.force_login(self.first.user)
+        self.assertRedirects(
+            self.client.get(reverse("my_dietitian")), reverse("dietitian_dashboard")
+        )
+        self.client.logout()
+        self.assertIn(reverse("login"), self.client.get(reverse("my_dietitian")).url)
+
+
+# Tests for the user's own profile page.
+class UserProfileTests(AccountTestCase):
+
+    def setUp(self):
+        self.user = self.make_finished_user("u@test.com")
+        self.client.force_login(self.user)
+
+    # Send the "Personal details" form.
+    def send_personal(self, **changes):
+        data = {"full_name": "Alex Morgan", "email": "Alex@Test.com", "date_of_birth": "1994-06-18"}
+        data.update(changes)
+        return self.client.post(reverse("save_personal_details"), data, follow=True)
+
+    # Send the "Health profile" form.
+    def send_health(self, **changes):
+        data = {
+            "height_cm": "170", "weight_kg": "55", "activity_level": "high",
+            "primary_goal": "lose-weight", "dietary_notes": "No nuts",
+        }
+        data.update(changes)
+        return self.client.post(reverse("save_health_profile"), data, follow=True)
+
+    def test_personal_details_are_saved(self):
+        response = self.send_personal()
+        self.assertContains(response, "Your personal details are saved.")
+        self.user.refresh_from_db()
+        self.assertEqual(self.user.get_full_name(), "Alex Morgan")
+        self.assertEqual(self.user.profile.date_of_birth, date(1994, 6, 18))
+        # The new email works for the next login.
+        self.client.logout()
+        self.assertRedirects(self.send_login("alex@test.com"), reverse("overview"))
+
+    def test_email_of_another_account_is_refused(self):
+        self.make_user("taken@test.com", "user")
+        response = self.send_personal(email="TAKEN@test.com")
+        self.assertContains(response, "An account with this email already exists.")
+        self.user.refresh_from_db()
+        self.assertEqual(self.user.email, "u@test.com")
+        # Keeping the own email is fine.
+        self.assertContains(self.send_personal(email="u@test.com"), "are saved.")
+
+    def test_wrong_personal_details_are_refused(self):
+        tomorrow = timezone.localdate() + timedelta(days=2)
+        for changes in [{"full_name": ""}, {"email": "abc"}, {"date_of_birth": tomorrow}]:
+            self.assertContains(self.send_personal(**changes), "Not saved")
+        self.user.refresh_from_db()
+        self.assertEqual(self.user.email, "u@test.com")
+
+    def test_role_cannot_be_changed_with_the_profile_form(self):
+        self.send_personal(role="admin", is_superuser="on")
+        self.user.refresh_from_db()
+        self.assertEqual(self.user.role, "user")
+        self.assertFalse(self.user.is_superuser)
+
+    def test_health_profile_is_saved(self):
+        self.assertContains(self.send_health(), "Your health profile is saved.")
+        profile = Profile.objects.get(user=self.user)
+        self.assertEqual((profile.height_cm, profile.activity_level), (170, "high"))
+        self.assertEqual((profile.primary_goal, profile.dietary_notes), ("lose-weight", "No nuts"))
+        # The weight is the same as before, so there is no new weight entry.
+        self.assertEqual(WeightEntry.objects.count(), 0)
+
+    def test_new_weight_is_added_to_the_weight_history(self):
+        self.send_health(weight_kg="60.5")
+        entry = WeightEntry.objects.get(user=self.user)
+        self.assertEqual((entry.date, float(entry.weight_kg)), (timezone.localdate(), 60.5))
+
+    def test_wrong_health_values_are_refused(self):
+        for changes in [{"height_cm": ""}, {"weight_kg": "0"}, {"activity_level": "x"}]:
+            self.assertContains(self.send_health(**changes), "Not saved")
+        self.assertEqual(Profile.objects.get(user=self.user).height_cm, 160)
+
+    def test_preferences_are_saved(self):
+        self.client.post(reverse("save_preferences"), {"units": "metric", "remind_meals": "on"})
+        profile = Profile.objects.get(user=self.user)
+        self.assertEqual(
+            (profile.remind_water, profile.remind_meals, profile.remind_appointments),
+            (False, True, False),
+        )
+        response = self.client.post(reverse("save_preferences"), {"units": "imperial"})
+        self.assertContains(response, "Only metric units")
+
+    def test_dietitian_sees_the_dietary_notes(self):
+        dietitian = self.make_dietitian("d@test.com", "approved").user
+        self.user.profile.dietitian = dietitian
+        self.user.profile.save()
+        self.send_health()
+        self.client.force_login(dietitian)
+        response = self.client.get(reverse("client_details", args=[self.user.id]))
+        self.assertContains(response, "No nuts")
+
+    def test_other_roles_have_no_profile_page(self):
+        admin = self.make_user("a@test.com", "admin")
+        self.client.force_login(admin)
+        self.assertRedirects(self.client.get(reverse("user_profile")), reverse("admin_dashboard"))
+        for page in ["save_personal_details", "save_health_profile", "save_preferences"]:
+            self.assertRedirects(self.client.post(reverse(page)), reverse("admin_dashboard"))
+
+
+# Tests for changing the password.
+class ChangePasswordTests(AccountTestCase):
+
+    # Send the change password form.
+    def send(self, old=PASSWORD, new="Blue-Carrot-77", confirm="Blue-Carrot-77"):
+        return self.client.post(reverse("change_password"), {
+            "old_password": old, "new_password1": new, "new_password2": confirm,
+        }, follow=True)
+
+    def test_every_role_can_change_the_password(self):
+        people = [
+            (self.make_finished_user("u@test.com"), "overview"),
+            (self.make_dietitian("d@test.com", "approved").user, "dietitian_dashboard"),
+            (self.make_user("a@test.com", "admin"), "admin_dashboard"),
+        ]
+        for person, start_page in people:
+            self.client.force_login(person)
+            self.assertContains(self.send(), "Your password is changed.")
+            # The person is still logged in.
+            self.assertEqual(self.client.get(reverse(start_page)).status_code, 200)
+            self.client.logout()
+            # The old password stops working and the new one works.
+            self.assertContains(self.send_login(person.email), "not correct")
+            response = self.send_login(person.email, "Blue-Carrot-77")
+            self.assertRedirects(response, reverse(start_page))
+            self.client.logout()
+
+    def test_wrong_passwords_are_refused(self):
+        user = self.make_finished_user("u@test.com")
+        admin = self.make_user("a@test.com", "admin")
+        for person in [user, admin]:
+            self.client.force_login(person)
+            self.assertContains(self.send(old="wrong"), "Your old password was entered incorrectly")
+            self.assertContains(self.send(confirm="other"), "didn’t match")
+            self.assertContains(self.send(new="123", confirm="123"), "too short")
+            person.refresh_from_db()
+            self.assertTrue(person.check_password(PASSWORD))
+
+    def test_users_change_it_on_the_profile_page(self):
+        self.client.force_login(self.make_finished_user("u@test.com"))
+        self.assertRedirects(
+            self.client.get(reverse("change_password")),
+            reverse("user_profile") + "#change-password",
+        )
+
+    def test_visitors_must_log_in(self):
+        self.assertIn(reverse("login"), self.client.get(reverse("change_password")).url)
+
+    def test_dashboards_link_to_the_password_page(self):
+        for person, page in [
+            (self.make_dietitian("d@test.com", "approved").user, "dietitian_dashboard"),
+            (self.make_user("a@test.com", "admin"), "admin_dashboard"),
+        ]:
+            self.client.force_login(person)
+            self.assertContains(self.client.get(reverse(page)), f'href="{reverse("change_password")}"')
+
+
+# Tests for the "Forgot password" pages. During tests, Django keeps emails in mail.outbox.
+class ForgotPasswordTests(AccountTestCase):
+
+    # Ask for a reset link.
+    def ask(self, email):
+        return self.client.post(reverse("password_reset"), {"email": email}, follow=True)
+
+    # Return the link that is written in the newest email.
+    def get_link(self):
+        for line in mail.outbox[-1].body.splitlines():
+            if line.startswith("http://testserver"):
+                return line.replace("http://testserver", "")
+
+    # Open the link and send the new password.
+    def choose_password(self, link, new="Blue-Carrot-77", confirm="Blue-Carrot-77"):
+        page = self.client.get(link, follow=True)
+        address = page.redirect_chain[-1][0] if page.redirect_chain else link
+        return self.client.post(
+            address, {"new_password1": new, "new_password2": confirm}, follow=True
+        )
+
+    def test_login_page_links_to_forgot_password(self):
+        self.assertContains(self.client.get(reverse("login")), f'href="{reverse("password_reset")}"')
+
+    def test_every_role_can_reset_the_password(self):
+        people = [
+            (self.make_finished_user("u@test.com"), "overview"),
+            (self.make_dietitian("d@test.com", "approved").user, "dietitian_dashboard"),
+            (self.make_user("a@test.com", "admin"), "admin_dashboard"),
+        ]
+        for person, start_page in people:
+            self.ask(person.email.upper())
+            self.assertEqual(mail.outbox[-1].to, [person.email])
+            response = self.choose_password(self.get_link())
+            self.assertContains(response, "Your password is changed.")
+            self.assertContains(self.send_login(person.email), "not correct")
+            response = self.send_login(person.email, "Blue-Carrot-77")
+            self.assertRedirects(response, reverse(start_page))
+            self.client.logout()
+
+    def test_same_message_with_and_without_an_account(self):
+        self.make_finished_user("u@test.com")
+        removed = self.make_finished_user("removed@test.com")
+        removed.is_active = False
+        removed.save()
+        real = self.ask("u@test.com")
+        self.assertEqual(len(mail.outbox), 1)
+        for email in ["nobody@test.com", "removed@test.com"]:
+            other = self.ask(email)
+            self.assertEqual(other.redirect_chain, real.redirect_chain)
+            self.assertEqual(other.content, real.content)
+        # Only the real, active account got an email.
+        self.assertEqual(len(mail.outbox), 1)
+
+    def test_link_works_only_once(self):
+        self.make_finished_user("u@test.com")
+        self.ask("u@test.com")
+        link = self.get_link()
+        self.choose_password(link)
+        self.assertContains(self.client.get(link, follow=True), "This link does not work.")
+
+    def test_wrong_link_does_not_work(self):
+        user = self.make_finished_user("u@test.com")
+        link = reverse("password_reset_confirm", args=["MQ", "wrong-token"])
+        self.assertContains(self.client.get(link), "This link does not work.")
+        self.choose_password(link)
+        user.refresh_from_db()
+        self.assertTrue(user.check_password(PASSWORD))
+
+    @override_settings(PASSWORD_RESET_TIMEOUT=-1)
+    def test_old_link_does_not_work(self):
+        self.make_finished_user("u@test.com")
+        self.ask("u@test.com")
+        self.assertContains(self.client.get(self.get_link()), "This link does not work.")
+
+    def test_bad_new_passwords_are_refused(self):
+        user = self.make_finished_user("u@test.com")
+        self.ask("u@test.com")
+        link = self.get_link()
+        self.assertContains(self.choose_password(link, confirm="other"), "didn’t match")
+        self.assertContains(self.choose_password(link, "123", "123"), "too short")
+        user.refresh_from_db()
+        self.assertTrue(user.check_password(PASSWORD))

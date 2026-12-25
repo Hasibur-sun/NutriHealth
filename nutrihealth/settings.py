@@ -100,6 +100,9 @@ AUTH_USER_MODEL = 'tracker.User'
 # Pages with @login_required send visitors here when they are not logged in.
 LOGIN_URL = 'login'
 
+# Print emails in the terminal instead of sending them.
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
 
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators

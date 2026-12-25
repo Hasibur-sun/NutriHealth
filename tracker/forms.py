@@ -24,11 +24,19 @@ from .models import (
 
 
 # Return the email in small letters. The same email cannot be used twice.
-def check_new_email(email):
+# A user who edits the profile may keep the old email, so own_id is skipped.
+def check_new_email(email, own_id=None):
     email = email.lower()
-    if User.objects.filter(email__iexact=email).exists():
+    if User.objects.filter(email__iexact=email).exclude(id=own_id).exists():
         raise forms.ValidationError("An account with this email already exists.")
     return email
+
+
+# A date of birth cannot be in the future.
+def check_date_of_birth(date_of_birth):
+    if date_of_birth and date_of_birth > date.today():
+        raise forms.ValidationError("Date of birth cannot be in the future.")
+    return date_of_birth
 
 
 # Checks the "Create account" form for normal users.
@@ -93,12 +101,9 @@ class ProfileStep1Form(forms.ModelForm):
             ),
         }
 
-    # A date of birth cannot be in the future.
+    # Use the shared rule above.
     def clean_date_of_birth(self):
-        date_of_birth = self.cleaned_data["date_of_birth"]
-        if date_of_birth and date_of_birth > date.today():
-            raise forms.ValidationError("Date of birth cannot be in the future.")
-        return date_of_birth
+        return check_date_of_birth(self.cleaned_data["date_of_birth"])
 
 
 # Profile setup step 2: your lifestyle.
@@ -312,3 +317,45 @@ class MessageForm(forms.ModelForm):
         if len(text) > 2000:
             raise forms.ValidationError("The message cannot be longer than 2000 characters.")
         return text
+
+
+# Checks "Personal details" on the profile page.
+class PersonalDetailsForm(forms.Form):
+    full_name = forms.CharField(max_length=150)
+    email = forms.EmailField(max_length=150)
+    date_of_birth = forms.DateField()
+
+    # Remember who is editing, so the user can keep the same email.
+    def __init__(self, user, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.user = user
+
+    # Do not allow the email of another account.
+    def clean_email(self):
+        return check_new_email(self.cleaned_data["email"], self.user.id)
+
+    # Use the shared rule above.
+    def clean_date_of_birth(self):
+        return check_date_of_birth(self.cleaned_data["date_of_birth"])
+
+
+# Checks "Health profile" on the profile page.
+class HealthProfileForm(forms.ModelForm):
+    class Meta:
+        model = Profile
+        fields = ["height_cm", "weight_kg", "activity_level", "primary_goal", "dietary_notes"]
+
+
+# Checks "Preferences & reminders" on the profile page.
+class PreferencesForm(forms.ModelForm):
+    units = forms.CharField()
+
+    class Meta:
+        model = Profile
+        fields = ["remind_water", "remind_meals", "remind_appointments"]
+
+    # All pages use metric units, so do not pretend that imperial units work.
+    def clean_units(self):
+        if self.cleaned_data["units"] != "metric":
+            raise forms.ValidationError("Only metric units (kg, cm, ml) are available.")
+        return "metric"

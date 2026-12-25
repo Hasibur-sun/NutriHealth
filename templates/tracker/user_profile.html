@@ -1,0 +1,224 @@
+{% extends "base_user.html" %}
+{% load static %}
+{# The user's own profile. Each section is a separate form. #}
+
+{% block meta %}<meta
+      name="description"
+      content="Review your personal details, health profile, preferences, and reminders in NutriHealth."
+    >{% endblock %}
+{% block title %}My Profile — NutriHealth{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/user-profile.css' %}">{% endblock %}
+{% block body_attributes %} class="dashboard-page user-profile-page"{% endblock %}
+{% block user_initials %}{{ initials }}{% endblock %}
+{% block user_name %}{{ name }}{% endblock %}
+
+{% block content %}
+        <main class="user-profile-content" id="profile-settings">
+          <section class="profile-page-intro" aria-labelledby="profile-title">
+            <p class="dashboard-eyebrow">ACCOUNT &amp; PERSONAL DETAILS</p>
+            <h1 id="profile-title">Your space. Your balance.</h1>
+            <p>Keep your details current and shape your NutriHealth experience around your needs.</p>
+          </section>
+
+          <section class="profile-summary-card" aria-label="Profile summary">
+            <div class="profile-monogram" aria-hidden="true">{{ initials }}</div>
+            <div class="profile-summary-copy">
+              <div class="profile-name-row">
+                <h2>{{ name }}</h2>
+              </div>
+              <p>{{ user.email }}</p>
+              <div class="profile-account-meta">
+                <span>ACCOUNT: <strong>USER WORKSPACE</strong></span>
+                <span>MEMBER SINCE: <strong>{{ user.date_joined|date:"F Y"|upper }}</strong></span>
+              </div>
+            </div>
+            <div class="profile-photo-control">
+              <label for="profile-photo">Change profile photo <span aria-hidden="true">→</span></label>
+              <input id="profile-photo" type="file" accept="image/png,image/jpeg,image/webp" onchange="this.value = ''; alert('Profile photos cannot be saved yet.')">
+              <small>JPG, PNG or WebP</small>
+            </div>
+          </section>
+
+          <nav class="profile-section-tabs" aria-label="Profile settings sections">
+            <a href="#personal-details">01 — Personal details</a>
+            <a href="#health-profile">02 — Health profile</a>
+            <a href="#preferences">03 — Preferences</a>
+            <a href="#security">04 — Security</a>
+          </nav>
+
+          {% for message in messages %}
+          <p class="profile-preview-note" role="status">{{ message }}</p>
+          {% endfor %}
+          {% for field in wrong_form %}{% for error in field.errors %}
+          <div class="calorie-warning" role="alert">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3 2.8 19h18.4L12 3Z" />
+              <path d="M12 9v4m0 3h.01" />
+            </svg>
+            <div>
+              <strong>Not saved</strong>
+              <span>{{ field.label }}: {{ error }}</span>
+            </div>
+          </div>
+          {% endfor %}{% endfor %}
+
+          <section class="profile-settings-section" id="personal-details" aria-labelledby="personal-title">
+            <div class="profile-section-heading">
+              <div>
+                <p class="section-eyebrow">01 / ABOUT YOU</p>
+                <h2 id="personal-title">Personal details</h2>
+              </div>
+              <span>Basic account information</span>
+            </div>
+            <form class="profile-form" action="{% url 'save_personal_details' %}" method="post">
+              {% csrf_token %}
+              <div class="profile-field-grid">
+                <label class="profile-field">
+                  <span>Full name</span>
+                  <input type="text" name="full_name" value="{{ personal_form.full_name.value|default_if_none:'' }}" autocomplete="name" maxlength="150" required>
+                </label>
+                <label class="profile-field">
+                  <span>Email address</span>
+                  <input type="email" name="email" value="{{ personal_form.email.value|default_if_none:'' }}" autocomplete="email" maxlength="150" required>
+                </label>
+                <label class="profile-field">
+                  <span>Date of birth</span>
+                  <input type="date" name="date_of_birth" value="{{ personal_form.date_of_birth.value|default_if_none:'' }}" autocomplete="bday" required>
+                </label>
+                <label class="profile-field">
+                  <span>Time zone</span>
+                  {# The whole site uses this time zone, so there is only one choice. #}
+                  <select>
+                    <option>Asia/Dhaka (BST)</option>
+                  </select>
+                </label>
+              </div>
+              <div class="profile-form-footer">
+                <span>Keep your contact details up to date.</span>
+                <button class="button button-primary profile-save-button" type="submit">Save changes</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="profile-settings-section" id="health-profile" aria-labelledby="health-title">
+            <div class="profile-section-heading">
+              <div>
+                <p class="section-eyebrow">02 / YOUR WELLNESS CONTEXT</p>
+                <h2 id="health-title">Health profile</h2>
+              </div>
+              <span>Optional information</span>
+            </div>
+            <form class="profile-form" action="{% url 'save_health_profile' %}" method="post">
+              {% csrf_token %}
+              <div class="profile-field-grid profile-health-grid">
+                <label class="profile-field">
+                  <span>Height</span>
+                  <div class="input-with-unit"><input type="number" name="height_cm" value="{{ health_form.height_cm.value|floatformat }}" min="1" step="0.1" required><span>cm</span></div>
+                </label>
+                <label class="profile-field">
+                  <span>Weight</span>
+                  <div class="input-with-unit"><input type="number" name="weight_kg" value="{{ health_form.weight_kg.value|floatformat }}" min="1" step="0.1" required><span>kg</span></div>
+                </label>
+                <label class="profile-field">
+                  <span>Activity level</span>
+                  <select name="activity_level">
+                    {% for value, label in activity_choices %}
+                    <option value="{{ value }}"{% if value == health_form.activity_level.value %} selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                  </select>
+                </label>
+                <label class="profile-field">
+                  <span>Primary focus</span>
+                  <select name="primary_goal">
+                    {% for value, label in goal_choices %}
+                    <option value="{{ value }}"{% if value == health_form.primary_goal.value %} selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                  </select>
+                </label>
+                <label class="profile-field profile-field-full">
+                  <span>Dietary needs or notes <small>Optional</small></span>
+                  <textarea name="dietary_notes" rows="3" maxlength="500" placeholder="Add any dietary preferences or notes to discuss with your dietitian.">{{ health_form.dietary_notes.value|default_if_none:'' }}</textarea>
+                </label>
+              </div>
+              <div class="profile-form-footer">
+                <span>Share only what you are comfortable sharing.</span>
+                <button class="button button-primary profile-save-button" type="submit">Save health profile</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="profile-settings-section" id="preferences" aria-labelledby="preferences-title">
+            <div class="profile-section-heading">
+              <div>
+                <p class="section-eyebrow">03 / MAKE IT YOURS</p>
+                <h2 id="preferences-title">Preferences &amp; reminders</h2>
+              </div>
+              <span>Choose what works for you</span>
+            </div>
+            <form class="profile-form" action="{% url 'save_preferences' %}" method="post">
+              {% csrf_token %}
+              <div class="profile-preference-grid">
+                <fieldset class="preference-card">
+                  <legend>Measurement units</legend>
+                  <label class="radio-option"><input type="radio" name="units" value="metric" checked><span>Metric</span><small>kg, cm, ml</small></label>
+                  <label class="radio-option"><input type="radio" name="units" value="imperial"><span>Imperial</span><small>lb, ft, oz</small></label>
+                </fieldset>
+                <fieldset class="preference-card">
+                  <legend>Daily reminders</legend>
+                  <label class="toggle-option"><span><strong>Water check-ins</strong><small>Gentle hydration reminders</small></span><input type="checkbox" name="remind_water"{% if preferences_form.remind_water.value %} checked{% endif %}></label>
+                  <label class="toggle-option"><span><strong>Meal logging</strong><small>A nudge to log meals</small></span><input type="checkbox" name="remind_meals"{% if preferences_form.remind_meals.value %} checked{% endif %}></label>
+                  <label class="toggle-option"><span><strong>Appointments</strong><small>Dietitian meeting reminders</small></span><input type="checkbox" name="remind_appointments"{% if preferences_form.remind_appointments.value %} checked{% endif %}></label>
+                </fieldset>
+              </div>
+              <div class="profile-form-footer">
+                <span>Reminders are not sent yet.</span>
+                <button class="button button-primary profile-save-button" type="submit">Save preferences</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="profile-settings-section" id="security" aria-labelledby="security-title">
+            <div class="profile-section-heading">
+              <div>
+                <p class="section-eyebrow">04 / ACCOUNT ACCESS</p>
+                <h2 id="security-title">Security</h2>
+              </div>
+              <span>Manage your sign-in details</span>
+            </div>
+            <div class="security-card">
+              <div>
+                <strong>Password</strong>
+                <p>Choose a strong password and update it regularly.</p>
+              </div>
+              <a class="button button-outline profile-save-button" href="#change-password">Update password</a>
+            </div>
+            <div class="security-card">
+              <div>
+                <strong>Account access</strong>
+                <p>Sign out of this account.</p>
+              </div>
+              <a class="small-link" href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Log out <span aria-hidden="true">→</span></a>
+            </div>
+            <form class="password-form" id="change-password" action="{% url 'change_password' %}" method="post">
+              {% csrf_token %}
+              <h3>Update password</h3>
+              <p>Enter your current password, then choose a new one.</p>
+              <div class="profile-field-grid">
+                <label class="profile-field profile-field-full">
+                  <span>Current password</span>
+                  <input type="password" name="old_password" placeholder="Enter your current password" autocomplete="current-password" required>
+                </label>
+                <label class="profile-field">
+                  <span>New password</span>
+                  <input type="password" name="new_password1" placeholder="Enter a new password" autocomplete="new-password" required>
+                </label>
+                <label class="profile-field">
+                  <span>Confirm new password</span>
+                  <input type="password" name="new_password2" placeholder="Re-enter new password" autocomplete="new-password" required>
+                </label>
+              </div>
+              <button class="button button-primary profile-save-button" type="submit">Update password</button>
+            </form>
+          </section>
+        </main>
+{% endblock %}
