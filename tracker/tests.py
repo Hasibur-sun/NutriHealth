@@ -5,7 +5,7 @@ from datetime import date, datetime, timedelta
 from django.core import mail
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.db import IntegrityError, transaction
-from django.test import TestCase, override_settings
+from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.html import escape
@@ -131,8 +131,9 @@ class LoginTests(AccountTestCase):
         self.make_dietitian("d@example.com", "approved")
         self.send_login("d@example.com")
         DietitianProfile.objects.update(status="rejected")
-        response = self.client.get(reverse("dietitian_dashboard"))
-        self.assertRedirects(response, reverse("application_status"))
+        response = self.client.get(reverse("dietitian_dashboard"), follow=True)
+        self.assertEqual(response.redirect_chain[-1][0], reverse("login"))
+        self.assertNotIn("_auth_user_id", self.client.session)
 
     def test_role_comes_from_database_not_login_selector(self):
         self.make_finished_user("u@example.com")
@@ -211,7 +212,8 @@ class ProfileAndApprovalTests(AccountTestCase):
     def test_bad_profile_answers_are_rejected(self):
         self.send_register("user")
         good = {"date_of_birth": "2001-05-20", "sex": "male", "height_cm": "175", "weight_kg": "70"}
-        for changes in [{"date_of_birth": "2999-01-01"}, {"height_cm": "999"}, {"weight_kg": ""}, {"sex": "x"}]:
+        for changes in [{"date_of_birth": "2999-01-01"}, {"date_of_birth": "0001-01-01"}, {"height_cm": "999"},
+                        {"height_cm": "1"}, {"weight_kg": "1"}, {"weight_kg": ""}, {"sex": "x"}]:
             response = self.client.post(reverse("profile_step_1"), {**good, **changes})
             self.assertContains(response, "application-message")
 
@@ -244,14 +246,72 @@ class ProfileAndApprovalTests(AccountTestCase):
         self.assertEqual(dietitian.status, "approved")
         self.assertContains(self.client.get(reverse("admin_dashboard")), "No pending requests.")
 
-    def test_application_details_only_fill_a_waiting_dietitian_once(self):
+    # Send the "Apply for dietitian access" form.
+    def send_application(self, email, specialty="Sports"):
+        return self.client.post(reverse("apply_dietitian"), {
+            "specialty": specialty, "experience": "4", "email": email, "institution": "DU",
+        })
+
+    def test_waiting_dietitian_can_save_own_details(self):
+        self.send_register("dietitian")
+        self.assertContains(self.send_application("New@example.com"), "Thank you")
+        profile = DietitianProfile.objects.get()
+        self.assertEqual((profile.specialty, profile.experience_years), ("Sports", 4))
+        # It also works from another browser after logging in there.
+        self.client = Client()
+        self.send_login("new@example.com")
+        self.send_application("new@example.com", "Clinical")
+        profile.refresh_from_db()
+        self.assertEqual(profile.specialty, "Clinical")
+
+    def test_nobody_else_can_save_details(self):
         dietitian = self.make_dietitian("d@example.com", "pending")
-        details = {"specialty": "Sports", "experience": "4", "email": "d@example.com", "institution": "DU"}
-        self.assertContains(self.client.post(reverse("apply_dietitian"), details), "Thank you")
-        self.client.post(reverse("apply_dietitian"), {**details, "specialty": "Changed"})
+        # A visitor, a wrong password, another dietitian and a normal user.
+        self.assertContains(self.send_application("d@example.com"), "Nothing was saved")
+        self.send_login("d@example.com", "wrong")
+        self.assertContains(self.send_application("d@example.com"), "Nothing was saved")
+        self.send_register("dietitian")
+        self.assertContains(self.send_application("d@example.com"), "Nothing was saved")
+        self.make_finished_user("u@example.com")
+        self.send_login("u@example.com")
+        self.assertContains(self.send_application("d@example.com"), "Nothing was saved")
         dietitian.refresh_from_db()
-        self.assertEqual(dietitian.specialty, "Sports")
-        self.assertEqual(dietitian.experience_years, 4)
+        self.assertEqual(dietitian.specialty, "")
+        self.assertFalse(DietitianProfile.objects.exclude(specialty="").exists())
+
+    def test_details_cannot_change_after_the_decision(self):
+        self.send_register("dietitian")
+        for status in ["approved", "rejected"]:
+            DietitianProfile.objects.update(status=status)
+            self.assertContains(self.send_application("new@example.com"), "Nothing was saved")
+
+    def test_status_page_is_only_for_waiting_and_approved_dietitians(self):
+        status_page = reverse("application_status")
+        self.assertRedirects(self.client.get(status_page), reverse("login"))
+        self.send_register("dietitian")
+        self.assertNotContains(self.client.get(status_page), "certificates")
+        DietitianProfile.objects.update(status="rejected")
+        self.assertRedirects(self.client.get(status_page), reverse("login"))
+        self.assertContains(self.send_login("new@example.com"), "was not approved")
+        self.assertNotContains(self.send_login("new@example.com", "wrong"), "was not approved")
+        # A normal user goes back to the own start page.
+        self.make_finished_user("u@example.com")
+        self.send_login("u@example.com")
+        response = self.client.get(status_page, follow=True)
+        self.assertEqual(response.redirect_chain[-1][0], reverse("overview"))
+
+    def test_setup_weight_is_the_first_weight_entry(self):
+        self.send_register("user")
+        self.client.post(reverse("profile_step_1"), {"height_cm": "160", "save_and_exit": ""})
+        self.assertEqual(WeightEntry.objects.count(), 0)
+        answers = {"date_of_birth": "2001-05-20", "sex": "male", "height_cm": "175", "weight_kg": "70"}
+        self.client.post(reverse("profile_step_1"), answers)
+        entry = WeightEntry.objects.get()
+        self.assertEqual((entry.date, entry.weight_kg), (timezone.localdate(), 70))
+        # Going back without changing the weight does not touch the history.
+        WeightEntry.objects.update(weight_kg=71)
+        self.client.post(reverse("profile_step_1"), answers)
+        self.assertEqual(WeightEntry.objects.get().weight_kg, 71)
 
     def test_status_page_shows_approval(self):
         self.send_register("dietitian")
@@ -303,7 +363,9 @@ class MealTests(AccountTestCase):
             {"meal_type": "lunch", "food_9999": "1"},
         ]
         for data in bad_forms:
-            self.client.post(reverse("meals"), data)
+            response = self.client.post(reverse("meals"), data, follow=True)
+            self.assertContains(response, "Not saved")
+        self.assertContains(self.client.post(reverse("meals"), bad_forms[0], follow=True), "Choose at least one food")
         self.assertEqual(Meal.objects.count(), 0)
 
     def test_edit_meal(self):
@@ -407,7 +469,7 @@ class HabitTests(AccountTestCase):
         return self.client.post(reverse(url_name), data, follow=True)
 
     def test_water_is_saved_on_the_chosen_day(self):
-        self.send("add_water", amount_ml="250", time="00:15", day=str(self.today))
+        self.send("add_water", amount_ml="250", time="00:00", day=str(self.today))
         self.send("add_water", amount_ml="500", day=str(self.today))
         self.send("add_water", amount_ml="2500", time="23:50", day=str(self.yesterday))
         water = get_water_summary(self.user, self.today)
@@ -417,7 +479,7 @@ class HabitTests(AccountTestCase):
         self.assertEqual(water["week"], [False] * 5 + [True, False])
         page = self.client.get(reverse("habits"), {"date": str(self.yesterday)})
         self.assertContains(page, "11:50 PM")
-        self.assertNotContains(page, "12:15 AM")
+        self.assertNotContains(page, "12:00 AM")
 
     def test_sleep_passes_midnight_and_is_replaced(self):
         self.send("save_sleep", bedtime="22:40", wake_time="06:00", day=str(self.today))
@@ -460,11 +522,14 @@ class HabitTests(AccountTestCase):
             ("add_water", {"amount_ml": "0"}),
             ("add_water", {"amount_ml": "5001"}),
             ("add_water", {"amount_ml": "abc"}),
+            ("add_water", {"amount_ml": "250", "time": "23:59"}),
             ("save_sleep", {"bedtime": "22:00", "wake_time": "22:00"}),
             ("save_sleep", {"bedtime": "25:00", "wake_time": "06:00"}),
             ("save_sleep_goal", {"sleep_goal_hours": "0"}),
             ("save_weight", {"weight_kg": "0", "date": str(self.today)}),
+            ("save_weight", {"weight_kg": "19", "date": str(self.today)}),
             ("save_weight", {"weight_kg": "60", "date": tomorrow}),
+            ("save_weight", {"weight_kg": "60", "date": "0001-01-01"}),
         ]
         for url_name, data in bad_entries:
             self.assertContains(self.send(url_name, **data), "Not saved")
@@ -765,8 +830,18 @@ class MealPlanTests(AccountTestCase):
         plan.refresh_from_db()
         self.assertEqual(plan.status, "published")
         self.assertEqual(plan.mealplanitem_set.count(), 7)
-        # Another start date makes a second plan and keeps the first one.
-        self.send_plan("publish", self.today + timedelta(days=7), plan_id=plan.id)
+
+    def test_start_date_of_a_saved_plan_cannot_change(self):
+        self.send_plan("publish")
+        plan = MealPlan.objects.get()
+        next_week = self.today + timedelta(days=7)
+        page = self.send_plan("publish", next_week, plan_id=plan.id)
+        self.assertContains(page, "The start date of a saved plan cannot be changed.")
+        self.assertEqual(MealPlan.objects.get().start_date, self.today)
+        # A new plan for next week starts from an empty page for that date.
+        page = self.client.get(self.builder_url, {"start": next_week})
+        self.assertEqual(page.context["plan_id"], "")
+        self.send_plan("publish", next_week, plan_id="")
         self.assertEqual(MealPlan.objects.count(), 2)
 
     def test_bad_plans_are_not_saved(self):

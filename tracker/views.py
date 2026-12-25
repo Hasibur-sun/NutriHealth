@@ -268,20 +268,24 @@ def apply_dietitian(request):
     message = ""
     if application_form.is_valid():
         data = application_form.cleaned_data
-        # Only fill in details for a waiting dietitian who has none yet.
-        DietitianProfile.objects.filter(
-            user__email=data["email"].lower(), status="pending", specialty=""
+        # applicant_id is saved in the session when a waiting dietitian registers or
+        # logs in from this browser. Without it, no row is found and nothing is saved.
+        saved = DietitianProfile.objects.filter(
+            user_id=request.session.get("applicant_id"),
+            user__email=data["email"].lower(),
+            status="pending",
         ).update(
             specialty=data["specialty"],
             experience_years=data["experience"],
             institution=data["institution"],
         )
-        # The same message is always shown, so nobody can test which emails exist.
-        message = (
-            "Thank you. If this email has a dietitian account waiting for approval, "
-            "the admin will see these details. If you have no account yet, "
-            "create a dietitian account first."
-        )
+        if saved:
+            message = "Thank you. The admin will see these details."
+        else:
+            message = (
+                "Nothing was saved. First create a dietitian account or sign in "
+                "with your dietitian email, then send this form again."
+            )
     return render(request, "tracker/login.html", {
         "form": LoginForm(),
         "application_form": application_form,
@@ -290,15 +294,29 @@ def apply_dietitian(request):
     })
 
 
-# Show a dietitian if the application is still waiting or is approved.
+# Show a waiting or approved dietitian the status of the application.
+# Everybody else goes to the login page.
 def application_status(request):
-    applicant_id = request.session.get("applicant_id")
-    if DietitianProfile.objects.filter(user_id=applicant_id, status="approved").exists():
+    applicant_id = request.user.id or request.session.get("applicant_id")
+    profile = DietitianProfile.objects.filter(user_id=applicant_id).first()
+    if profile and profile.status == "approved":
         return render(request, "tracker/dietitian/application_approved.html")
-    return render(request, "tracker/dietitian/application_status.html")
+    if profile and profile.status == "pending":
+        return render(request, "tracker/dietitian/application_status.html")
+    # Log out a rejected dietitian. Otherwise the login page would send them back here.
+    if request.user.is_authenticated and request.user.role == "dietitian":
+        logout(request)
+    return redirect("login")
 
 
 # ---------- Profile setup (users only) ----------
+
+# Save a weight as today's entry in the weight history of the habits page.
+def save_weight_today(user, weight_kg):
+    WeightEntry.objects.update_or_create(
+        user=user, date=timezone.localdate(), defaults={"weight_kg": weight_kg}
+    )
+
 
 # Show and save one profile step. The three step views below use this.
 def profile_step(request, step_number, form_class, next_page):
@@ -316,6 +334,9 @@ def profile_step(request, step_number, form_class, next_page):
                 field.required = False
         if form.is_valid():
             form.save()
+            # Only step 1 has a weight. It is empty if the user left early.
+            if "weight_kg" in form.changed_data and profile.weight_kg:
+                save_weight_today(request.user, profile.weight_kg)
             return redirect("home" if save_and_exit else next_page)
     template = f"tracker/profile_step_{step_number}.html"
     return render(request, template, {"form": form, "step_number": step_number})
@@ -384,8 +405,10 @@ def save_meal(request, meal):
     form = MealForm(request.POST, instance=meal)
     chosen_foods = get_chosen_foods(request.POST)
     if not form.is_valid() or not chosen_foods:
-        # Nothing to save, so open the meal logger again.
-        return redirect(reverse("meals") + "#meal-logger")
+        remember_errors(request, form)
+        if not chosen_foods:
+            messages.error(request, "Choose at least one food for your meal.")
+        return redirect("meals")
 
     # atomic() saves everything or nothing, so a meal never loses its foods.
     with transaction.atomic():
@@ -504,7 +527,10 @@ def add_water(request):
         # Without a time (quick add), use the time right now.
         time = form.cleaned_data["time"] or timezone.localtime().time()
         entry.drunk_at = timezone.make_aware(datetime.combine(day, time))
-        entry.save()
+        if entry.drunk_at > timezone.now():
+            messages.error(request, "The time cannot be in the future.")
+        else:
+            entry.save()
     else:
         remember_errors(request, form)
     return back_to_habits(day, "hydration")
@@ -772,8 +798,11 @@ def get_plan_errors(client, form, choices, action, opened_plan_id):
     errors = []
     start_date = form.cleaned_data["start_date"]
     existing = MealPlan.objects.filter(client=client, start_date=start_date).first()
+    # A saved plan keeps its start date, so the date must still belong to the opened plan.
+    if opened_plan_id and (existing is None or str(existing.id) != opened_plan_id):
+        errors.append("The start date of a saved plan cannot be changed.")
     # Do not replace another plan that the dietitian did not open.
-    if existing and str(existing.id) != opened_plan_id:
+    elif existing and not opened_plan_id:
         errors.append("This client already has a plan that starts on this date.")
     empty_days = get_empty_days(choices)
     if action == "publish" and empty_days:
@@ -1138,10 +1167,7 @@ def save_health_profile(request):
     profile = form.save()
     # A new weight also belongs in the weight history of the habits page.
     if "weight_kg" in form.changed_data:
-        WeightEntry.objects.update_or_create(
-            user=request.user, date=timezone.localdate(),
-            defaults={"weight_kg": profile.weight_kg},
-        )
+        save_weight_today(request.user, profile.weight_kg)
     messages.success(request, "Your health profile is saved.")
     return redirect("user_profile")
 

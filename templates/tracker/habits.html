@@ -37,18 +37,7 @@
             </aside>
           </section>
 
-          {% for message in messages %}
-          <div class="calorie-warning" role="alert">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 3 2.8 19h18.4L12 3Z" />
-              <path d="M12 9v4m0 3h.01" />
-            </svg>
-            <div>
-              <strong>Not saved</strong>
-              <span>{{ message }}</span>
-            </div>
-          </div>
-          {% endfor %}
+          {% include "tracker/includes/not_saved.html" %}
 
           <section class="habit-summary-grid" aria-label="Today's habit summary">
             <article class="habit-summary-card">

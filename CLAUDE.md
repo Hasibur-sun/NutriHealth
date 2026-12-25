@@ -149,6 +149,12 @@ Also:
   or a profile section changes.
 - Favorites: FavoriteFood (user, food). "Save" / "Saved" in the meal logger uses fetch().
 - Water entries have a "Delete" link that asks first.
+- Only a waiting dietitian who registered or logged in from the same browser can save the
+  "Apply for dietitian access" form (applicant_id in the session). The application status
+  page sends visitors and rejected dietitians to the login page.
+- The start date of a saved plan cannot be changed. For another week, choose the date on
+  the plan builder before changing anything else, or open it with ?start=2026-12-25.
+- The weight from profile step 1 is also today's WeightEntry.
 
 ## Commands (Windows PowerShell)
 - Start the site: `venv\Scripts\python manage.py runserver`

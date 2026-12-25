@@ -65,11 +65,11 @@ class Profile(models.Model):
     sex = models.CharField(max_length=10, choices=SEX_CHOICES)
     height_cm = models.DecimalField(
         max_digits=4, decimal_places=1, null=True,
-        validators=[MinValueValidator(1), MaxValueValidator(300)],
+        validators=[MinValueValidator(50), MaxValueValidator(300)],
     )
     weight_kg = models.DecimalField(
         max_digits=4, decimal_places=1, null=True,
-        validators=[MinValueValidator(1), MaxValueValidator(500)],
+        validators=[MinValueValidator(20), MaxValueValidator(500)],
     )
 
     # Step 2: your lifestyle
@@ -228,7 +228,7 @@ class WeightEntry(models.Model):
     date = models.DateField()
     weight_kg = models.DecimalField(
         max_digits=4, decimal_places=1,
-        validators=[MinValueValidator(1), MaxValueValidator(500)],
+        validators=[MinValueValidator(20), MaxValueValidator(500)],
     )
 
     class Meta:

@@ -32,8 +32,10 @@ def check_new_email(email, own_id=None):
     return email
 
 
-# A date of birth cannot be in the future.
+# A date of birth cannot be in the future or before 1900.
 def check_date_of_birth(date_of_birth):
+    if date_of_birth and date_of_birth.year < 1900:
+        raise forms.ValidationError("Enter a date of birth from 1900 or later.")
     if date_of_birth and date_of_birth > date.today():
         raise forms.ValidationError("Date of birth cannot be in the future.")
     return date_of_birth
@@ -210,7 +212,7 @@ class CalorieLimitForm(forms.ModelForm):
     def clean_date(self):
         day = self.cleaned_data["date"]
         if day.year < 2000:
-            raise forms.ValidationError("Choose a date after the year 2000.")
+            raise forms.ValidationError("Choose a date from the year 2000 or later.")
         return day
 
 
@@ -242,9 +244,11 @@ class WeightForm(forms.ModelForm):
         model = WeightEntry
         fields = ["weight_kg", "date"]
 
-    # A weight cannot be saved for a future date.
+    # A weight cannot be saved for a future date or a very old date.
     def clean_date(self):
         day = self.cleaned_data["date"]
+        if day.year < 2000:
+            raise forms.ValidationError("Choose a date from the year 2000 or later.")
         if day > timezone.localdate():
             raise forms.ValidationError("The date cannot be in the future.")
         return day

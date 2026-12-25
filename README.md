@@ -7,14 +7,14 @@
 
   <p>
     <a href="https://hasibur-sun.github.io/NutriHealth/">
-      <img src="https://img.shields.io/badge/LIVE_DEMO-OPEN_NUTRIHEALTH-0d7a5f?style=for-the-badge" alt="Open the NutriHealth live demo">
+      <img src="https://img.shields.io/badge/DESIGN_DEMO-OPEN_NUTRIHEALTH-0d7a5f?style=for-the-badge" alt="Open the NutriHealth design demo">
     </a>
   </p>
 
   <p>
     <a href="https://github.com/Hasibur-sun/NutriHealth">Source code</a>
     ·
-    <a href="https://hasibur-sun.github.io/NutriHealth/login.html">Go to sign in</a>
+    <a href="#set-up-the-project">Set up the project</a>
   </p>
 </div>
 
@@ -22,72 +22,135 @@
 
 ## What is NutriHealth?
 
-NutriHealth is a responsive frontend prototype for a nutrition and wellness platform. It brings meal tracking, daily habits, dietitian guidance, and administrative tools together in one approachable experience.
+NutriHealth is a nutrition and wellness website for a university Web Programming project. Users track their meals and habits, dietitians guide their clients, and an admin manages the accounts and the food database.
 
-The project is built with HTML, CSS, and lightweight JavaScript. It is currently a **frontend-only demo**: the screens use sample information and are not connected to a server or database.
+The website is built with Django and saves its data in a SQLite database.
 
-## Explore the website
+> The [design demo](https://hasibur-sun.github.io/NutriHealth/) on GitHub Pages shows only the original HTML and CSS pages with sample data. Accounts, saving and messages work only in the Django version, which you run on your own computer.
 
-| Area | What you can explore |
+## What each role can do
+
+| Role | Features |
 | --- | --- |
-| **Welcome & account setup** | Discover the project, choose User, Dietitian, or Admin at sign in, and preview profile setup and password reset screens. |
-| **User workspace** | Review a daily nutrition overview, sample meals, hydration and habit summaries, meal plans, recipes, and nutrition guides. |
-| **Calorie trends** | Switch between weekly and monthly sample trends, download a CSV report, and preview the alert shown when the daily calorie target is exceeded. |
-| **Dietitian workspace** | Browse clients, review sample client profiles and meal logs, prepare meal plans, explore resources, and view the messaging interface. |
-| **Client calorie limits** | In a client's Meal Logs tab, record a calorie limit for a selected date. The demo saves it locally in that browser; it is not sent to the client. |
-| **Admin workspace** | Preview user management, dietitian approval, food database, and report sections. |
+| **User** | Set up a profile, log meals, save favorite foods, track water, sleep and weight, see calorie trends and download a CSV report, view meal plans and recipes, message the assigned dietitian, get notifications, and search. |
+| **Dietitian** | See the assigned clients, set a daily calorie limit, make 7-day meal plans, add recipes, and send messages and recommendations. |
+| **Admin** | Add, remove and restore users, assign dietitians, approve or reject dietitians, manage foods, and see reports. |
 
-### Quick links
+Each user sees only their own data, and each dietitian sees only their own clients.
 
-- [Open the live website](https://hasibur-sun.github.io/NutriHealth/)
-- [Sign in and choose a workspace](https://hasibur-sun.github.io/NutriHealth/login.html)
-- [User overview](https://hasibur-sun.github.io/NutriHealth/overview.html)
-- [Dietitian dashboard](https://hasibur-sun.github.io/NutriHealth/Dietitian/index.html)
-- [Admin panel](https://hasibur-sun.github.io/NutriHealth/admin.html)
-- [View the source repository](https://github.com/Hasibur-sun/NutriHealth)
+## Set up the project
 
-## How to try it
+You need [Python](https://www.python.org/downloads/) 3.10 or newer and [Git](https://git-scm.com/downloads). The commands are for Windows PowerShell.
 
-1. Open the [live website](https://hasibur-sun.github.io/NutriHealth/).
-2. Select **Get started** or open the [sign-in page](https://hasibur-sun.github.io/NutriHealth/login.html).
-3. Choose **User**, **Dietitian**, or **Admin** to preview that workspace.
+**1. Download the project**
 
-No account or password is connected to a real authentication service in this prototype.
+```powershell
+git clone https://github.com/Hasibur-sun/NutriHealth.git
+cd NutriHealth
+```
 
-To explore locally, clone or download this repository and open `index.html` in a browser. The project does not currently require a package install or build step.
+**2. Create a virtual environment and install Django**
+
+```powershell
+python -m venv venv
+venv\Scripts\python -m pip install -r requirements.txt
+```
+
+**3. Create the `.env` file with your own secret key**
+
+```powershell
+Copy-Item .env.example .env
+venv\Scripts\python -c "from django.core.management.utils import get_random_secret_key as k; print(k())"
+notepad .env
+```
+
+The second command prints a new key. In Notepad, replace `put-your-own-secret-key-here` with that key and save the file. The site does not start without `.env`.
+
+**4. Create the database**
+
+```powershell
+venv\Scripts\python manage.py migrate
+```
+
+This also adds 10 foods and 9 recipes. There are no accounts yet.
+
+**5. Create the admin account**
+
+```powershell
+venv\Scripts\python manage.py createsuperuser
+```
+
+| Question | What to type |
+| --- | --- |
+| Username | Your email in small letters, for example `admin@example.com` |
+| Email | The same email again |
+| Role | `admin` |
+| Password | A password of at least 8 characters. It stays invisible while you type. |
+
+The username and the email must be the same, because people log in with their email.
+
+**6. Start the website**
+
+```powershell
+venv\Scripts\python manage.py runserver
+```
+
+Open <http://127.0.0.1:8000/> and log in. Press `Ctrl + C` in the terminal to stop the website.
+
+## Try it
+
+Use a private window or a second browser to be logged in with two accounts at the same time.
+
+1. Create a **User** account on the register page and finish the 3 profile steps.
+2. Create a **Dietitian** account. It has to wait for approval.
+3. Log in as the admin, approve the dietitian, and assign the dietitian to the user.
+4. Log in as the dietitian, set a calorie limit, publish a meal plan, and send a message.
+5. Log in as the user to see the limit, the plan, the message and the notifications.
+
+**Forgot password:** no real email is sent. The reset email, with its link, appears in the terminal where `runserver` is running.
+
+## Run the tests
+
+```powershell
+venv\Scripts\python manage.py test
+```
 
 ## Project map
 
 ```text
 .
-├── index.html              # Welcome page
-├── login.html              # Shared role selection and sign-in preview
-├── overview.html           # User dashboard and calorie trends
-├── meals.html              # Meal tracking interface
-├── habits.html             # Daily habit tracking
-├── meal-plans.html         # User meal plans
-├── dietitian.html          # Dietitian discovery
-├── messages.html           # User messaging interface
-├── recipes-guides.html     # Recipes and nutrition guidance
-├── user-profile.html       # User profile and preferences
-├── admin.html              # Admin workspace
-├── Dietitian/              # Dietitian dashboard and client tools
-└── assets/images/          # Project photography and illustrations
+├── manage.py            # Runs the Django commands
+├── nutrihealth/         # Settings and main addresses
+├── tracker/             # The Django app
+│   ├── models.py        # Database tables
+│   ├── forms.py         # Checks the data that people send
+│   ├── views.py         # One function for each page or action
+│   ├── urls.py          # Addresses of the pages
+│   ├── tests.py         # Automatic tests
+│   └── ...              # Calculations for meals, habits, plans, search and reports
+├── templates/           # HTML pages
+├── static/              # CSS, JavaScript and images
+├── original_frontend/   # Untouched copy of the original design
+└── *.html, *.css, assets/, Dietitian/   # Files of the GitHub Pages demo
 ```
 
-## Important demo limitations
+## What is not finished
 
-- Meals, nutrition totals, trends, reports, and dashboard figures are sample data.
-- Calorie reports are generated from sample values as downloadable CSV files.
-- The calorie warning responds to the displayed sample intake and target.
-- Dietitian calorie limits are stored in the current browser only. They are not shared with a client or another device.
-- Sign-in, applications, messaging, user management, approvals, and food database actions are visual previews; there is no backend, database, or real account system yet.
-
-These features can be connected to persistent data and real services as the project moves into backend development.
+- Reset emails appear in the terminal. They are not sent to a real mailbox.
+- Reminder choices are saved, but no reminders are sent.
+- Profile photos, message attachments and new PDF guides cannot be uploaded.
+- Appointments, deep sleep, sleep efficiency and movement have no data yet.
+- Only metric units and the Asia/Dhaka time zone work.
+- Meals are logged for the current time. A date in the past cannot be chosen.
+- Users cannot choose a dietitian. Only the admin assigns one.
+- Recipes and calorie limits cannot be deleted, and foods and recipes cannot be edited.
+- The approval of a dietitian cannot be taken back.
+- The "Contact", "Terms" and "Privacy Policy" links have no pages yet.
+- The settings are for a local computer (`DEBUG = True`), not for a public server.
 
 ## Built with
 
-`HTML` · `CSS` · `JavaScript` · `GitHub Pages`
+`HTML` · `CSS` · `JavaScript` · `Python` · `Django 5.2` · `SQLite`
 
 ---
 
